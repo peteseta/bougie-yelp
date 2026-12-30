@@ -93,12 +93,10 @@ const neighbours = [
     text-wrap: balance;
     overflow-wrap: break-word;
   }
-  /* The same columns as components/section/Split.astro */
   .split {
-    --gap: 56px;
     display: grid;
-    grid-template-columns: var(--columns, minmax(0, 3fr) minmax(0, 8fr));
-    gap: 16px var(--gap);
+    grid-template-columns: var(--split);
+    gap: 16px var(--split-gap);
   }
   .aside > p,
   nav span {
@@ -137,12 +135,11 @@ const neighbours = [
   @media (min-width: 1280px) {
     .post:has(:global([data-footnotes])) {
       --side: calc((var(--content-width) - 600px) / 2);
-      --columns: calc(var(--side) - 56px) 600px;
+      --split: calc(var(--side) - var(--split-gap)) 600px;
     }
   }
   @media (max-width: 760px) {
     .split {
-      grid-template-columns: minmax(0, 1fr);
       row-gap: 28px;
     }
     .aside > p {

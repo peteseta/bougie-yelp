@@ -13,7 +13,7 @@ import {
 import {
   COLORS as C,
   FONT,
-  UI_FONT,
+  CODE_FONT,
   fm,
   ChartTooltip,
   Annotation,
@@ -118,7 +118,7 @@ export default function SentimentChart() {
             <XAxis
               dataKey="month"
               tickFormatter={fm}
-              tick={{ fill: C.textFaint, fontSize: 10, fontFamily: UI_FONT }}
+              tick={{ fill: C.textFaint, fontSize: 10, fontFamily: CODE_FONT }}
               axisLine={{ stroke: C.border }}
               tickLine={false}
               interval={3}
@@ -185,7 +185,7 @@ export default function SentimentChart() {
                   position: "top",
                   fill: C.accent,
                   fontSize: 10,
-                  fontFamily: UI_FONT,
+                  fontFamily: CODE_FONT,
                 }}
               />
             )}

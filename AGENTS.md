@@ -60,7 +60,7 @@ description: via domain.com
 
 ### Required Components
 
-**LinkCard Component** - Must include exactly one LinkCard:
+**LinkCard Component** - Must include a LinkCard. The first one is where the title leads:
 
 ```astro
 <LinkCard url="https://example.com/article" />
@@ -70,9 +70,9 @@ The LinkCard:
 
 - Is located in `src/components/post/LinkCard.astro`
 - Takes a single `url` prop
-- Automatically fetches metadata (title, description, image, favicon)
+- Shows a title, description and image that `pnpm linkcards` fetches. `pnpm build` runs it, so while writing a card shows just the site's name until you run it
 - Displays a preview card on the post page. The feed shows the address instead
-- Is extracted by `extractLinkCardUrl()` for feed display
+- Is extracted by `extractLinkCardUrls()` for feed display
 
 ### Optional Commentary
 
@@ -215,7 +215,6 @@ section: blog # or software-engineering, or ai-safety-fieldbuilding
 - **modDatetime**: For updated articles (ISO 8601 format)
 - **ogImage**: OpenGraph image (1200x630 minimum)
 - **canonicalURL**: For cross-posted content
-- **editPost**: Object with edit link configuration
 
 ---
 

@@ -112,10 +112,6 @@ export class Cipher implements Material {
     return 0;
   }
 
-  isBusy() {
-    return false;
-  }
-
   setPalette() {}
 
   dispose() {}

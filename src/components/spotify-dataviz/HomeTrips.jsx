@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { COLORS as C, UI_FONT } from "./spotify-utils.jsx";
+import { COLORS as C, CODE_FONT } from "./spotify-utils.jsx";
 
 const homeTrips = [
   { month: "Feb '25", sentiment: 0.501, label: "Quick trip home" },
@@ -42,7 +42,7 @@ export default function HomeTrips() {
             style={{
               fontSize: 11,
               color: C.textFaint,
-              fontFamily: UI_FONT,
+              fontFamily: CODE_FONT,
               marginBottom: 4,
             }}
           >
@@ -52,7 +52,7 @@ export default function HomeTrips() {
             style={{
               fontSize: 32,
               fontWeight: 700,
-              fontFamily: UI_FONT,
+              fontFamily: CODE_FONT,
               color: C.green,
               lineHeight: 1,
             }}
@@ -64,7 +64,7 @@ export default function HomeTrips() {
               fontSize: 12,
               color: C.textLight,
               marginTop: 6,
-              fontFamily: UI_FONT,
+              fontFamily: CODE_FONT,
             }}
           >
             {trip.label}

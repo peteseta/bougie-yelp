@@ -9,7 +9,7 @@ import {
 } from "recharts";
 import {
   COLORS as C,
-  UI_FONT,
+  CODE_FONT,
   fm,
   ChartTooltip,
   Annotation,
@@ -427,7 +427,7 @@ export default function GenreChart() {
             <XAxis
               dataKey="month"
               tickFormatter={fm}
-              tick={{ fill: C.textFaint, fontSize: 10, fontFamily: UI_FONT }}
+              tick={{ fill: C.textFaint, fontSize: 10, fontFamily: CODE_FONT }}
               axisLine={{ stroke: C.border }}
               tickLine={false}
               interval={4}

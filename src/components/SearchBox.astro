@@ -21,11 +21,10 @@
 </template>
 
 <style>
-  /* The same columns as components/section/Split.astro */
   .search {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
-    gap: 40px 56px;
+    grid-template-columns: var(--split);
+    gap: 40px var(--split-gap);
   }
   form,
   ol {
@@ -86,7 +85,6 @@
   }
   @media (max-width: 760px) {
     .search {
-      grid-template-columns: minmax(0, 1fr);
       row-gap: 24px;
     }
     form,

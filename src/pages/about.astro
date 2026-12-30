@@ -59,8 +59,8 @@ const lists = [
 <style>
   dl {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
-    gap: 52px 56px;
+    grid-template-columns: var(--split);
+    gap: 52px var(--split-gap);
   }
   dl,
   ul {
@@ -71,11 +71,11 @@ const lists = [
     position: relative;
     display: grid;
     /* The first column lines up with the text above. The line starts in it. */
-    grid-template-columns: calc((100% - 56px) * 3 / 11) repeat(
+    grid-template-columns: calc((100% - var(--split-gap)) * 3 / 11) repeat(
         2,
         minmax(0, 1fr)
       );
-    column-gap: 56px;
+    column-gap: var(--split-gap);
     margin-top: var(--space-above);
   }
   .lists section {
@@ -110,7 +110,6 @@ const lists = [
   }
   @media (max-width: 760px) {
     dl {
-      grid-template-columns: minmax(0, 1fr);
       gap: 6px;
     }
     dd:not(:last-child) {

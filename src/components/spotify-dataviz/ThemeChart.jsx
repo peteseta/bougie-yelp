@@ -8,7 +8,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
-import { COLORS as C, UI_FONT, fm, ChartTooltip } from "./spotify-utils.jsx";
+import { COLORS as C, CODE_FONT, fm, ChartTooltip } from "./spotify-utils.jsx";
 
 const themeData = [
   {
@@ -345,7 +345,7 @@ export default function ThemeChart() {
             <XAxis
               dataKey="month"
               tickFormatter={fm}
-              tick={{ fill: C.textFaint, fontSize: 10, fontFamily: UI_FONT }}
+              tick={{ fill: C.textFaint, fontSize: 10, fontFamily: CODE_FONT }}
               axisLine={{ stroke: C.border }}
               tickLine={false}
               interval={4}

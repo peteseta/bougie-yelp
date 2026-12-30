@@ -1,6 +1,6 @@
 /*
- * Design tokens. Every color on the site comes from here or from
- * menu-palette.css. Each one holds its light and dark value side by side, and
+ * Design tokens. Every color on the site comes from here, from
+ * menu-palette.css, or from chart-palette.css. Each one holds its light and dark value side by side, and
  * `color-scheme` picks between them.
  */
 :root {
@@ -43,8 +43,19 @@
   --space-above: clamp(36px, 4.5vw, 64px);
   --space-heading: calc(var(--space-above) * 1.36);
   --space-part: clamp(96px, 11vw, 160px);
+  /* Distance from the top of the window to "back" and the buttons */
+  --space-top: max(20px, 8.5svh - 44px);
+  /* Headings on the left, and what they are about on the right */
+  --split: minmax(0, 3fr) minmax(0, 8fr);
+  --split-gap: 56px;
   --measure: 720px;
   --radius: 10px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --split: minmax(0, 1fr);
+  }
 }
 
 /* A choice made with the toggle wins over the system setting. */

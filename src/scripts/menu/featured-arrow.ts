@@ -1,6 +1,6 @@
 import { clamp } from "./math";
 import { css, type Palette } from "./palette";
-import { addTooth, drawPencil, type Point } from "./pencil";
+import { addTooth, arrowHead, drawPencil, type Point } from "./pencil";
 import { pixelRatio } from "./shader";
 
 /** When the first arrow starts, how far apart they are, and how long each takes. */
@@ -76,16 +76,7 @@ export class FeaturedArrow {
         shaft.push([x0 + corner + (reach * i) / steps, y]);
       // The next arrow carries on down from where this one turns off.
       from = bend;
-      return [
-        shaft,
-        [
-          [x1 - head, y - head * 0.95],
-          [x1 - head * 0.45, y - head * 0.42],
-          [x1, y],
-          [x1 - head * 0.5, y + head * 0.4],
-          [x1 - head * 1.05, y + head * 0.85],
-        ],
-      ];
+      return [shaft, arrowHead(x1, y, head)];
     });
     this.drawn = "";
   }

@@ -7,7 +7,7 @@ import tokens from "@styles/tokens.css?raw";
 
 /* Social previews: 1200 x 630 images in the site's own type and colors. */
 const SIZE = { width: 1200, height: 630 };
-export const PADDING = 76;
+const PADDING = 76;
 export const CONTENT_WIDTH = SIZE.width - 2 * PADDING;
 const FAMILY = "Google Sans Flex Rounded";
 

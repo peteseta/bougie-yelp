@@ -36,7 +36,7 @@ function getRandomSubset<T>(array: T[], count: number): T[] {
  * Takes "(feat. …)" or "(with …)" out of a title when it names someone who is
  * already listed as an artist.
  */
-export function withoutListedArtists(title: string, artists: string[]) {
+function withoutListedArtists(title: string, artists: string[]) {
   return title
     .replace(
       /\s*[([](?:feat|ft|featuring|with)\b([^)\]]*)[)\]]/gi,
@@ -73,7 +73,7 @@ async function getAccessToken(): Promise<string> {
 
 const playlists = new Map<string, Promise<SpotifyTrack[]>>();
 
-/** A few random tracks from a playlist: the same ones on every page. */
+/** A few random tracks from a playlist. */
 export function getPlaylistTracks(playlistId: string, count = 5) {
   const cached = playlists.get(playlistId);
   if (cached) return cached;

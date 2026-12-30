@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { COLORS as C, FONT, UI_FONT, fm } from "./spotify-utils.jsx";
+import { COLORS as C, FONT, CODE_FONT, fm } from "./spotify-utils.jsx";
 
 const artistTimeline = [
   {
@@ -271,7 +271,7 @@ export default function ArtistTimeline() {
                   style={{
                     fontSize: 9,
                     color: C.textFaint,
-                    fontFamily: UI_FONT,
+                    fontFamily: CODE_FONT,
                   }}
                 >
                   {fm(m)}
@@ -286,7 +286,7 @@ export default function ArtistTimeline() {
                 fontSize: 9,
                 fontWeight: 600,
                 color: C.accent,
-                fontFamily: UI_FONT,
+                fontFamily: CODE_FONT,
                 whiteSpace: "nowrap",
                 opacity: 0.45,
               }}

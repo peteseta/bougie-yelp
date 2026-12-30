@@ -57,7 +57,7 @@
 </style>
 
 <script>
-  import type { Point } from "../../scripts/menu/pencil";
+  import { arrowHead, type Point } from "../../scripts/menu/pencil";
   import { ring, Scribble } from "../../scripts/scribble";
   import spaceOut from "../../utils/spaceOut";
 
@@ -88,16 +88,7 @@
         (a + b) * from + (c + d) * to + hop,
       ];
     });
-    return [
-      shaft,
-      [
-        [end - HEAD, to - HEAD],
-        [end - HEAD * 0.4, to - HEAD * 0.45],
-        [end, to],
-        [end - HEAD * 0.5, to + HEAD * 0.4],
-        [end - HEAD * 1.1, to + HEAD * 0.7],
-      ],
-    ];
+    return [shaft, arrowHead(end, to, HEAD)];
   }
 
   let dispose = () => {};

@@ -1,5 +1,10 @@
 import type { Geometry } from "./types";
 
+/** Drawings redraw this often, like pencil animation. In milliseconds. */
+export const FRAME = 1000 / 16;
+
+export const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
 interface Point {
   x: number;
   y: number;

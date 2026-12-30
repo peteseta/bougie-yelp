@@ -1,4 +1,5 @@
 import { clamp, rng } from "../math";
+import type { Point } from "../pencil";
 import { unit, type Palette } from "../palette";
 import { Shader } from "../shader";
 import {
@@ -60,8 +61,6 @@ void main() {
   float a = max(cov * .97, smudge);
   o = vec4(min(c, 1.) * a, a);
 }`;
-
-type Point = readonly [x: number, y: number];
 
 interface Stroke {
   p: Point;
@@ -286,10 +285,6 @@ export class Graphite implements Material {
 
   textOpacity(s: FrameState) {
     return s.still ? 0 : clamp(1 - s.t / 0.5) * 0.8;
-  }
-
-  isBusy() {
-    return false;
   }
 
   dispose() {

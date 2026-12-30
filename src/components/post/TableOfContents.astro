@@ -108,7 +108,8 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
 
 <script>
   import { clamp } from "../../scripts/menu/math";
-  import type { Point } from "../../scripts/menu/pencil";
+  import { reducedMotion } from "../../scripts/menu/motion";
+  import { arrowHead, type Point } from "../../scripts/menu/pencil";
   import { Scribble } from "../../scripts/scribble";
 
   /** Where the line runs, and how it turns, in pixels. */
@@ -165,14 +166,7 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
     const steps = Math.max(1, Math.round(reach / SPACING));
     for (let i = 1; i <= steps; i++)
       line.push([STEM + CORNER + (reach * i) / steps, tip.y]);
-    const head: Point[] = [
-      [tip.x - HEAD, tip.y - HEAD * 0.9],
-      [tip.x - HEAD * 0.45, tip.y - HEAD * 0.42],
-      [tip.x, tip.y],
-      [tip.x - HEAD * 0.5, tip.y + HEAD * 0.4],
-      [tip.x - HEAD, tip.y + HEAD * 0.85],
-    ];
-    return [line, head];
+    return [line, arrowHead(tip.x, tip.y, HEAD)];
   }
 
   let dispose = () => {};
@@ -190,7 +184,6 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
       const target = document.getElementById(id);
       return target ? [{ link, target, item: link.parentElement! }] : [];
     });
-    const still = matchMedia("(prefers-reduced-motion: reduce)");
     const controller = new AbortController();
     const { signal } = controller;
     const pencil = new Scribble(1.6);
@@ -269,7 +262,7 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
       if (toc.scrollHeight > toc.clientHeight + 1)
         toc.scrollTop = goal.y - toc.clientHeight / 2;
 
-      if (!tip || still.matches) {
+      if (!tip || reducedMotion.matches) {
         tip = { ...goal };
         speed = { x: 0, y: 0 };
         paint();

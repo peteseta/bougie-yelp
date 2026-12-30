@@ -2,6 +2,15 @@ import { noise1, rng } from "./math";
 
 export type Point = readonly [x: number, y: number];
 
+/** The head of an arrow that points right, with its tip at `x`, `y`. */
+export const arrowHead = (x: number, y: number, size: number): Point[] => [
+  [x - size, y - size * 0.93],
+  [x - size * 0.45, y - size * 0.42],
+  [x, y],
+  [x - size * 0.5, y + size * 0.4],
+  [x - size * 1.05, y + size * 0.82],
+];
+
 /** A smooth line through every point (Catmull-Rom), with even spacing. */
 export function smoothLine(points: Point[], spacing: number): Point[] {
   const line: Point[] = [points[0]];

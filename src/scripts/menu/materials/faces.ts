@@ -1,4 +1,5 @@
 import { noise1 } from "../math";
+import type { Point } from "../pencil";
 import { css } from "../palette";
 import { letterBoxes, type LetterBox, type TextField } from "../text-field";
 import type { FrameState } from "../types";
@@ -14,7 +15,6 @@ const WAVER = 4; // index of the "t"
 const POP = [0, 0.55, 1.16, 0.95, 1];
 const WAVE = [-0.1, 0.07, 0.16, 0.05];
 
-type Point = readonly [x: number, y: number];
 type Loop = Point[];
 
 const isBlink = (t: number) => Math.floor(t * 12) % 40 < 2;

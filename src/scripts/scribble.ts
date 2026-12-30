@@ -1,8 +1,7 @@
 import { clamp } from "./menu/math";
+import { FRAME, reducedMotion } from "./menu/motion";
 import { addTooth, drawPencil, type Point } from "./menu/pencil";
 import { pixelRatio } from "./menu/shader";
-
-const FRAME = 1000 / 16;
 
 /** Points around a loose circle that overlaps itself, like one drawn by hand. */
 export function ring(w: number, h: number, inset = 2): Point[] {
@@ -26,7 +25,6 @@ export function ring(w: number, h: number, inset = 2): Point[] {
 export class Scribble {
   readonly el = document.createElement("canvas");
   private readonly context = this.el.getContext("2d");
-  private readonly still = matchMedia("(prefers-reduced-motion: reduce)");
   private lines: Point[][] = [];
   private w = 0;
   private h = 0;
@@ -76,7 +74,7 @@ export class Scribble {
 
   private run(duration: number, step: (k: number) => void) {
     cancelAnimationFrame(this.raf);
-    if (this.still.matches) return this.show();
+    if (reducedMotion.matches) return this.show();
     const start = performance.now();
     let last = 0;
     const tick = (now: number) => {

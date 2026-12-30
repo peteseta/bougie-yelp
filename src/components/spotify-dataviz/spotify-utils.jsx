@@ -1,7 +1,7 @@
 import "@styles/chart-palette.css";
 
 export const FONT = "var(--font-ui)";
-export const UI_FONT = "var(--font-code)";
+export const CODE_FONT = "var(--font-code)";
 
 export function fm(m) {
   if (!m) return "";

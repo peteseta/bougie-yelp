@@ -2,7 +2,7 @@ import { createGeometry, placeDrawing, wordFont } from "./menu/geometry";
 import { Chain } from "./menu/materials/chain";
 import { Doodle } from "./menu/materials/doodle";
 import { Graphite } from "./menu/materials/graphite";
-import { Motion } from "./menu/motion";
+import { FRAME, Motion, reducedMotion } from "./menu/motion";
 import { readPalette, type Palette } from "./menu/palette";
 import type { Geometry, Material } from "./menu/types";
 
@@ -19,7 +19,6 @@ const MATERIALS: Record<string, (palette: Palette) => Material> = {
   doodle: (palette) => new Doodle(palette),
 };
 
-const FRAME = 1000 / 16;
 /** How long a drawing plays before it slows down, in milliseconds. */
 const ENTRANCE = 1500;
 
@@ -28,7 +27,6 @@ class Sketch {
   private readonly material: Material;
   private readonly motion = new Motion();
   private readonly controller = new AbortController();
-  private readonly still = matchMedia("(prefers-reduced-motion: reduce)");
   private readonly observer: IntersectionObserver;
   private g: Geometry | null = null;
   private size = "";
@@ -149,7 +147,7 @@ class Sketch {
       },
       { signal },
     );
-    this.still.addEventListener("change", () => this.redraw(), { signal });
+    reducedMotion.addEventListener("change", () => this.redraw(), { signal });
   }
 
   /** Pointing at the text under a drawing doesn't count. */
@@ -166,7 +164,7 @@ class Sketch {
   }
 
   private wake() {
-    if (this.still.matches) {
+    if (reducedMotion.matches) {
       this.redraw();
       return;
     }
@@ -188,7 +186,7 @@ class Sketch {
     const rate = motion.step(running, busy, dt);
     const resting = rate === 0 && !material.isMoving?.();
     this.draw(dt * rate, dt);
-    if (resting || material.failed || this.still.matches) {
+    if (resting || material.failed || reducedMotion.matches) {
       cancelAnimationFrame(this.raf);
       this.raf = 0;
     }
@@ -203,7 +201,7 @@ class Sketch {
       material.el.remove();
       return;
     }
-    const still = this.still.matches;
+    const still = reducedMotion.matches;
     const t = (this.time += dt);
     const box = (this.word ?? this.el).getBoundingClientRect();
     const pointer = this.pointer && {

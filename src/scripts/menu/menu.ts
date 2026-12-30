@@ -12,7 +12,7 @@ import { Faces } from "./materials/faces";
 import { Graphite } from "./materials/graphite";
 import { PianoRoll } from "./materials/piano-roll";
 import { clamp, easeInOut, easeOutBack, lerp } from "./math";
-import { Motion } from "./motion";
+import { FRAME, Motion, reducedMotion } from "./motion";
 import { css, mixRgb, readPalette, type Palette } from "./palette";
 import type { FrameState, Geometry, Material } from "./types";
 import type { SectionId } from "@data/sections";
@@ -25,8 +25,6 @@ const MATERIALS: Record<SectionId, (palette: Palette) => Material> = {
   about: (palette) => new Faces(palette),
 };
 
-/** How often the materials redraw. */
-const FPS = 16;
 /** How much a word grows when it wakes. */
 const GROWTH = 2.2;
 const WEIGHT_IDLE = 580;
@@ -105,7 +103,6 @@ export class Menu {
   private readonly featuredItem: Item | undefined;
   private readonly arrow: FeaturedArrow | null = null;
   private readonly controller = new AbortController();
-  private readonly still = matchMedia("(prefers-reduced-motion: reduce)");
   private palette: Palette;
 
   private em = 0;
@@ -239,7 +236,7 @@ export class Menu {
     });
     if (
       this.open < 0 &&
-      !this.still.matches &&
+      !reducedMotion.matches &&
       matchMedia("(hover: none)").matches
     )
       this.startTour();
@@ -450,7 +447,7 @@ export class Menu {
     if (pointedAt) this.heldAwakeUntil = Math.max(this.heldAwakeUntil, now);
     return (
       this.open < 0 ||
-      this.still.matches ||
+      reducedMotion.matches ||
       now <= this.heldAwakeUntil ||
       now - item.startedAt < ENTRANCE
     );
@@ -465,7 +462,7 @@ export class Menu {
   private loop() {
     this.raf = 0;
     const now = performance.now();
-    const step = this.forceStep || now - this.lastStep >= 1000 / FPS - 3;
+    const step = this.forceStep || now - this.lastStep >= FRAME - 3;
     if (step) {
       this.forceStep = false;
       this.lastStep = now;
@@ -474,13 +471,13 @@ export class Menu {
     const moving = this.items.some(
       (item) =>
         item.size !== item.sizeTo ||
-        (item.awake && !this.still.matches && !item.resting),
+        (item.awake && !reducedMotion.matches && !item.resting),
     );
     if (moving || this.topNow !== this.top || now < this.busyUntil) this.kick();
   }
 
   private frame(now: number, step: boolean) {
-    const still = this.still.matches;
+    const still = reducedMotion.matches;
     const topT = clamp((now - this.topAt) / 460);
     const topNow = (this.topNow =
       still || topT >= 1
@@ -641,10 +638,10 @@ export class Menu {
       py: pointer?.y ?? light.y,
       moved,
       stir: this.pointerStirred,
-      still: this.still.matches,
+      still: reducedMotion.matches,
       step,
-      rate: this.still.matches ? 0 : Math.min(1, rate),
-      boil: this.still.matches ? 0 : Math.floor(t * 2.5),
+      rate: reducedMotion.matches ? 0 : Math.min(1, rate),
+      boil: reducedMotion.matches ? 0 : Math.floor(t * 2.5),
     };
     material.draw(state);
     item.textOpacity = material.textOpacity(state);
@@ -667,7 +664,7 @@ export class Menu {
     featured.toggleAttribute("data-live", live);
     if (live && step) {
       const t = item.firstDraw ? 0 : (now - item.startedAt) / 1000;
-      this.arrow?.draw(t, this.still.matches);
+      this.arrow?.draw(t, reducedMotion.matches);
     }
   }
 
@@ -751,7 +748,7 @@ export class Menu {
       },
       { signal },
     );
-    this.still.addEventListener("change", () => this.kick(true), { signal });
+    reducedMotion.addEventListener("change", () => this.kick(true), { signal });
   }
 
   private click(event: MouseEvent) {

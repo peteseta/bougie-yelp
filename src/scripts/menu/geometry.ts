@@ -1,7 +1,7 @@
 import type { Geometry } from "./types";
 
 /** Also set in CSS, on the elements that hold the words. */
-export const LINE_HEIGHT = 1.1;
+const LINE_HEIGHT = 1.1;
 export const WEIGHT_AWAKE = 760;
 
 export const wordFont = (size: number, family: string) =>

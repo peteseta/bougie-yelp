@@ -8,7 +8,7 @@ interface Props {
   sketch: Sketch;
   as?: "h1" | "h2";
 }
-const { title, sketch, as: Heading = "h2" } = Astro.props;
+const { title, sketch, as: Heading = "h2" }: Props = Astro.props;
 ---
 
 <Heading class="sketch" data-sketch={sketch}
