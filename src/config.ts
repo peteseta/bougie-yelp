@@ -1,6 +1,6 @@
 export const SITE = {
   website: "https://notbeli.blog/",
-  author: "Author",
+  author: "Pete Setabandhu",
   profile: "https://github.com/peteseta/",
   desc: "My little corner of the internet",
   title: "BougieYelp",

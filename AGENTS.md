@@ -46,7 +46,7 @@ Weblogs are short posts that link to external articles, typically with minimal c
 
 ```yaml
 ---
-author: Author
+author: Pete Setabandhu
 pubDatetime: 2025-12-20T14:23:00-08:00
 title: "Post title here"
 slug: post-title-here
@@ -112,7 +112,7 @@ Devlogs are technical posts about development work, projects, and implementation
 
 ```yaml
 ---
-author: Author
+author: Pete Setabandhu
 pubDatetime: 2025-12-20T14:23:00-08:00
 title: "What I built today"
 slug: what-i-built-today
@@ -148,7 +148,7 @@ Writings are long-form original essays, research, and in-depth articles. They ar
 
 ```yaml
 ---
-author: Author
+author: Pete Setabandhu
 pubDatetime: 2025-12-20T14:23:00-08:00
 modDatetime: 2025-12-21T10:30:00-08:00
 title: "My Essay Title"
@@ -197,7 +197,7 @@ section: blog # or software-engineering, or ai-safety-fieldbuilding
 
 ### Required Fields
 
-- **author**: Always set to `Author` (constant)
+- **author**: Always set to `Pete Setabandhu` (constant)
 - **pubDatetime**: ISO 8601 format with timezone offset `-08:00` (PST)
   - Format: `YYYY-MM-DDTHH:MM:SS-08:00`
   - Times should be believable (not all at midnight)
