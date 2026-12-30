@@ -1,197 +1,287 @@
 ---
 import type { MarkdownHeading } from "astro";
 
+/**
+ * The sections of a post. A pencil line runs down beside them as you read: it
+ * points at the section you're in, and leaves a loop at each one you've passed.
+ */
 interface Props {
   headings: MarkdownHeading[];
 }
 const items = Astro.props.headings.filter(
   ({ text, depth }) => text !== "Footnotes" && depth <= 3,
 );
+const shallowest = Math.min(...items.map(({ depth }) => depth));
 ---
 
 {
   items.length >= 2 && (
-    <aside data-toc>
-      <button class="top" type="button">
-        Back to top
+    <div class="toc" data-toc>
+      <button type="button" aria-expanded="false" aria-controls="toc-sections">
+        contents
       </button>
-      <button
-        class="toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="toc-sections"
-      >
-        Contents <span aria-hidden="true">⌄</span>
-      </button>
+      <p aria-hidden="true">contents</p>
       <nav id="toc-sections" aria-label="Contents">
-        <ul>
+        <ol>
+          <li>
+            <a href="#main-content">top</a>
+          </li>
           {items.map(({ depth, slug, text }) => (
-            <li data-depth={depth}>
+            <li style={`--indent: ${depth - shallowest}`}>
               <a href={`#${slug}`}>{text}</a>
             </li>
           ))}
-        </ul>
+        </ol>
       </nav>
-    </aside>
+    </div>
   )
 }
 
 <style>
-  aside {
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-  button {
+  .toc {
+    font-size: 16px;
+    line-height: 1.35;
     color: var(--ink-muted);
   }
-  button:hover {
-    color: var(--ink);
+  nav {
+    position: relative;
+    margin-top: 4px;
   }
   li {
-    position: relative;
+    padding: 6px 0 6px calc(32px + var(--indent, 0) * 16px);
   }
   li[hidden] {
     display: none;
   }
   a {
     display: block;
-    padding: 0.4rem 0 0.4rem 0.9rem;
-    color: var(--ink-muted);
     text-decoration: none;
     overflow-wrap: anywhere;
+    transition: color 0.2s;
   }
   a:hover,
   a[aria-current] {
     color: var(--ink);
   }
-  li[data-depth="3"] a {
-    padding-left: 1.6rem;
+  nav :global(canvas) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    color: var(--graphite-dark);
+    pointer-events: none;
   }
 
-  @media (min-width: 1280px) {
-    aside {
-      --left: calc((100vw - var(--content-width)) / 2);
-      position: fixed;
-      top: var(--toc-top, 4rem);
-      left: var(--left);
-      width: min(190px, calc(50vw - var(--measure) / 2 - var(--left) - 2rem));
-      max-height: calc(100dvh - var(--toc-top, 4rem) - 2rem);
+  @media (min-width: 761px) {
+    .toc {
+      position: sticky;
+      top: 32px;
+      max-height: calc(100dvh - 64px);
       overflow-y: auto;
-      scrollbar-width: thin;
+      scrollbar-width: none;
     }
-    .toggle,
-    aside:not(.stuck) .top {
+    button {
       display: none;
-    }
-    .top {
-      margin-bottom: 1rem;
-    }
-    ul {
-      border-left: 1px solid var(--line);
-    }
-    /* Moves down the line as the section is read */
-    a[aria-current]::before {
-      content: "";
-      position: absolute;
-      left: -1px;
-      top: calc(0.4rem + var(--section-progress, 0) * (100% - 1.8rem));
-      width: 2px;
-      height: 1rem;
-      background: var(--accent);
     }
   }
-
-  @media (max-width: 1279px) {
-    aside {
-      margin-bottom: 2rem;
-      border-block: 1px solid var(--line);
-      font-size: 1rem;
-    }
-    .top {
+  @media (max-width: 760px) {
+    p,
+    .toc:not(.open) nav {
       display: none;
     }
-    .toggle {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-      padding-block: 0.75rem;
+    button {
+      padding-block: 10px;
+      font-weight: 650;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--underline);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
     }
-    aside:not(.open) nav {
-      display: none;
-    }
-    .open .toggle span {
-      transform: rotate(180deg);
-    }
-    nav {
-      padding-bottom: 0.75rem;
-    }
+  }
+  @media (prefers-reduced-motion: reduce) {
     a {
-      padding-left: 0;
+      transition: none;
     }
   }
 </style>
 
 <script>
+  import { clamp } from "../../scripts/menu/math";
+  import type { Point } from "../../scripts/menu/pencil";
+  import { Scribble } from "../../scripts/scribble";
+
+  /** Where the line runs, and how it turns, in pixels. */
+  const STEM = 7;
+  const CORNER = 9;
+  const LOOP = 3.6;
+  const HEAD = 5.5;
+  const SPACING = 3.5;
+  /** The spring that moves the arrow. It runs a little past and settles. */
+  const PULL = 11;
+  const DAMPING = 0.68;
+
   /** Where the page stands still under the reader's eyes, from the top. */
   const readingLine = () => Math.min(180, innerHeight * 0.25);
-  const TOP = 32;
+
+  interface Place {
+    x: number;
+    y: number;
+  }
+
+  /** Down past each section that's done, and across to the current one. */
+  function route(tip: Place, passed: number[]): Point[][] {
+    const line: Point[] = [[STEM, 2]];
+    const down = (to: number) => {
+      const from = line[line.length - 1][1];
+      const steps = Math.max(1, Math.round((to - from) / SPACING));
+      for (let i = 1; i <= steps; i++)
+        line.push([STEM, from + ((to - from) * i) / steps]);
+    };
+    for (const y of passed) {
+      // Opens as the arrow moves away
+      const r = LOOP * clamp((tip.y - CORNER - y) / 16);
+      if (r < 0.4) continue;
+      down(y - r * 1.2);
+      for (let i = 1; i <= 16; i++) {
+        const angle = (i / 16) * 2 * Math.PI;
+        line.push([
+          STEM + r - r * Math.cos(angle),
+          y + r * Math.sin(angle) + (i / 16 - 0.5) * r * 2.4,
+        ]);
+      }
+    }
+    const last = line[line.length - 1][1];
+    const corner = Math.min(CORNER, Math.max(0, tip.y - last));
+    down(tip.y - corner);
+    for (let i = 1; i <= 6; i++) {
+      const angle = ((i / 6) * Math.PI) / 2;
+      line.push([
+        STEM + CORNER * (1 - Math.cos(angle)),
+        tip.y - corner + corner * Math.sin(angle),
+      ]);
+    }
+    const reach = tip.x - STEM - CORNER;
+    const steps = Math.max(1, Math.round(reach / SPACING));
+    for (let i = 1; i <= steps; i++)
+      line.push([STEM + CORNER + (reach * i) / steps, tip.y]);
+    const head: Point[] = [
+      [tip.x - HEAD, tip.y - HEAD * 0.9],
+      [tip.x - HEAD * 0.45, tip.y - HEAD * 0.42],
+      [tip.x, tip.y],
+      [tip.x - HEAD * 0.5, tip.y + HEAD * 0.4],
+      [tip.x - HEAD, tip.y + HEAD * 0.85],
+    ];
+    return [line, head];
+  }
+
   let dispose = () => {};
 
   function setup() {
     dispose();
     const toc = document.querySelector<HTMLElement>("[data-toc]");
+    const nav = toc?.querySelector("nav");
+    const toggle = toc?.querySelector("button");
     const article = document.getElementById("article");
-    const toggle = toc?.querySelector<HTMLButtonElement>(".toggle");
-    if (!toc || !article || !toggle) return;
+    if (!toc || !nav || !toggle || !article) return;
 
-    const entries = Array.from(
-      toc.querySelectorAll<HTMLAnchorElement>("nav a"),
-    ).flatMap((link) => {
-      const heading = document.getElementById(
-        decodeURIComponent(link.hash.slice(1)),
-      );
-      return heading ? [{ link, heading, item: link.parentElement! }] : [];
+    const entries = Array.from(nav.querySelectorAll("a")).flatMap((link) => {
+      const id = decodeURIComponent(link.hash.slice(1));
+      const target = document.getElementById(id);
+      return target ? [{ link, target, item: link.parentElement! }] : [];
     });
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
     const controller = new AbortController();
     const { signal } = controller;
-    let frame = 0;
+    const pencil = new Scribble(1.6);
+    nav.append(pencil.el);
+
+    let goal: Place = { x: 0, y: 0 };
+    let tip: Place | null = null;
+    let speed: Place = { x: 0, y: 0 };
+    let passed: number[] = [];
+    let reading = 0;
+    let moving = 0;
+    let last = 0;
+    let strokes = 0;
 
     const setOpen = (open: boolean) => {
       toc.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      schedule();
+    };
+
+    const paint = () => {
+      if (!tip) return;
+      pencil.set(Math.max(30, tip.x + 4), nav.offsetHeight, route(tip, passed));
+      pencil.show(Math.floor(strokes) % 4);
+    };
+
+    const move = (now: number) => {
+      moving = 0;
+      if (!tip) return;
+      const dt = Math.min(0.032, (now - last) / 1000);
+      last = now;
+      for (const axis of ["x", "y"] as const) {
+        const pull = PULL * PULL * (goal[axis] - tip[axis]);
+        speed[axis] += (pull - 2 * DAMPING * PULL * speed[axis]) * dt;
+        tip[axis] += speed[axis] * dt;
+      }
+      strokes += dt * 7;
+      const away = Math.hypot(goal.x - tip.x, goal.y - tip.y);
+      if (away < 0.3 && Math.hypot(speed.x, speed.y) < 4) tip = { ...goal };
+      else moving = requestAnimationFrame(move);
+      paint();
     };
 
     const update = () => {
-      frame = 0;
+      reading = 0;
       const box = article.getBoundingClientRect();
-      toc.classList.toggle("stuck", box.top <= TOP);
-      toc.style.setProperty("--toc-top", `${Math.max(TOP, box.top)}px`);
-      toc.style.visibility = box.bottom < 0 ? "hidden" : "";
-
       // Headings inside a closed <details> aren't part of the page yet.
-      const visible = entries.filter(({ heading, item }) => {
-        item.hidden = !!heading.closest("details:not([open])");
+      const visible = entries.filter(({ target, item }) => {
+        item.hidden = !!target.closest("details:not([open])");
         return !item.hidden;
       });
       const line = readingLine();
       const top = (i: number) =>
-        visible[i]?.heading.getBoundingClientRect().top ?? box.bottom;
-      const current = visible.findLastIndex((_, i) => top(i) <= line);
-      visible.forEach(({ link, item }, i) => {
-        if (i !== current) return link.removeAttribute("aria-current");
-        const length = Math.max(1, top(i + 1) - top(i));
-        const progress = Math.min(1, (line - top(i)) / length);
-        link.setAttribute("aria-current", "location");
-        item.style.setProperty("--section-progress", String(progress));
+        visible[i]?.target.getBoundingClientRect().top ?? box.bottom;
+      const current = Math.max(
+        0,
+        visible.findLastIndex((_, i) => top(i) <= line),
+      );
+      visible.forEach(({ link }, i) => {
+        if (i === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
+      if (!nav.offsetHeight) return;
+
+      const { link } = visible[current];
+      const row = parseFloat(getComputedStyle(link).lineHeight);
+      const middle = (el: HTMLElement) => el.offsetTop + row / 2;
+      // On a name with several lines, the arrow goes down them on the way.
+      const length = Math.max(1, top(current + 1) - top(current));
+      const read = clamp((line - top(current)) / length);
+      goal = {
+        x: link.offsetLeft - 8,
+        y: middle(link) + read * (link.offsetHeight - row),
+      };
+      passed = visible.slice(0, current + 1).map(({ link }) => middle(link));
+      if (toc.scrollHeight > toc.clientHeight + 1)
+        toc.scrollTop = goal.y - toc.clientHeight / 2;
+
+      if (!tip || still.matches) {
+        tip = { ...goal };
+        speed = { x: 0, y: 0 };
+        paint();
+      } else if (!moving && (tip.x !== goal.x || tip.y !== goal.y)) {
+        last = performance.now();
+        moving = requestAnimationFrame(move);
+      } else if (!moving) paint();
     };
     const schedule = () => {
-      frame ||= requestAnimationFrame(update);
+      reading ||= requestAnimationFrame(update);
     };
 
-    toc
-      .querySelector(".top")
-      ?.addEventListener("click", () => scrollTo({ top: 0 }), { signal });
     toggle.addEventListener(
       "click",
       () => setOpen(!toc.classList.contains("open")),
@@ -200,30 +290,32 @@ const items = Astro.props.headings.filter(
     toc.addEventListener(
       "keydown",
       (event) => {
-        if (event.key !== "Escape") return;
+        if (event.key !== "Escape" || !toc.classList.contains("open")) return;
         setOpen(false);
         toggle.focus();
       },
       { signal },
     );
-    document.addEventListener(
+    toc.addEventListener(
       "click",
       ({ target }) => {
-        const inside = target instanceof Element && toc.contains(target);
-        if (!inside || target.closest("a")) setOpen(false);
+        if (target instanceof Element && target.closest("a")) setOpen(false);
       },
       { signal },
     );
     article.addEventListener("toggle", schedule, { capture: true, signal });
     addEventListener("scroll", schedule, { passive: true, signal });
     addEventListener("resize", schedule, { signal });
+    document.addEventListener("theme:change", paint, { signal });
     const observer = new ResizeObserver(schedule);
     observer.observe(article);
-    update();
+    observer.observe(nav);
     dispose = () => {
       controller.abort();
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      cancelAnimationFrame(reading);
+      cancelAnimationFrame(moving);
+      pencil.dispose();
     };
   }
 

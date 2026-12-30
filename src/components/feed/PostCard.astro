@@ -1,8 +1,8 @@
 ---
-import { formatShortDate } from "@utils/formatDate";
-import getPostType from "@utils/getPostType";
+import { formatLongDate } from "@utils/formatDate";
 import type { CollectionEntry } from "astro:content";
 
+/** Something I wrote. It looks like the lists of writing in the sections. */
 interface Props {
   post: CollectionEntry<"blog">;
 }
@@ -11,19 +11,26 @@ const { title, pubDatetime, description } = post.data;
 ---
 
 <article class="feed-entry">
-  <div class="meta">
-    <time datetime={pubDatetime.toISOString()}
-      >{formatShortDate(pubDatetime)}</time
-    > · {getPostType(post)}
-  </div>
   <h3><a href={`/posts/${post.id}/`}>{title}</a></h3>
   <p>{description}</p>
+  <p>
+    {post.data.type} ·
+    <time datetime={pubDatetime.toISOString()}
+      >{formatLongDate(pubDatetime)}</time
+    >
+  </p>
 </article>
 
 <style>
+  h3 {
+    margin-bottom: 4px;
+    font-size: 19px;
+    font-weight: 660;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
   p {
-    margin-top: 0.4rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
+    font-size: 16px;
+    color: var(--ink-muted);
   }
 </style>

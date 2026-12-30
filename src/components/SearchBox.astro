@@ -1,63 +1,106 @@
-<form role="search" data-search>
-  <label class="sr-only" for="search-input">Search posts</label>
-  <input
-    id="search-input"
-    type="search"
-    name="q"
-    placeholder="Search posts…"
-    autocomplete="off"
-    spellcheck="false"
-  />
-</form>
-<p class="meta" role="status" data-search-status></p>
-<ol data-search-results></ol>
+<div class="search">
+  <form role="search" data-search>
+    <label class="sr-only" for="search-input">Search posts</label>
+    <input
+      id="search-input"
+      type="search"
+      name="q"
+      placeholder="a title or a website"
+      autocomplete="off"
+      spellcheck="false"
+    />
+  </form>
+  <p class="status" role="status" data-search-status></p>
+  <ol data-search-results></ol>
+</div>
 <template data-search-result>
   <li>
     <a></a>
-    <p class="meta"></p>
+    <p></p>
   </li>
 </template>
 
 <style>
+  /* The same columns as components/section/Split.astro */
+  .search {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    gap: 40px 56px;
+  }
   form,
   ol {
+    grid-column: 2;
     max-width: var(--measure);
+  }
+  form {
+    position: relative;
+    padding-bottom: 14px;
   }
   input {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    background: var(--surface);
-    font-size: 1.125rem;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    font: 450 clamp(1.5rem, 2.7vw, 2rem) / 1.34 var(--font-reading);
+    appearance: none;
   }
   input::placeholder {
-    color: var(--ink-muted);
+    color: var(--ink-idle);
     opacity: 1;
   }
-  [data-search-status] {
-    margin: 1.25rem 0;
+  /* The pencil line shows where you're typing. */
+  input:focus-visible {
+    outline: none;
   }
-  li {
-    margin-bottom: 1.4rem;
+  form :global(canvas) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    max-width: none;
+    color: var(--ink-idle);
+    pointer-events: none;
+  }
+  form:focus-within :global(canvas) {
+    color: var(--graphite-dark);
+  }
+  .status {
+    font-size: 16px;
+    color: var(--ink-muted);
+  }
+  li + li {
+    margin-top: 34px;
   }
   li a {
-    font-size: 1.1875rem;
-    font-weight: 650;
-    line-height: 1.3;
+    font-size: 19px;
+    font-weight: 660;
+    line-height: 1.25;
     text-decoration-color: transparent;
   }
   li a:hover {
     text-decoration-color: currentColor;
   }
   li p {
-    margin-top: 0.15rem;
+    margin-top: 4px;
+    font-size: 16px;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 760px) {
+    .search {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 24px;
+    }
+    form,
+    ol {
+      grid-column: 1;
+    }
   }
 </style>
 
 <script>
   import type { SearchEntry } from "../pages/search.json";
   import Fuse from "fuse.js";
+  import type { Point } from "../scripts/menu/pencil";
+  import { Scribble } from "../scripts/scribble";
 
   const MIN_LENGTH = 2;
   let index: Promise<Fuse<SearchEntry>> | undefined;
@@ -69,13 +112,41 @@
       keys: [
         { name: "title", weight: 3 },
         { name: "description", weight: 1 },
-        { name: "tags", weight: 1 },
       ],
       minMatchCharLength: MIN_LENGTH,
       ignoreLocation: true,
-      threshold: 0.3,
+      threshold: 0.2,
     });
   }
+
+  /** A pencil line to write on. It goes over itself again on focus. */
+  function underline(form: HTMLFormElement, input: HTMLInputElement) {
+    const controller = new AbortController();
+    const { signal } = controller;
+    const pencil = new Scribble(1.7);
+    form.append(pencil.el);
+    const observer = new ResizeObserver(() => {
+      const w = form.clientWidth;
+      const steps = Math.round(w / 4);
+      const line = Array.from({ length: steps + 1 }, (_, i): Point => {
+        const x = 2 + ((w - 4) * i) / steps;
+        return [x, 7 + Math.sin(x / 75) * 1.8];
+      });
+      pencil.set(w, 14, [line]);
+    });
+    observer.observe(form);
+    pencil.play(700);
+    input.addEventListener("focus", () => pencil.stir(), { signal });
+    input.addEventListener("blur", () => pencil.draw(), { signal });
+    document.addEventListener("theme:change", () => pencil.draw(), { signal });
+    dispose = () => {
+      controller.abort();
+      observer.disconnect();
+      pencil.dispose();
+    };
+  }
+
+  let dispose = () => {};
 
   function setup() {
     const form = document.querySelector<HTMLFormElement>("[data-search]");
@@ -128,8 +199,10 @@
     form.addEventListener("submit", (event) => event.preventDefault());
     input.value = new URLSearchParams(location.search).get("q") ?? "";
     input.focus();
+    underline(form, input);
     void search();
   }
 
+  document.addEventListener("astro:before-swap", () => dispose());
   document.addEventListener("astro:page-load", setup);
 </script>

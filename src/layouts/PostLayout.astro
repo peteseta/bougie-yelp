@@ -8,9 +8,7 @@ import SidebarFootnotes from "@components/post/SidebarFootnotes.astro";
 import TableOfContents from "@components/post/TableOfContents.astro";
 import { SITE } from "@config";
 import { sectionHref } from "@data/sections";
-import { formatLongDate, formatTime } from "@utils/formatDate";
-import getPostType from "@utils/getPostType";
-import { slugifyStr } from "@utils/slugify";
+import { formatLongDate } from "@utils/formatDate";
 import { render, type CollectionEntry } from "astro:content";
 import PageLayout from "./PageLayout.astro";
 
@@ -21,16 +19,16 @@ interface Props {
 }
 
 const { post, newer, older } = Astro.props;
-const { title, pubDatetime, modDatetime, tags, ogImage, section } = post.data;
+const { title, pubDatetime, modDatetime, ogImage, section } = post.data;
 const { Content, headings } = await render(post);
 
-const isLongForm = getPostType(post) !== "weblog";
+const isLongForm = post.data.type !== "weblog";
 const updated = modDatetime && modDatetime > pubDatetime ? modDatetime : null;
 const date = updated ?? pubDatetime;
 const ogImageUrl = typeof ogImage === "string" ? ogImage : ogImage?.src;
 const neighbours = [
-  { label: "Newer", post: newer },
-  { label: "Older", post: older },
+  { label: "newer", post: newer },
+  { label: "older", post: older },
 ];
 ---
 
@@ -45,124 +43,113 @@ const neighbours = [
   {modDatetime}
 >
   <MathStyles slot="head" {post} />
-  <div class="column">
-    <header>
-      <h1>{title}</h1>
-      <p class="meta">
-        {updated && "Updated "}
-        <time datetime={date.toISOString()}>{formatLongDate(date)}</time>
-        at {formatTime(date)}
-      </p>
-    </header>
-
-    {isLongForm && <TableOfContents {headings} />}
-
-    <article id="article" class="prose">
-      <Content components={{ LinkCard }} />
-    </article>
-
-    <ul class="tags" aria-label="Tags">
-      {
-        tags.map((tag) => (
-          <li>
-            <a href={`/tags/${slugifyStr(tag)}/`}>{tag}</a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <nav class="neighbours" aria-label="More posts">
+  <header>
+    <h1>{title}</h1>
+  </header>
+  <div class="post">
+    <div class="split">
+      <div class="aside">
+        <p>
+          {updated && "Updated "}
+          <time datetime={date.toISOString()}>{formatLongDate(date)}</time>
+        </p>
+        {isLongForm && <TableOfContents {headings} />}
+      </div>
+      <div class="text">
+        <article id="article" class="prose">
+          <Content components={{ LinkCard }} />
+        </article>
+        {isLongForm && <SidebarFootnotes />}
+      </div>
+    </div>
+    <nav aria-label="More posts">
       {
         neighbours.map(
           ({ label, post }) =>
             post && (
-              <a href={`/posts/${post.id}/`} class={label.toLowerCase()}>
-                <span class="meta">{label}</span>
-                {post.data.title}
-              </a>
+              <p class="split">
+                <span>{label}</span>
+                <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+              </p>
             ),
         )
       }
     </nav>
-    {isLongForm && <SidebarFootnotes />}
   </div>
   <FootnotePopover />
   <CodeTools />
 </PageLayout>
 
 <style>
-  .column {
-    position: relative;
-    max-width: var(--measure);
-    margin-inline: auto;
-    padding-top: clamp(1.25rem, 4vw, 3rem);
-  }
   header {
-    margin-bottom: 2.5rem;
+    margin-block: var(--space-above) var(--space-heading);
   }
   h1 {
-    font-size: clamp(2.125rem, 5.2vw, 3.75rem);
+    max-width: 17em;
+    font-size: clamp(2.125rem, 5.2vw, 4rem);
     font-weight: 720;
     line-height: 1.08;
     letter-spacing: -0.01em;
     text-wrap: balance;
     overflow-wrap: break-word;
   }
-  header .meta {
-    margin-top: 1rem;
-    font-size: 1rem;
+  /* The same columns as components/section/Split.astro */
+  .split {
+    --gap: 56px;
+    display: grid;
+    grid-template-columns: var(--columns, minmax(0, 3fr) minmax(0, 8fr));
+    gap: 16px var(--gap);
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.1rem;
-    margin-top: 3rem;
-    font-size: 0.9375rem;
+  .aside > p,
+  nav span {
+    font-size: 16px;
     color: var(--ink-muted);
   }
-  .tags a:hover {
-    color: var(--ink);
+  .aside > p {
+    margin: 3px 0 32px;
   }
-  .neighbours {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem 2rem;
-    margin-top: 1.75rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--line);
+  .text {
+    position: relative;
+    max-width: var(--measure);
   }
-  .neighbours a {
-    font-size: 1.125rem;
-    font-weight: 620;
-    line-height: 1.3;
+  nav {
+    margin-top: var(--space-part);
+  }
+  nav .split {
+    align-items: baseline;
+  }
+  nav .split + .split {
+    margin-top: 20px;
+  }
+  nav a {
+    max-width: var(--measure);
+    font-size: 19px;
+    font-weight: 660;
+    line-height: 1.25;
     text-decoration-color: transparent;
     text-wrap: balance;
   }
-  .neighbours a:hover {
+  nav a:hover {
     text-decoration-color: currentColor;
   }
-  .neighbours .meta {
-    display: block;
-    margin-bottom: 0.25rem;
-  }
-  .older {
-    grid-column: 2;
-    text-align: right;
-  }
 
-  /* With room on both sides, the title can run past the text. */
+  /* With notes on the right as well, the text goes in the middle of the page. */
   @media (min-width: 1280px) {
-    h1 {
-      margin-right: calc((var(--measure) - var(--content-width)) / 2);
+    .post:has(:global([data-footnotes])) {
+      --side: calc((var(--content-width) - 600px) / 2);
+      --columns: calc(var(--side) - 56px) 600px;
     }
   }
-  @media (max-width: 560px) {
-    .neighbours {
-      grid-template-columns: 1fr;
+  @media (max-width: 760px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 28px;
     }
-    .older {
-      grid-column: 1;
-      text-align: left;
+    .aside > p {
+      margin: 0;
+    }
+    nav .split {
+      row-gap: 2px;
     }
   }
 </style>

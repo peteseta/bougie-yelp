@@ -1,7 +1,7 @@
 ---
 import MathStyles from "@components/post/MathStyles.astro";
 import { extractLinkCardUrls } from "@utils/extractLinkCardUrl";
-import { formatShortDate } from "@utils/formatDate";
+import { formatLongDate } from "@utils/formatDate";
 import { getHost, getLinkpostTarget, hasCommentary } from "@utils/linkposts";
 import { render, type CollectionEntry } from "astro:content";
 import FeedLinkPlaceholder from "./FeedLinkPlaceholder.astro";
@@ -17,37 +17,22 @@ const Commentary = hasCommentary(post) ? (await render(post)).Content : null;
 ---
 
 <article class="feed-entry">
-  <div class="meta">
+  <h3><a {href}>{title}</a></h3>
+  <p class="details">
+    {host && `${host} · `}
+    {
+      moreLinks.map((url) => (
+        <>
+          <a href={url}>{getHost(url)}</a> ·{" "}
+        </>
+      ))
+    }
     <a href={`/posts/${post.id}/`} aria-label={`Permalink: ${title}`}
       ><time datetime={pubDatetime.toISOString()}
-        >{formatShortDate(pubDatetime)}</time
+        >{formatLongDate(pubDatetime)}</time
       ></a
     >
-  </div>
-  <h3>
-    <a {href}
-      >{title}{
-        host && (
-          <span class="arrow" aria-hidden="true">
-            {" "}
-            ↗
-          </span>
-        )
-      }</a
-    >
-  </h3>
-  {host && <p class="meta">{host}</p>}
-  {
-    moreLinks.length > 0 && (
-      <ul class="meta">
-        {moreLinks.map((url) => (
-          <li>
-            <a href={url}>{getHost(url)} ↗</a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+  </p>
   {
     Commentary && (
       <div class="commentary">
@@ -59,21 +44,23 @@ const Commentary = hasCommentary(post) ? (await render(post)).Content : null;
 </article>
 
 <style>
-  .meta a {
+  h3 {
+    font: 450 1.1875rem/1.4 var(--font-reading);
+  }
+  .details {
+    margin-top: 2px;
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+  .details a {
     text-decoration-color: transparent;
   }
-  .meta a:hover {
+  .details a:hover {
     text-decoration-color: currentColor;
   }
-  .arrow {
-    font-size: 0.8em;
-    white-space: nowrap;
-  }
-  .meta:not(:first-child) {
-    margin-top: 0.2rem;
-  }
   .commentary {
-    line-height: 1.65;
+    font: 400 1.0625rem/1.6 var(--font-reading);
+    color: var(--ink-soft);
     overflow-wrap: anywhere;
   }
   .commentary :global(:is(p, blockquote, ul, ol, pre)) {

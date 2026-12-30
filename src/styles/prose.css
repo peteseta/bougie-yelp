@@ -14,28 +14,26 @@
   }
 
   .prose :where(h1, h2, h3, h4) {
-    font-weight: 650;
+    font-family: var(--font-ui);
+    font-weight: 700;
     line-height: 1.2;
     text-wrap: balance;
     scroll-margin-top: 2rem;
   }
 
   .prose h1 {
-    margin: 2.2em 0 0.7em;
-    padding-bottom: 0.35em;
-    border-bottom: 1px solid var(--line);
-    font-size: 1.75em;
+    margin: 2.4em 0 0.6em;
+    font-size: 1.6em;
   }
 
   .prose h2 {
-    margin: 2em 0 0.6em;
-    font-size: 1.45em;
+    margin: 2em 0 0.5em;
+    font-size: 1.25em;
   }
 
   .prose h3 {
-    margin: 1.8em 0 0.5em;
-    font-size: 1.2em;
-    font-style: italic;
+    margin: 1.8em 0 0.4em;
+    font-size: 1.05em;
   }
 
   .prose h4 {
@@ -68,14 +66,20 @@
 
   .prose blockquote {
     padding-left: 1.1em;
-    border-left: 3px solid var(--line-strong);
+    border-left: 3px solid var(--line);
     color: var(--ink-soft);
   }
 
   .prose hr {
     margin-block: 3em;
     border: 0;
-    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--ink-idle);
+  }
+
+  .prose hr::before {
+    content: "~";
+    font: 700 2rem/1 var(--font-ui);
   }
 
   .prose :where(img, video, iframe, embed, object) {
@@ -110,14 +114,17 @@
 
   .prose :where(th, td) {
     padding: 0.5em 0.75em;
-    border: 1px solid var(--line);
     text-align: left;
     vertical-align: baseline;
   }
 
+  .prose :where(th, td):first-child {
+    padding-left: 0;
+  }
+
   .prose th {
-    background: var(--surface);
-    font-weight: 650;
+    font: 650 0.9em/1.5 var(--font-ui);
+    color: var(--ink-muted);
   }
 
   .prose :not(pre) > code {
@@ -132,7 +139,6 @@
     margin-block: 1.7em;
     padding: 1em 1.15em;
     overflow-x: auto;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
     font-size: 0.875rem;
     line-height: 1.7;
@@ -153,8 +159,27 @@
     line-height: 0;
   }
 
-  .prose sup a[data-footnote-ref] {
-    text-underline-offset: 1px;
+  /* A pencil ring goes around the number: see SidebarFootnotes.astro. */
+  .prose a[data-footnote-ref] {
+    position: relative;
+    display: inline-block;
+    margin-inline: 0.45em 0.35em;
+    font: 650 0.95em/1 var(--font-ui);
+    text-decoration: none;
+  }
+
+  .prose a[data-footnote-ref] canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    color: var(--ink-idle);
+    pointer-events: none;
+  }
+
+  .prose a[data-footnote-ref].active canvas {
+    color: var(--graphite-dark);
   }
 
   /* Footnotes show beside the text, or in a sheet on small screens. */

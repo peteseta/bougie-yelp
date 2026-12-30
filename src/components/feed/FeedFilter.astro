@@ -28,19 +28,18 @@ const { filter } = Astro.props;
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.95rem;
-    font-size: 0.9375rem;
-    color: var(--ink-muted);
+    gap: 2px 14px;
   }
-  a {
+  /* Over the color that Split gives links beside a heading */
+  ul a {
+    color: var(--ink-muted);
     text-decoration-color: transparent;
   }
-  a:hover {
+  ul a:hover {
     color: var(--ink);
   }
-  a[aria-current] {
+  ul a[aria-current] {
     color: var(--ink);
-    font-weight: 620;
     text-decoration-color: currentColor;
   }
 </style>

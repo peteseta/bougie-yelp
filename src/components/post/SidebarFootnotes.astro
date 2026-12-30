@@ -1,5 +1,6 @@
 ---
-// With room beside the text, each footnote sits next to where it's mentioned.
+// With room beside the text, each footnote sits next to where it's mentioned,
+// with a pencil arrow from the line it belongs to.
 ---
 
 <aside data-footnote-rail aria-label="Footnotes"></aside>
@@ -10,45 +11,95 @@
   }
   @media (min-width: 1280px) {
     aside {
+      --arrow: 44px;
       position: absolute;
       top: 0;
       bottom: 0;
-      left: calc(100% + 1.75rem);
+      left: 100%;
       display: block;
-      width: min(17rem, calc(50vw - var(--measure) / 2 - 3rem));
+      width: var(--side);
       pointer-events: none;
     }
   }
   aside :global(.footnote) {
     position: absolute;
-    left: 0;
-    width: 100%;
-    font: 400 0.875rem/1.5 var(--font-reading);
+    left: var(--arrow);
+    right: 0;
+    font: 400 0.9375rem/1.5 var(--font-reading);
     color: var(--ink-muted);
     overflow-wrap: anywhere;
     pointer-events: auto;
+    transition: color 0.2s;
   }
-  aside :global(.footnote:is(:hover, :focus-within, .active)) {
+  aside :global(.footnote:is(:focus-within, .active)) {
     color: var(--ink);
   }
-  aside :global(.number) {
-    margin-right: 0.4rem;
-    font: 650 0.75rem/1 var(--font-ui);
-    color: var(--accent);
-  }
-  aside :global(p) {
-    display: inline;
+  aside :global(.footnote p + p) {
+    margin-top: 0.6em;
   }
   aside :global([data-footnote-backref]) {
     display: none;
   }
-  :global(a[data-footnote-ref].active) {
-    color: var(--accent);
+  aside :global(canvas) {
+    position: absolute;
+    left: 0;
+    max-width: none;
+    color: var(--ink-idle);
+  }
+  aside :global(canvas.active) {
+    color: var(--graphite-dark);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    aside :global(.footnote) {
+      transition: none;
+    }
   }
 </style>
 
 <script>
-  const GAP = 16;
+  import type { Point } from "../../scripts/menu/pencil";
+  import { ring, Scribble } from "../../scripts/scribble";
+  import spaceOut from "../../utils/spaceOut";
+
+  const GAP = 22;
+  /** Room around an arrow for its head, in pixels. */
+  const PAD = 10;
+  const HEAD = 5;
+
+  /** A curve from the line of text at `from` to the note at `to`. */
+  function arrow(from: number, to: number, w: number): Point[][] {
+    const start = 8;
+    const end = w - 10;
+    const steps = Math.max(
+      8,
+      Math.round(Math.hypot(end - start, to - from) / 3.5),
+    );
+    const bend = (end - start) * 0.62;
+    const shaft = Array.from({ length: steps + 1 }, (_, i): Point => {
+      const k = i / steps;
+      const a = (1 - k) ** 3;
+      const b = 3 * (1 - k) ** 2 * k;
+      const c = 3 * (1 - k) * k ** 2;
+      const d = k ** 3;
+      // A short hop where the note is level with its line
+      const hop = Math.abs(to - from) < 6 ? -4 * Math.sin(k * Math.PI) : 0;
+      return [
+        a * start + b * (start + bend) + c * (end - bend) + d * end,
+        (a + b) * from + (c + d) * to + hop,
+      ];
+    });
+    return [
+      shaft,
+      [
+        [end - HEAD, to - HEAD],
+        [end - HEAD * 0.4, to - HEAD * 0.45],
+        [end, to],
+        [end - HEAD * 0.5, to + HEAD * 0.4],
+        [end - HEAD * 1.1, to + HEAD * 0.7],
+      ],
+    ];
+  }
+
   let dispose = () => {};
 
   function setup() {
@@ -62,21 +113,28 @@
 
     const notes = Array.from(
       article.querySelectorAll<HTMLElement>("section[data-footnotes] li[id]"),
-    ).flatMap((source, i) => {
+    ).flatMap((source) => {
       const link = article.querySelector<HTMLAnchorElement>(
         `a[data-footnote-ref][href="#${CSS.escape(source.id)}"]`,
       );
       if (!link) return [];
       const el = document.createElement("div");
       el.className = "footnote";
-      const number = document.createElement("span");
-      number.className = "number";
-      number.textContent = `${i + 1}`;
-      el.append(number, ...source.cloneNode(true).childNodes);
+      el.append(...source.cloneNode(true).childNodes);
+      const pointer = new Scribble(1.4);
+      const circle = new Scribble(1.2);
+      const note = { el, link, pointer, circle };
 
       const setActive = (active: boolean) => {
-        el.classList.toggle("active", active);
-        link.classList.toggle("active", active);
+        for (const target of [el, link, pointer.el])
+          target.classList.toggle("active", active);
+        if (active) {
+          pointer.stir();
+          circle.stir();
+        } else {
+          pointer.draw();
+          circle.draw();
+        }
       };
       for (const target of [el, link]) {
         target.addEventListener("mouseenter", () => setActive(true), {
@@ -86,6 +144,8 @@
           signal,
         });
       }
+      link.addEventListener("focus", () => setActive(true), { signal });
+      link.addEventListener("blur", () => setActive(false), { signal });
       link.addEventListener(
         "click",
         (event) => {
@@ -94,26 +154,84 @@
         },
         { signal },
       );
-      return [{ el, link }];
+      link.append(circle.el);
+      return [note];
     });
     if (!notes.length) return;
-    rail.replaceChildren(...notes.map(({ el }) => el));
+    rail.replaceChildren(
+      ...notes.flatMap(({ el, pointer }) => [pointer.el, el]),
+    );
 
     const place = () => {
-      const top = rail.getBoundingClientRect().top;
-      let free = 0;
-      for (const { el, link } of notes) {
-        const y = Math.max(link.getBoundingClientRect().top - top - 2, free);
-        el.style.top = `${y}px`;
-        free = y + el.offsetHeight + GAP;
+      for (const { link, circle } of notes) {
+        const w = link.offsetWidth + 11;
+        const h = 21;
+        circle.set(w, h, [ring(w, h)]);
       }
+      if (!rail.offsetParent) return;
+      const top = rail.getBoundingClientRect().top;
+      const row = parseFloat(getComputedStyle(notes[0].el).lineHeight);
+      const width = notes[0].el.offsetLeft;
+      const lines = notes.map(({ link }) => {
+        const box = link.getBoundingClientRect();
+        return box.top - top + box.height / 2 + 3;
+      });
+      const tops = spaceOut(
+        notes.map(({ el }, i) => ({
+          y: lines[i] - row / 2,
+          height: el.offsetHeight,
+        })),
+        GAP,
+      );
+      notes.forEach(({ el, pointer }, i) => {
+        const from = lines[i];
+        const to = tops[i] + row / 2;
+        const start = Math.min(from, to) - PAD;
+        el.style.top = `${tops[i]}px`;
+        pointer.el.style.top = `${start}px`;
+        pointer.set(
+          width,
+          Math.abs(to - from) + 2 * PAD,
+          arrow(from - start, to - start, width),
+        );
+      });
     };
+
+    // Each one is drawn as its line comes into view.
+    const seen = new IntersectionObserver(
+      (changes) => {
+        for (const { target, isIntersecting } of changes) {
+          if (!isIntersecting) continue;
+          seen.unobserve(target);
+          const note = notes.find(({ link }) => link === target);
+          note?.circle.play(450);
+          note?.pointer.play(600);
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
     const observer = new ResizeObserver(place);
     observer.observe(article);
     observer.observe(rail);
+    for (const { link } of notes) seen.observe(link);
+    document.addEventListener(
+      "theme:change",
+      () => {
+        for (const { pointer, circle } of notes) {
+          pointer.draw();
+          circle.draw();
+        }
+      },
+      { signal },
+    );
     dispose = () => {
       controller.abort();
       observer.disconnect();
+      seen.disconnect();
+      for (const { pointer, circle } of notes) {
+        pointer.dispose();
+        circle.dispose();
+      }
     };
   }
 
