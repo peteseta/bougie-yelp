@@ -1,5 +1,5 @@
-import { getCollection, type CollectionEntry } from "astro:content";
-import getSortedPosts from "./getSortedPosts";
+import type { CollectionEntry } from "astro:content";
+import getPosts from "./getPosts";
 
 type Post = CollectionEntry<"blog">;
 export type FeedName = "all" | CollectionEntry<"blog">["data"]["type"];
@@ -22,7 +22,7 @@ export const FEED_PAGE_SIZE = 25;
 
 /** The posts in a feed, and the featured writing that sits above it. */
 export async function getFeedPosts(filter: FeedName) {
-  const posts = getSortedPosts(await getCollection("blog"));
+  const posts = await getPosts();
   const showsFeatured = filter === "all" || filter === "writing";
   const isFeatured = (post: Post) =>
     showsFeatured && !!post.data.featured && post.data.type === "writing";

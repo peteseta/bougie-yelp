@@ -1,17 +1,13 @@
-import { getCollection } from "astro:content";
 import type { PostSection } from "@data/sections";
+import getPosts from "./getPosts";
 
 /** A section's posts, newest first: its own writing, and links to others'. */
 export default async function getSectionPosts(section: PostSection) {
-  const posts = await getCollection(
-    "blog",
-    ({ data }) => !data.draft && data.section === section,
-  );
-  posts.sort(
-    (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime(),
+  const posts = (await getPosts()).filter(
+    ({ data }) => data.section === section,
   );
   return {
-    writing: posts.filter((post) => post.data.type !== "weblog"),
-    links: posts.filter((post) => post.data.type === "weblog"),
+    writing: posts.filter(({ data }) => data.type !== "weblog"),
+    links: posts.filter(({ data }) => data.type === "weblog"),
   };
 }

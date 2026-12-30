@@ -1,6 +1,6 @@
 ---
 import FeedLinkPlaceholder from "@components/feed/FeedLinkPlaceholder.astro";
-import getPostsByMonth from "@utils/getPostsByMonth";
+import { formatMonth } from "@utils/formatDate";
 import { getLinkpostTarget, hasCommentary } from "@utils/linkposts";
 import { render, type CollectionEntry } from "astro:content";
 
@@ -16,16 +16,18 @@ interface Props {
 const { posts, limit = 10 } = Astro.props;
 
 const months = await Promise.all(
-  getPostsByMonth(posts).map(async ({ month, posts }) => ({
-    month,
-    links: await Promise.all(
-      posts.map(async (post) => ({
-        title: post.data.title,
-        ...getLinkpostTarget(post),
-        Note: hasCommentary(post) ? (await render(post)).Content : null,
-      })),
-    ),
-  })),
+  [...Map.groupBy(posts, ({ data }) => formatMonth(data.pubDatetime))].map(
+    async ([month, posts]) => ({
+      month,
+      links: await Promise.all(
+        posts.map(async (post) => ({
+          title: post.data.title,
+          ...getLinkpostTarget(post),
+          Note: hasCommentary(post) ? (await render(post)).Content : null,
+        })),
+      ),
+    }),
+  ),
 );
 let count = 0;
 const cut = months.findIndex(({ links }) => (count += links.length) >= limit);
@@ -44,10 +46,15 @@ const older = months.slice(recent.length);
           <section>
             <h3>{month}</h3>
             <ul>
-              {links.map(({ title, href, host, Note }) => (
+              {links.map(({ title, href, host, more, Note }) => (
                 <li>
                   <a href={href}>{title}</a>
                   {host && <span>{host}</span>}
+                  {more.map(({ href, host }) => (
+                    <span>
+                      · <a {href}>{host}</a>
+                    </span>
+                  ))}
                   {Note && (
                     <div class="note">
                       <Note components={{ LinkCard: FeedLinkPlaceholder }} />
@@ -82,7 +89,12 @@ const older = months.slice(recent.length);
     font: 450 1.125rem/1.4 var(--font-reading);
     text-decoration-color: transparent;
   }
-  li > a:hover {
+  span a {
+    color: inherit;
+    text-decoration-color: transparent;
+  }
+  li > a:hover,
+  span a:hover {
     text-decoration-color: currentColor;
   }
   span {

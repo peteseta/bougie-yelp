@@ -1,8 +1,7 @@
 ---
 import MathStyles from "@components/post/MathStyles.astro";
-import { extractLinkCardUrls } from "@utils/extractLinkCardUrl";
 import { formatLongDate } from "@utils/formatDate";
-import { getHost, getLinkpostTarget, hasCommentary } from "@utils/linkposts";
+import { getLinkpostTarget, hasCommentary } from "@utils/linkposts";
 import { render, type CollectionEntry } from "astro:content";
 import FeedLinkPlaceholder from "./FeedLinkPlaceholder.astro";
 
@@ -11,8 +10,7 @@ interface Props {
 }
 const { post } = Astro.props;
 const { title, pubDatetime } = post.data;
-const { href, host } = getLinkpostTarget(post);
-const moreLinks = extractLinkCardUrls(post.body ?? "").slice(1);
+const { href, host, more } = getLinkpostTarget(post);
 const Commentary = hasCommentary(post) ? (await render(post)).Content : null;
 ---
 
@@ -21,9 +19,9 @@ const Commentary = hasCommentary(post) ? (await render(post)).Content : null;
   <p class="details">
     {host && `${host} · `}
     {
-      moreLinks.map((url) => (
+      more.map(({ href, host }) => (
         <>
-          <a href={url}>{getHost(url)}</a> ·{" "}
+          <a {href}>{host}</a> ·{" "}
         </>
       ))
     }

@@ -1,21 +1,23 @@
 import type { CollectionEntry } from "astro:content";
-import extractLinkCardUrl from "./extractLinkCardUrl";
+import { extractLinkCardUrls } from "./extractLinkCardUrl";
 
-/** Where a linkpost points: the first link in it, or the post itself. */
+/**
+ * Where a linkpost points: the first link in it, or the post itself. `more` is
+ * for any other links.
+ */
 export function getLinkpostTarget(post: CollectionEntry<"blog">) {
-  const url = extractLinkCardUrl(post.body ?? "");
-  if (!url || !URL.canParse(url))
-    return { href: `/posts/${post.id}/`, host: null };
-  return { href: url, host: getHost(url) };
+  const [first, ...more] = extractLinkCardUrls(post.body ?? "").map((href) => ({
+    href,
+    host: new URL(href).hostname.replace(/^www\./, ""),
+  }));
+  return { ...(first ?? { href: `/posts/${post.id}/`, host: null }), more };
 }
-
-export const getHost = (url: string) =>
-  new URL(url).hostname.replace(/^www\./, "");
 
 /** Whether a linkpost says anything beyond the link. */
 export function hasCommentary(post: CollectionEntry<"blog">) {
-  return (post.body ?? "")
+  const text = (post.body ?? "")
     .replace(/<LinkCard\b[^>]*\/>/g, "")
     .replace(/^import .*$/gm, "")
-    .trim().length;
+    .trim();
+  return text !== "";
 }

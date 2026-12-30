@@ -1,10 +1,10 @@
-import getSortedPosts from "@utils/getSortedPosts";
+import getPosts from "@utils/getPosts";
 import type { APIRoute, GetStaticPaths } from "astro";
-import { getCollection, type CollectionEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import { renderPostPreview } from "../../../og/post";
 
 export const getStaticPaths = (async () => {
-  const posts = getSortedPosts(await getCollection("blog"));
+  const posts = await getPosts();
   return posts
     .filter(({ data }) => !data.ogImage)
     .map((post) => ({ params: { slug: post.id }, props: { post } }));

@@ -5,6 +5,3 @@ export function extractLinkCardUrls(body: string): string[] {
     (match) => match[1],
   );
 }
-export default function extractLinkCardUrl(body: string): string | null {
-  return extractLinkCardUrls(body)[0] ?? null;
-}

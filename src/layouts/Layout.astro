@@ -8,7 +8,6 @@ import { ClientRouter } from "astro:transitions";
 export interface Props {
   title?: string;
   author?: string;
-  profile?: string;
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
@@ -19,15 +18,14 @@ export interface Props {
 const {
   title = SITE.title,
   author = SITE.author,
-  profile = SITE.profile,
   description = SITE.desc,
-  ogImage = SITE.ogImage,
+  ogImage = "/og.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   pubDatetime,
   modDatetime,
 } = Astro.props;
 
-const socialImageURL = new URL(ogImage ?? "/og.png", Astro.site).href;
+const socialImageURL = new URL(ogImage, Astro.site).href;
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 const structuredData = pubDatetime && {
@@ -37,7 +35,7 @@ const structuredData = pubDatetime && {
   image: socialImageURL,
   datePublished: pubDatetime.toISOString(),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [{ "@type": "Person", name: author, url: profile }],
+  author: [{ "@type": "Person", name: author, url: SITE.profile }],
 };
 ---
 
@@ -112,6 +110,10 @@ const structuredData = pubDatetime && {
     <slot />
   </body>
 </html>
+
+<script>
+  import "../scripts/go-back";
+</script>
 
 <style>
   .skip-link {

@@ -72,9 +72,6 @@ importers:
       '@types/react-dom':
         specifier: ^18.3.0
         version: 18.3.7(@types/react@18.3.33)
-      astro-eslint-parser:
-        specifier: ^1.2.2
-        version: 1.2.2
       eslint:
         specifier: ^9.10.0
         version: 9.39.2(jiti@1.21.7)
