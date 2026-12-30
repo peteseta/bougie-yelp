@@ -7,7 +7,6 @@ export interface SearchEntry {
   id: string;
   title: string;
   description: string;
-  tags: string;
   date: string;
 }
 
@@ -17,7 +16,6 @@ export const GET: APIRoute = async () => {
     id,
     title: data.title,
     description: data.description,
-    tags: data.tags.join(" "),
     date: formatShortDate(data.pubDatetime),
   }));
   return Response.json(entries);

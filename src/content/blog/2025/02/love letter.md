@@ -1,15 +1,13 @@
 ---
 author: Author
 pubDatetime: 2025-02-01T17:47:00-08:00
-modDatetime: 2025-02-01T17:47:00-08:00
 title: A February love letter
 slug: a-february-love-letter
+type: writing
+section: blog
 featured: false
 draft: true
-tags:
-  - love-letters
-description:
-  Had a particularly bad day.
+description: Had a particularly bad day.
 ---
 
 A goodbye to Elaine Gu: I’m sorry I didn’t run to catch up with you or tap you or anything at all. I will most likely never see you again.
