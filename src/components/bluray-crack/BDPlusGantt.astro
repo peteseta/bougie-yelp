@@ -3,10 +3,10 @@ import "@styles/chart-palette.css";
 ---
 
 <div class="bdplus-gantt">
-  <h2 class="sr-only">
+  <p class="sr-only">
     Gantt chart showing BD+ protection generations from 2007 to 2010, with each
     generation's undefeated period shrinking from 8 months to weeks
-  </h2>
+  </p>
 
   <div class="bdpg-legend">
     <span class="bdpg-legend-item">
@@ -166,6 +166,7 @@ import "@styles/chart-palette.css";
     color: var(--bdpg-text-faint);
     transform: translateX(-50%);
     font-family: var(--bdpg-mono);
+    white-space: nowrap;
   }
   .bdplus-gantt .tick::before {
     content: "";
@@ -211,6 +212,11 @@ import "@styles/chart-palette.css";
     min-width: 60px;
     flex-shrink: 0;
   }
+  @media (max-width: 520px) {
+    .bdplus-gantt .tick:nth-child(even) {
+      display: none;
+    }
+  }
   @media (max-width: 400px) {
     .bdplus-gantt .bdpg-card-val {
       font-size: 16px;
@@ -221,7 +227,8 @@ import "@styles/chart-palette.css";
   }
 </style>
 
-<script is:inline>
+{/* Runs again when the page is opened a second time in a visit. */}
+<script is:inline data-astro-rerun>
   (function () {
     const container = document.getElementById("bdpg-gantt");
     if (!container) return;

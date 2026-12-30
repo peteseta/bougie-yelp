@@ -19,5 +19,5 @@
 
   --status-good: light-dark(#17805e, #45c199);
   --status-warn: light-dark(#a8621c, #dd9a52);
-  --status-bad: light-dark(#c13838, #ea7a7a);
+  --status-bad: light-dark(#b02f2f, #ea7a7a);
 }

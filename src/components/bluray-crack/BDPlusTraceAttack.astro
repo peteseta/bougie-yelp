@@ -3,11 +3,11 @@ import "@styles/chart-palette.css";
 ---
 
 <div class="bdplus-trace">
-  <h2 class="sr-only">
+  <p class="sr-only">
     Interactive sequence diagram showing how SlySoft's emulator intercepts BD+
     content code by replaying pre-recorded responses from a legitimate player
     session
-  </h2>
+  </p>
 
   <div class="bdpt-top-nav">
     <div class="bdpt-step-left">
@@ -222,7 +222,6 @@ import "@styles/chart-palette.css";
   .bdplus-trace .bdpt-hdr-sub {
     font-size: 11px;
     font-weight: 400;
-    opacity: 0.75;
   }
   .bdplus-trace .bdpt-life {
     position: absolute;
@@ -358,31 +357,41 @@ import "@styles/chart-palette.css";
   }
   .bdplus-trace .bdpt-step-pills {
     display: flex;
-    gap: 6px;
   }
+  /* The dot is smaller than the button around it. */
   .bdplus-trace .bdpt-pill {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--bdpt-border);
-    transition:
-      background 0.2s,
-      transform 0.2s;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
     cursor: pointer;
     border: none;
     padding: 0;
+    background: none;
   }
-  .bdplus-trace .bdpt-pill.active {
+  .bdplus-trace .bdpt-pill::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .bdplus-trace .bdpt-pill.active::before {
     background: var(--bdpt-accent);
     transform: scale(1.3);
   }
-  .bdplus-trace .bdpt-pill.done {
+  .bdplus-trace .bdpt-pill.done::before {
     background: var(--bdpt-text-dim);
   }
   .bdplus-trace .bdpt-top-nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin: 0 0 10px;
   }
   .bdplus-trace .bdpt-step-left {
@@ -447,7 +456,8 @@ import "@styles/chart-palette.css";
   }
 </style>
 
-<script is:inline>
+{/* Runs again when the page is opened a second time in a visit. */}
+<script is:inline data-astro-rerun>
   (function () {
     const msgs = document.getElementById("bdpt-msgs");
     if (!msgs) return;

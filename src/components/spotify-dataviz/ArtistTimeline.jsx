@@ -288,7 +288,6 @@ export default function ArtistTimeline() {
                 color: C.accent,
                 fontFamily: CODE_FONT,
                 whiteSpace: "nowrap",
-                opacity: 0.45,
               }}
             >
               moved to YVR

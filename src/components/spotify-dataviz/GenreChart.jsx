@@ -430,7 +430,8 @@ export default function GenreChart() {
               tick={{ fill: C.textFaint, fontSize: 10, fontFamily: CODE_FONT }}
               axisLine={{ stroke: C.border }}
               tickLine={false}
-              interval={4}
+              interval="preserveStartEnd"
+              minTickGap={24}
             />
             <YAxis tick={false} axisLine={false} tickLine={false} />
             <Tooltip content={renderTooltip} />

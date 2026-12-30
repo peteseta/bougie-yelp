@@ -96,7 +96,7 @@ export default function SentimentChart() {
         <ResponsiveContainer width="100%" height={320}>
           <AreaChart
             data={sentimentData}
-            margin={{ top: 16, right: 8, bottom: 0, left: -8 }}
+            margin={{ top: 16, right: 8, bottom: 0, left: 4 }}
             onMouseMove={(state) => {
               if (state?.activeLabel && lifeEventByMonth[state.activeLabel]) {
                 setHighlightedEvent(state.activeLabel);
@@ -121,7 +121,8 @@ export default function SentimentChart() {
               tick={{ fill: C.textFaint, fontSize: 10, fontFamily: CODE_FONT }}
               axisLine={{ stroke: C.border }}
               tickLine={false}
-              interval={3}
+              interval="preserveStartEnd"
+              minTickGap={24}
             />
             <YAxis
               yAxisId="t"
@@ -156,7 +157,7 @@ export default function SentimentChart() {
               yAxisId="t"
               type="monotone"
               dataKey="tracks"
-              stroke={C.textGhost}
+              stroke="var(--ink-idle)"
               fill="url(#tg)"
               strokeWidth={1.5}
               name="tracks"

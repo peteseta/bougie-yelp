@@ -65,7 +65,7 @@ export default function EraCards() {
               fontFamily: FONT,
               fontSize: 14,
               fontWeight: 600,
-              color: C[e.colorKey],
+              color: C.text,
             }}
           >
             {e.era}
