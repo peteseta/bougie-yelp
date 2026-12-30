@@ -2545,5 +2545,149 @@
     "favicon": "/linkcard-cache/favicons/6c131b33e4587be1.ico",
     "faviconOrigin": "https://www.eff.org/favicon.ico",
     "fetchedAt": "2026-10-09T07:17:33.674Z"
+  },
+  "https://unemploymentlabs.com/checkpoint-forensics": {
+    "title": "Top Chinese Frontier AI Models Carry the Fingerprint of Export-Controlled NVIDIA Blackwell GPUs · Unemployment Labs",
+    "description": "Our forensic analysis of publicly released AI models finds evidence that DeepSeek, Moonshot AI, MiniMax and Ant Group have gained access to NVIDIA’s Blackwell GPUs, despite restrictions on exporting these chips to China, and are using that hardware to create their AI models.",
+    "image": "/linkcard-cache/images/9ff33f0b26e962bf.webp",
+    "imageOrigin": "https://unemploymentlabs.com/checkpoint-forensics-og.png?v=4",
+    "favicon": "/linkcard-cache/favicons/b788f51b1b7803c9.svg",
+    "faviconOrigin": "https://unemploymentlabs.com/favicon.svg",
+    "fetchedAt": "2026-12-30T18:32:13.271Z"
+  },
+  "https://unemploymentlabs.com/checkpoint-forensics-2": {
+    "title": "Checkpoint Forensics 2: Mainland Blackwell Clusters, Disguised B300s, and Six Chinese AI Labs · Unemployment Labs",
+    "description": "Our forensic analysis finds the fingerprint of NVIDIA’s export-controlled Blackwell GPUs in new models from Tencent and Alibaba, bringing the number of Chinese AI labs we have identified to six, and Alibaba’s public performance logs tie 48 Blackwell GPUs to machines named for Ulanqab and Shanghai.",
+    "image": "/linkcard-cache/images/e36cc29d79a0b368.webp",
+    "imageOrigin": "https://unemploymentlabs.com/checkpoint-forensics-2/img/post1_map_v3.png?v=2",
+    "favicon": "/linkcard-cache/favicons/b788f51b1b7803c9.svg",
+    "faviconOrigin": "https://unemploymentlabs.com/favicon.svg",
+    "fetchedAt": "2026-12-30T18:32:13.396Z"
+  },
+  "https://media.ccc.de/v/40c3-2607-an-open-book-the-security-of-the-amazon-kindle": {
+    "title": "An Open Book: The Security of the Amazon Kindle\n\n- media.ccc.de",
+    "description": "Given that Kindles are connected to the same account you link your credit card to, you'd hope that they're well secured... This talk peel...",
+    "image": "/linkcard-cache/images/63762e446fa4303a.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/2607-894f62f8-e1ac-57bf-8107-c2ca9e2a378e_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.072Z"
+  },
+  "https://media.ccc.de/v/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal#t=736": {
+    "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal\n\n- media.ccc.de",
+    "description": "Due to recent conflicts Starlink has become a major target for nation-state actors trying to disrupt, disable, or hijack their network. S...",
+    "image": "/linkcard-cache/images/d3c218650064380c.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/3336-e787bbab-6edf-5997-b45e-4ebae554514a_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.075Z"
+  },
+  "https://media.ccc.de/v/40c3-3737-notes-from-ai-hell": {
+    "title": "Notes from AI Hell\n\n- media.ccc.de",
+    "description": "We live in AI Hell. AI agents are hired to negotiate, argue, and outmaneuver others on our behalf. Today's AI agents are built as mercena...",
+    "image": "/linkcard-cache/images/88c07c606d7742b7.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/3737-a5fd5f0b-45bc-5766-b07f-5affa570190f_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.084Z"
+  },
+  "https://media.ccc.de/v/40c3-2813-youre-telling-me-a-qr-coded-this": {
+    "title": "youre telling me a QR coded this?\n\n- media.ccc.de",
+    "description": "Get your phones ready, because you're gonna see QR codes far more cursed than the ones with just a corporate logo shoved onto them.\n\nQR c...",
+    "image": "/linkcard-cache/images/9ee6831e84d714e2.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/2813-94ddd68c-f74c-585d-a604-5d20d84df0b6_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.092Z"
+  },
+  "https://media.ccc.de/v/40c3-3074-reverse-engineer-a-tesla-bms-for-fun-and-loss-prevention": {
+    "title": "Reverse-engineer a Tesla BMS for fun and ... loss-prevention.\n\n- media.ccc.de",
+    "description": "Digital self-defense in the age of software-defined vehicles\n\nWhen a $12k part breaks under warranty, interpreting the exact cause of the...",
+    "image": "/linkcard-cache/images/8fe2d6677b93fa1d.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/3074-d5218fce-c6bb-559d-a840-abe02816d9c1_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.233Z"
+  },
+  "https://media.ccc.de/v/40c3-3460-forcedentry-from-pdf-to-ios-kernel-read-write-with-mie": {
+    "title": "FORCEDENTRY++: From PDF to iOS Kernel Read/Write with MIE\n\n- media.ccc.de",
+    "description": "We discuss our exploits for a series of vulnerabilities in CoreGraphics PDF rendering resulting in 0/1 click RCE in Signal/WhatsApp/iMess...",
+    "image": "/linkcard-cache/images/394a509ee6cd794c.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/3460-07feafd5-4670-545c-a37f-6a7183fc5f83_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.252Z"
+  },
+  "https://promontorylabs.com/blog/chips-1/": {
+    "title": "Some weird things about chips: part 1 – Promontory Labs",
+    "description": "",
+    "image": "",
+    "imageOrigin": "",
+    "favicon": "",
+    "faviconOrigin": "https://promontorylabs.com/favicon.ico",
+    "fetchedAt": "2026-12-30T18:32:15.266Z"
+  },
+  "https://media.ccc.de/v/40c3-3534-the-network-is-watching-you-back-your-cell-tower-is-becoming-a-radar-and-your-isp-a-toll-booth": {
+    "title": "The Network is watching you back: Your cell tower is becoming a radar, and your ISP a toll booth\n\n- media.ccc.de",
+    "description": "The Digital Networks Act represents a major overhaul of Europe’s telecommunications laws. The European Commission proposes to gut net neu...",
+    "image": "/linkcard-cache/images/ae472ada25bc621d.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/3534-5c3768b6-2e23-57b6-afaa-b17032e2aa24_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.425Z"
+  },
+  "https://media.ccc.de/v/40c3-3212-from-silicon-to-spectrum-reverse-engineering-dji-s-drone-security-stack": {
+    "title": "From Silicon to Spectrum: Reverse Engineering DJI's Drone Security Stack\n\n- media.ccc.de",
+    "description": "Consumer drones combine flight control, wireless communication, and onboard computing, with much of their security hidden behind propriet...",
+    "image": "/linkcard-cache/images/6534925a1dbe2391.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/3212-8c325352-4d89-5bd6-8e2f-7579d76a8856_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.634Z"
+  },
+  "https://media.ccc.de/v/40c3-2624-5-for-the-telephone-infrastructure-of-3-countries-a-story-of-e164-arpa": {
+    "title": "5€ for the Telephone Infrastructure of 3 Countries - a Story of e164.arpa\n\n- media.ccc.de",
+    "description": "What happens when someone simply forgets about a domain name that forms part of critical national infrastructure?\n\nWhile investigating th...",
+    "image": "/linkcard-cache/images/39b3fe46331e2ba1.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/2624-7843e34e-62a5-5229-9838-506679272b43_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.810Z"
+  },
+  "https://media.ccc.de/v/40c3-3688-can-you-trust-your-vpn-an-audit-of-281-android-vpn-apps": {
+    "title": "Can You Trust Your VPN? An Audit of 281 Android VPN Apps\n\n- media.ccc.de",
+    "description": "VPNs promise to protect users from surveillance, tracking, and censorship, but how well do they deliver on these promises? In this talk, ...",
+    "image": "/linkcard-cache/images/e08a4df29ae334d3.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/3688-10d69433-22e8-5bf3-9787-55476b03e5b9_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.812Z"
+  },
+  "https://media.ccc.de/v/40c3-3056-hunting-for-the-worm-the-recovery-of-the-morris-worm-s-original-source-code-after-38-years": {
+    "title": "Hunting for the Worm: The Recovery of the Morris Worm’s Original Source Code After 38 Years\n\n- media.ccc.de",
+    "description": "One of the most important moments of our cybersecurity history was the execution of the Morris worm in 1988. Hundreds of articles, blogs,...",
+    "image": "/linkcard-cache/images/322576d402f1f23e.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/3056-51a49267-3786-5d72-8fdc-c48c97126fe5_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.812Z"
+  },
+  "https://media.ccc.de/v/40c3-2897-netflix-on-the-autobahn": {
+    "title": "Netflix on the Autobahn\n\n- media.ccc.de",
+    "description": "Chinesische Autoradios auf Androidbasis gibt es für viele ältere Autos zum Nachrüsten. So bekommt man moderne Features wie Streaming, Blu...",
+    "image": "/linkcard-cache/images/d527874256cb62cb.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/2897-7206198d-1e3f-5439-91d3-6bff3654e06f_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:15.821Z"
+  },
+  "https://media.ccc.de/v/40c3-2809-fuzzing-is-not-dead": {
+    "title": "Fuzzing is not dead!\n\n- media.ccc.de",
+    "description": "Everyone has been told at least one of these: fuzzing is solved, fuzzing is unsolved and nobody knows what to do about it, or AI does it ...",
+    "image": "/linkcard-cache/images/2b2969cc1a7b7f7f.webp",
+    "imageOrigin": "https://static.media.ccc.de/media/congress/2026/2809-028aa783-e4d4-5525-a0ff-f2b4a59796d4_preview.jpg",
+    "favicon": "/linkcard-cache/favicons/a61a7f9b6b25c7dc.png",
+    "faviconOrigin": "https://media.ccc.de/favicon-96x96.png",
+    "fetchedAt": "2026-12-30T18:32:16.176Z"
   }
 }
