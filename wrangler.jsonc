@@ -2,6 +2,8 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "bougie-yelp",
   "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "notbeli.blog/*", "zone_name": "notbeli.blog" }],
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
