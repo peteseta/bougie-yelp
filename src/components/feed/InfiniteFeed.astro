@@ -30,7 +30,36 @@ const { next } = Astro.props;
   /*
    * Loads the next page as the end of the list gets close, and moves its posts
    * into this one. Without a script, "Older posts" is an ordinary link.
+   *
+   * Going back to a feed brings back what had loaded, at the same place.
    */
+  const left = new Map<string, { posts: Element[]; next?: string }>();
+  let path = location.pathname;
+  let goingBack = false;
+
+  function leave() {
+    stop();
+    const list = document.querySelector("[data-feed-list]");
+    if (!list) return;
+    const next = document.querySelector("[data-feed-next]");
+    left.set(path, {
+      posts: [...list.children],
+      next: next?.getAttribute("href") ?? undefined,
+    });
+  }
+
+  function restore() {
+    path = location.pathname;
+    const list = document.querySelector("[data-feed-list]");
+    const next = document.querySelector("[data-feed-next]");
+    const feed = left.get(path);
+    if (!goingBack || !list || !feed) return;
+    list.replaceChildren(...feed.posts);
+    if (feed.next) next?.setAttribute("href", feed.next);
+    else next?.remove();
+    scrollTo({ top: history.state?.scrollY ?? 0, behavior: "instant" });
+  }
+
   let stop = () => {};
 
   function start() {
@@ -93,6 +122,10 @@ const { next } = Astro.props;
     };
   }
 
-  document.addEventListener("astro:before-swap", () => stop());
+  document.addEventListener("astro:before-swap", (event) => {
+    goingBack = event.navigationType === "traverse";
+    leave();
+  });
+  document.addEventListener("astro:after-swap", restore);
   document.addEventListener("astro:page-load", start);
 </script>

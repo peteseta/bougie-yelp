@@ -5,8 +5,10 @@ import type { CollectionEntry } from "astro:content";
 /** Something I wrote. It looks like the lists of writing in the sections. */
 interface Props {
   post: CollectionEntry<"blog">;
+  /** Say what kind of post it is, in a list that mixes them. */
+  showType?: boolean;
 }
-const { post } = Astro.props;
+const { post, showType = false } = Astro.props;
 const { title, pubDatetime, description } = post.data;
 ---
 
@@ -14,7 +16,7 @@ const { title, pubDatetime, description } = post.data;
   <h3><a href={`/posts/${post.id}/`}>{title}</a></h3>
   <p>{description}</p>
   <p>
-    {post.data.type} ·
+    {showType && `${post.data.type} · `}
     <time datetime={pubDatetime.toISOString()}
       >{formatLongDate(pubDatetime)}</time
     >

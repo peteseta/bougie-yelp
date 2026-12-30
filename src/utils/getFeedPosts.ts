@@ -6,26 +6,22 @@ export type FeedName = "all" | CollectionEntry<"blog">["data"]["type"];
 
 interface FilterInfo {
   id: FeedName;
-  /** In the row of filters. */
   label: string;
-  /** Above the list of posts. */
-  title: string;
 }
 
 export const FILTERS: FilterInfo[] = [
-  { id: "all", label: "all", title: "recent posts" },
-  { id: "writing", label: "writings", title: "writings" },
-  { id: "weblog", label: "weblogs", title: "weblogs" },
-  { id: "devlog", label: "devlogs", title: "devlogs" },
+  { id: "all", label: "all" },
+  { id: "writing", label: "writings" },
+  { id: "weblog", label: "weblogs" },
+  { id: "devlog", label: "devlogs" },
 ];
 export const FEED_PAGE_SIZE = 25;
 
-/** The posts in a feed, and the featured writing that sits above it. */
+/** The posts in a feed, and the featured writing that sits above every feed. */
 export async function getFeedPosts(filter: FeedName) {
   const posts = await getPosts();
-  const showsFeatured = filter === "all" || filter === "writing";
   const isFeatured = (post: Post) =>
-    showsFeatured && !!post.data.featured && post.data.type === "writing";
+    !!post.data.featured && post.data.type === "writing";
   return {
     featured: posts.filter(isFeatured),
     posts: posts.filter(

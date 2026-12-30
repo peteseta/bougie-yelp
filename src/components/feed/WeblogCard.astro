@@ -61,7 +61,7 @@ const Commentary = hasCommentary(post) ? (await render(post)).Content : null;
     color: var(--ink-soft);
     overflow-wrap: anywhere;
   }
-  .commentary :global(:is(p, blockquote, ul, ol, pre)) {
+  .commentary :global(:is(p, blockquote, ul, ol, pre, iframe, img, video)) {
     margin-top: 0.75rem;
   }
   .commentary :global(ul) {

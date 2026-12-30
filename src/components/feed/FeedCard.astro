@@ -5,8 +5,15 @@ import WeblogCard from "./WeblogCard.astro";
 
 interface Props {
   post: CollectionEntry<"blog">;
+  showType: boolean;
 }
-const { post } = Astro.props;
+const { post, showType } = Astro.props;
 ---
 
-{post.data.type === "weblog" ? <WeblogCard {post} /> : <PostCard {post} />}
+{
+  post.data.type === "weblog" ? (
+    <WeblogCard {post} />
+  ) : (
+    <PostCard {post} {showType} />
+  )
+}

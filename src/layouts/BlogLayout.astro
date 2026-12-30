@@ -18,16 +18,20 @@ const { filter, page } = Astro.props;
 const info = FILTERS.find(({ id }) => id === filter)!;
 const featured =
   page.currentPage === 1 ? (await getFeedPosts(filter)).featured : [];
-const title = filter === "all" ? undefined : `${info.title} | ${SITE.title}`;
+const title = filter === "all" ? undefined : `${info.label} | ${SITE.title}`;
 ---
 
 <SectionLayout section="blog" {title}>
   {featured.length > 0 && <FeaturedPosts posts={featured} />}
   <div class:list={["posts", { below: featured.length }]} data-posts>
-    <Split title={info.title} sticky>
+    <Split title="recent posts" sticky>
       <FeedFilter slot="details" {filter} />
       <InfiniteFeed next={page.url.next}>
-        {page.data.map((post) => <FeedCard {post} />)}
+        {
+          page.data.map((post) => (
+            <FeedCard {post} showType={filter === "all"} />
+          ))
+        }
       </InfiniteFeed>
     </Split>
   </div>
@@ -36,7 +40,6 @@ const title = filter === "all" ? undefined : `${info.title} | ${SITE.title}`;
 <style>
   .posts {
     min-height: 100svh;
-    scroll-margin-top: 32px;
   }
   .below {
     margin-top: var(--space-part);

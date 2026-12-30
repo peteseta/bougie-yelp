@@ -14,6 +14,7 @@ const { filter } = Astro.props;
         <li>
           <a
             href={feedRoute(id)}
+            data-astro-history="replace"
             aria-current={id === filter ? "page" : undefined}
           >
             {label}
@@ -46,23 +47,29 @@ const { filter } = Astro.props;
 
 <script>
   /*
-   * Filters are ordinary links. When one is chosen from partway down the feed,
-   * the new page opens at the top of its posts rather than the top of the page.
+   * Filters are ordinary links. When one is chosen, the posts stay where they
+   * were on the screen, or start from the top if they had been scrolled past.
    */
-  let toPosts = false;
+  const TOP = 32;
+  let place: number | null = null;
+
+  const getPosts = () => document.querySelector("[data-posts]");
 
   document.addEventListener("astro:before-preparation", (event) => {
-    const posts = document.querySelector("[data-posts]");
-    toPosts =
-      !!event.sourceElement?.closest("[data-feed-filter]") &&
-      !!posts &&
-      posts.getBoundingClientRect().top < 0;
+    const posts = getPosts();
+    const isFilter = event.sourceElement?.closest("[data-feed-filter]");
+    place =
+      isFilter && posts
+        ? Math.max(TOP, posts.getBoundingClientRect().top)
+        : null;
   });
   document.addEventListener("astro:after-swap", () => {
-    if (toPosts)
-      document
-        .querySelector("[data-posts]")
-        ?.scrollIntoView({ behavior: "instant" });
-    toPosts = false;
+    const posts = getPosts();
+    if (place !== null && posts)
+      scrollBy({
+        top: posts.getBoundingClientRect().top - place,
+        behavior: "instant",
+      });
+    place = null;
   });
 </script>
