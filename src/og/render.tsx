@@ -47,6 +47,7 @@ export async function renderPreview(children: ReactNode) {
         flexDirection: "column",
         width: "100%",
         height: "100%",
+        boxSizing: "border-box",
         padding: PADDING,
         background: COLORS.paper,
         color: COLORS.ink,

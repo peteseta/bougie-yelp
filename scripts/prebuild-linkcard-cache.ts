@@ -25,7 +25,7 @@ const CONCURRENCY = 8;
 async function each<T>(items: T[], task: (item: T) => Promise<void>) {
   const queue = [...items];
   const worker = async () => {
-    for (let item; (item = queue.shift()); ) await task(item);
+    for (let item; (item = queue.shift());) await task(item);
   };
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 }
