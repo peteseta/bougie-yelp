@@ -50,6 +50,12 @@ function withoutListedArtists(title: string, artists: string[]) {
     .trim();
 }
 
+async function check(response: Response, step: string) {
+  if (response.ok) return;
+  const answer = (await response.text()).slice(0, 200);
+  throw new Error(`Spotify said ${response.status} when ${step}: ${answer}`);
+}
+
 async function getAccessToken(): Promise<string> {
   const clientId = import.meta.env.SPOTIFY_CLIENT_ID;
   const clientSecret = import.meta.env.SPOTIFY_CLIENT_SECRET;
@@ -67,6 +73,7 @@ async function getAccessToken(): Promise<string> {
     body: "grant_type=client_credentials",
   });
 
+  await check(response, "signing in");
   const data: SpotifyTokenResponse = await response.json();
   return data.access_token;
 }
@@ -98,6 +105,7 @@ async function fetchPlaylistTracks(
         headers: { Authorization: `Bearer ${token}` },
       });
 
+      await check(response, "reading the playlist");
       const data: SpotifyPlaylistResponse = await response.json();
 
       const tracks = data.items
@@ -117,7 +125,8 @@ async function fetchPlaylistTracks(
     // Return a random subset
     return getRandomSubset(allTracks, Math.min(count, allTracks.length));
   } catch (error) {
-    console.error("Error fetching Spotify playlist:", error);
+    const reason = error instanceof Error ? error.message : error;
+    console.warn(`\n[WARN] No songs on the about page. ${reason}\n`);
     return [];
   }
 }
