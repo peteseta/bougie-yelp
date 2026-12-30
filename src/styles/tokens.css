@@ -39,6 +39,10 @@
   /* Layout: the same measurements the menu is built on */
   --gutter: max(20px, 8.5vw);
   --content-width: min(1180px, 100vw - 2 * var(--gutter));
+  /* Room under and above a section's name, and between the parts of its page */
+  --space-above: clamp(36px, 4.5vw, 64px);
+  --space-heading: calc(var(--space-above) * 1.36);
+  --space-part: clamp(96px, 11vw, 160px);
   --measure: 720px;
   --radius: 10px;
 }

@@ -80,7 +80,7 @@ export class PianoRoll extends CanvasMaterial {
 
   private movePlayhead(s: FrameState) {
     const { left, right } = this;
-    const target = clamp(s.mx, left, right);
+    const target = clamp(s.px, left, right);
     const follow = s.moved && s.t >= FILLED;
     if (s.t === 0 || s.rate < 0.05) this.visibility = 0;
     if (follow && !this.visibility) {

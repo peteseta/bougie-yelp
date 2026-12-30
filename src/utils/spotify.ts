@@ -32,6 +32,24 @@ function getRandomSubset<T>(array: T[], count: number): T[] {
   return shuffled.slice(0, count);
 }
 
+/**
+ * Takes "(feat. …)" or "(with …)" out of a title when it names someone who is
+ * already listed as an artist.
+ */
+export function withoutListedArtists(title: string, artists: string[]) {
+  return title
+    .replace(
+      /\s*[([](?:feat|ft|featuring|with)\b([^)\]]*)[)\]]/gi,
+      (part, names: string) =>
+        artists.some((artist) =>
+          names.toLowerCase().includes(artist.toLowerCase()),
+        )
+          ? ""
+          : part,
+    )
+    .trim();
+}
+
 async function getAccessToken(): Promise<string> {
   const clientId = import.meta.env.SPOTIFY_CLIENT_ID;
   const clientSecret = import.meta.env.SPOTIFY_CLIENT_SECRET;
@@ -84,10 +102,13 @@ async function fetchPlaylistTracks(
 
       const tracks = data.items
         .filter((item) => item.track !== null)
-        .map((item) => ({
-          title: item.track!.name,
-          artist: item.track!.artists.map((a) => a.name).join(", "),
-        }));
+        .map((item) => {
+          const artists = item.track!.artists.map((a) => a.name);
+          return {
+            title: withoutListedArtists(item.track!.name, artists),
+            artist: artists.join(", "),
+          };
+        });
 
       allTracks.push(...tracks);
       nextUrl = data.next;

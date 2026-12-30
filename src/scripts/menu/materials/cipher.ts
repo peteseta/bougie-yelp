@@ -80,8 +80,8 @@ export class Cipher implements Material {
 
   draw(s: FrameState) {
     const { em, lh, pad } = this.g;
-    const x = s.mx - pad;
-    const y = s.my - pad;
+    const x = s.px - pad;
+    const y = s.py - pad;
     this.cells.forEach((cell, i) => {
       // Times from an earlier visit mean nothing on a fresh clock.
       if (s.t === 0) cell.hotUntil = 0;
@@ -98,7 +98,7 @@ export class Cipher implements Material {
         cell.el.className = "";
         return;
       }
-      const solved = s.still || (s.t >= cell.solvedAt && s.t >= cell.hotUntil);
+      const solved = !s.rate || (s.t >= cell.solvedAt && s.t >= cell.hotUntil);
       cell.el.textContent = solved ? cell.letter : randomSymbol();
       cell.el.className = solved
         ? ""

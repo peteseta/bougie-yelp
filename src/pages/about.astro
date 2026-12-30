@@ -9,48 +9,51 @@ const tracks = listening?.spotifyPlaylistId
   : [];
 const lists = [
   {
-    label: "Reading",
+    title: "Reading",
     items: reading.map(({ title, author }) => ({ title, by: author })),
   },
   {
-    label: "Listening to",
+    title: "Listening to",
     items: tracks.map(({ title, artist }) => ({ title, by: artist })),
   },
-].filter(({ items }) => items.length > 0);
+];
 ---
 
-<SectionLayout section="about">
+<SectionLayout section="about" flush>
   <dl>
-    <dt>Contact</dt>
+    <dt>contact</dt>
     <dd>
-      <a href="mailto:petesetabandhu@gmail.com">petesetabandhu@gmail.com</a><br
+      <a href="mailto:petesetabandhu@gmail.com">petesetabandhu@gmail.com</a>
+      or <a href="mailto:peteseta@student.ubc.ca">peteseta@student.ubc.ca</a><br
       />
       <a href="https://github.com/peteseta">github.com/peteseta</a><br />
       <a href="https://linkedin.com/in/peteseta">linkedin.com/in/peteseta</a>
     </dd>
-    <dt>Education</dt>
+    <dt>education</dt>
     <dd>
       University of British Columbia, Vancouver<br />
       BSc, Cognitive Systems: Computational Intelligence &amp; Design<br />
       <span>August 2024 to May 2029</span>
     </dd>
+  </dl>
+
+  {/* The drawing says what each list is: see materials/doodle.ts. */}
+  <div class="lists" data-sketch="doodle">
     {
-      lists.map(({ label, items }) => (
-        <>
-          <dt>{label}</dt>
-          <dd>
-            <ul>
-              {items.map(({ title, by }) => (
-                <li>
-                  {title} <span>{by}</span>
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </>
+      lists.map(({ title, items }) => (
+        <section data-sketch-mark>
+          <h2 class="sr-only">{title}</h2>
+          <ul>
+            {items.map(({ title, by }) => (
+              <li>
+                {title} <span>{by}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))
     }
-  </dl>
+  </div>
 </SectionLayout>
 
 <style>
@@ -58,26 +61,73 @@ const lists = [
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
     gap: 52px 56px;
+  }
+  dl,
+  ul {
     font-size: 18px;
     line-height: 1.65;
+  }
+  .lists {
+    position: relative;
+    display: grid;
+    /* The first column lines up with the text above. The line starts in it. */
+    grid-template-columns: calc((100% - 56px) * 3 / 11) repeat(
+        2,
+        minmax(0, 1fr)
+      );
+    column-gap: 56px;
+    margin-top: var(--space-above);
+  }
+  .lists section {
+    /* Room for the drawing */
+    padding-top: clamp(140px, 13vw, 172px);
+  }
+  .lists section:first-child {
+    grid-column: 2;
+  }
+  .lists :global(canvas) {
+    position: absolute;
+    pointer-events: none;
   }
   dt,
   span {
     color: var(--ink-muted);
   }
-  dd {
+  dd,
+  li {
     overflow-wrap: anywhere;
   }
+  /* Close within an entry, open between them */
+  li {
+    line-height: 1.4;
+  }
+  li + li {
+    margin-top: 1.1em;
+  }
   li span {
-    margin-left: 0.35em;
+    display: block;
+    margin-top: 0.1em;
   }
   @media (max-width: 760px) {
     dl {
       grid-template-columns: minmax(0, 1fr);
       gap: 6px;
     }
-    dd {
+    dd:not(:last-child) {
       margin-bottom: 32px;
+    }
+    .lists {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lists section:first-child {
+      grid-column: 1;
+    }
+    .lists section + section {
+      margin-top: 28px;
     }
   }
 </style>
+
+<script>
+  import "../scripts/sketch";
+</script>

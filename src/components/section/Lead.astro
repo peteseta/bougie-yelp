@@ -1,9 +1,15 @@
-<p><slot /></p>
+{/* Large opening text. Give it paragraphs, with anything between them. */}
+<div><slot /></div>
 
 <style>
-  p {
+  div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-heading);
+    margin-bottom: var(--space-part);
+  }
+  div > :global(p) {
     max-width: 34em;
-    margin-bottom: 72px;
     font: 450 clamp(1.5rem, 2.7vw, 2rem) / 1.34 var(--font-reading);
     text-wrap: pretty;
   }

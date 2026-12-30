@@ -1,0 +1,43 @@
+---
+/** A heading that is drawn, like the words in the menu. See scripts/sketch.ts. */
+export type Sketch = "graphite" | "chain";
+
+interface Props {
+  title: string;
+  /** The chain only has the letters in "links". Add more in materials/chain.ts. */
+  sketch: Sketch;
+  as?: "h1" | "h2";
+}
+const { title, sketch, as: Heading = "h2" } = Astro.props;
+---
+
+<Heading class="sketch" data-sketch={sketch}
+  ><span data-sketch-word>{title}</span></Heading
+>
+
+<style>
+  .sketch {
+    position: relative;
+    width: fit-content;
+    margin-bottom: 14px;
+    font: 760 clamp(3.25rem, 5vw, 4.25rem) / 1.1 var(--font-ui);
+    color: var(--ink);
+  }
+  span {
+    display: block;
+    transition: opacity 0.2s;
+  }
+  /* The drawing takes over from the plain word. */
+  [data-drawn] span {
+    opacity: 0;
+  }
+  .sketch :global(canvas) {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import "../../scripts/sketch";
+</script>

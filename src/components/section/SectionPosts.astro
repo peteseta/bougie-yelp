@@ -1,0 +1,30 @@
+---
+import type { PostSection } from "@data/sections";
+import getSectionPosts from "@utils/getSectionPosts";
+import LinkList from "./LinkList.astro";
+import PostList from "./PostList.astro";
+import Split from "./Split.astro";
+
+/** The blog posts that belong to a section: my own writing, then links. */
+interface Props {
+  section: PostSection;
+}
+const { writing, links } = await getSectionPosts(Astro.props.section);
+---
+
+{
+  writing.length > 0 && (
+    <Split title="writing" sketch="graphite">
+      <p slot="details">Thinking about and reflecting on my work</p>
+      <PostList posts={writing} />
+    </Split>
+  )
+}
+{
+  links.length > 0 && (
+    <Split title="links" sketch="chain">
+      <p slot="details">Things I’ve read recently</p>
+      <LinkList posts={links} />
+    </Split>
+  )
+}

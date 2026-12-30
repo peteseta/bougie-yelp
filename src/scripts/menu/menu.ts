@@ -1,11 +1,18 @@
 import { navigate } from "astro:transitions/client";
 import { FeaturedArrow } from "./featured-arrow";
+import {
+  createGeometry,
+  placeDrawing,
+  WEIGHT_AWAKE,
+  wordFont,
+} from "./geometry";
 import { Blocks } from "./materials/blocks";
 import { Cipher } from "./materials/cipher";
 import { Faces } from "./materials/faces";
 import { Graphite } from "./materials/graphite";
 import { PianoRoll } from "./materials/piano-roll";
 import { clamp, easeInOut, easeOutBack, lerp } from "./math";
+import { Motion } from "./motion";
 import { css, mixRgb, readPalette, type Palette } from "./palette";
 import type { FrameState, Geometry, Material } from "./types";
 import type { SectionId } from "@data/sections";
@@ -23,8 +30,6 @@ const FPS = 16;
 /** How much a word grows when it wakes. */
 const GROWTH = 2.2;
 const WEIGHT_IDLE = 580;
-const WEIGHT_AWAKE = 760;
-const LINE_HEIGHT = 1.1;
 /** Height of a resting row, as a multiple of the resting font size. */
 const ROW = 1.26;
 /** Below this width, long labels break over several lines. */
@@ -33,11 +38,9 @@ const NARROW = 480;
 /*
  * On a section page the heading slows to a stop once its entrance is done, so
  * nothing moves beside the text while someone reads. Pointing at it brings it
- * back up to speed. All in milliseconds.
+ * back up to speed: see motion.ts. In milliseconds.
  */
 const PLAY = 150;
-const SLOW_DOWN = 900;
-const SPEED_UP = 350;
 const ENTRANCE = 1400;
 
 const LONG_AGO = -1e9;
@@ -52,7 +55,7 @@ interface Item {
   text: HTMLElement;
   material: Material;
   g: Geometry;
-  /** Extra room below the word while it is awake, for the featured title. */
+  /** Extra room below the word while it is awake, for the selected writings. */
   extra: number;
 
   /** Size: 0 at rest, 1 awake. It moves from `sizeFrom` to `sizeTo`. */
@@ -77,7 +80,7 @@ interface Item {
   awake: boolean;
   startedAt: number;
   lastDraw: number;
-  pace: number;
+  motion: Motion;
   firstDraw: boolean;
   resting: boolean;
   needsDraw: boolean;
@@ -187,7 +190,7 @@ export class Menu {
       awake: false,
       startedAt: 0,
       lastDraw: 0,
-      pace: 1,
+      motion: new Motion(),
       firstDraw: false,
       resting: false,
       needsDraw: false,
@@ -316,48 +319,42 @@ export class Menu {
       featured.style.fontSize = `${fontSize}px`;
       featured.style.paddingLeft = `${this.idle * 0.95}px`;
       this.featuredItem.extra = featured.offsetHeight + this.idle * 0.5;
-      this.arrow?.layout(this.idle, fontSize);
+      const titles = [...featured.querySelectorAll("p")];
+      this.arrow?.layout(
+        this.idle,
+        // The first arrow points at "featured:", and the rest reach further in,
+        // to the middle of the first line of their title.
+        titles.map((title, i) => [
+          i ? title.offsetLeft : this.idle * 0.95,
+          title.offsetTop + fontSize * 0.7,
+        ]),
+      );
     }
 
     const context = document.createElement("canvas").getContext("2d")!;
-    const font = (size: number) =>
-      `${WEIGHT_AWAKE} ${size}px ${style.fontFamily}`;
+    const family = style.fontFamily;
     for (const item of this.items) {
       const lines = narrow ? item.narrowLines : [item.label];
-      context.font = font(100);
+      context.font = wordFont(100, family);
       const widthInEm = item.material.isText
         ? Cipher.width(lines)
         : Math.max(...lines.map((l) => context.measureText(l).width / 100));
       // Most words share one size. The ones that would be too wide shrink.
       const em = Math.min(this.em, width / widthInEm);
-      const lh = em * LINE_HEIGHT;
-      context.font = font(em);
-      const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent } =
-        context.measureText("x");
-      const pad = Math.round(em * 0.55);
-      item.g = {
-        em,
-        lh,
-        pad,
-        base: pad + (lh - ascent - descent) / 2 + ascent,
-        lines,
-        w: Math.ceil(widthInEm * em + 2 * pad),
-        h: Math.ceil(lh * lines.length + 2 * pad),
-        font: font(em),
-      };
+      item.g = createGeometry(context, { lines, em, widthInEm, family });
       item.link.style.fontSize = `${em}px`;
       item.needsDraw = true;
       if (item.material.failed) continue;
       item.material.layout(item.g);
-      if (!item.material.isText)
-        Object.assign(item.material.el.style, {
-          left: `${-pad}px`,
-          top: `${-pad}px`,
-          width: `${item.g.w}px`,
-          height: `${item.g.h}px`,
-        });
+      if (!item.material.isText) placeDrawing(item.material.el, item.g);
     }
     this.setTop(true);
+  }
+
+  /** The room between the back link and an open word. */
+  private spaceAbove() {
+    if (!this.back) return 0;
+    return parseFloat(getComputedStyle(this.back).marginBottom) || 0;
   }
 
   private setTop(immediate = false) {
@@ -365,7 +362,7 @@ export class Menu {
     const next =
       this.open < 0
         ? Math.max(28, (innerHeight - rest) * 0.47)
-        : Math.max(64, innerHeight * 0.085);
+        : Math.max(64, innerHeight * 0.085) + this.spaceAbove();
     if (next === this.top && !immediate) return;
     this.topFrom = this.topNow ?? next;
     this.top = next;
@@ -440,8 +437,8 @@ export class Menu {
     this.kick(true);
   }
 
-  /** How fast a material's clock runs: 1 is full speed, 0 is at rest. */
-  private updatePace(item: Item, now: number, box: DOMRect, gap: number) {
+  /** On a section page, the heading rests when nobody points at it. */
+  private isRunning(item: Item, now: number, box: DOMRect) {
     const x = this.pointerX - box.left;
     const y = this.pointerY - box.top;
     const pointedAt =
@@ -451,17 +448,12 @@ export class Menu {
       y >= 0 &&
       y < this.rowHeight(item, true);
     if (pointedAt) this.heldAwakeUntil = Math.max(this.heldAwakeUntil, now);
-    const slowing =
-      this.open >= 0 &&
-      !this.still.matches &&
-      now > this.heldAwakeUntil &&
-      now - item.startedAt >= ENTRANCE;
-    item.pace = clamp(
-      item.pace + (slowing ? -gap / SLOW_DOWN : Math.min(gap, 60) / SPEED_UP),
+    return (
+      this.open < 0 ||
+      this.still.matches ||
+      now <= this.heldAwakeUntil ||
+      now - item.startedAt < ENTRANCE
     );
-    const rate = item.pace * item.pace * (3 - 2 * item.pace);
-    const busy = item.material.isBusy?.((now - item.startedAt) / 1000);
-    return slowing && busy && !item.resting ? Math.max(rate, 0.6) : rate;
   }
 
   private kick(step = false) {
@@ -606,10 +598,27 @@ export class Menu {
     }
     if (!step && !material.everyFrame) return;
 
+    const { motion } = item;
+    const moved = this.pointerMoved;
+    // The pointer in this word's own coordinates.
+    const pointer = moved
+      ? {
+          x: (this.pointerX - box.left) / at.scale + g.pad,
+          y: (this.pointerY - box.top - at.top) / at.scale + g.pad,
+        }
+      : null;
     const gap = now - item.lastDraw;
-    if (item.firstDraw) item.pace = 1;
-    const rate = item.firstDraw ? 1 : this.updatePace(item, now, box, gap);
-    const elapsed = (item.resting ? Math.min(gap, 16) : gap) * rate;
+    // Time spent at rest doesn't count.
+    const real = Math.min(gap, item.resting ? 16 : 120) / 1000;
+    if (item.firstDraw) motion.reset(pointer);
+    else
+      motion.step(
+        this.isRunning(item, now, box),
+        material.isBusy?.((now - item.startedAt) / 1000) ?? false,
+        real,
+      );
+    const { rate } = motion;
+    const elapsed = real * rate * 1000;
     item.lastDraw = now;
     item.startedAt += gap - elapsed;
     const wasResting = item.resting;
@@ -621,23 +630,20 @@ export class Menu {
 
     const t = item.firstDraw ? 0 : (now - item.startedAt) / 1000;
     item.firstDraw = false;
-    const moved = this.pointerMoved;
-    // The pointer in this word's own coordinates. Without one, a slowly
-    // drifting light.
+    const light = motion.light(pointer, g, t, real);
     const state: FrameState = {
       t,
-      dt: Math.min(0.12, elapsed / 1000),
-      mx: moved
-        ? (this.pointerX - box.left) / at.scale + g.pad
-        : g.w * (0.5 + 0.38 * Math.sin(t * 0.9 - 1.1)),
-      my: moved
-        ? (this.pointerY - box.top - at.top) / at.scale + g.pad
-        : g.h * (0.42 + 0.12 * Math.cos(t * 0.7)),
+      dt: elapsed / 1000,
+      real,
+      mx: light.x,
+      my: light.y,
+      px: pointer?.x ?? light.x,
+      py: pointer?.y ?? light.y,
       moved,
       stir: this.pointerStirred,
       still: this.still.matches,
       step,
-      rate,
+      rate: this.still.matches ? 0 : Math.min(1, rate),
       boil: this.still.matches ? 0 : Math.floor(t * 2.5),
     };
     material.draw(state);
@@ -749,7 +755,7 @@ export class Menu {
   }
 
   private click(event: MouseEvent) {
-    // The back link and the featured title are ordinary links, and so is
+    // The back link and the selected writings are ordinary links, and so is
     // anything opened in a new tab.
     if (this.isBack(event) || this.isFeatured(event)) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)

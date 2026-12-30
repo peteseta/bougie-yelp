@@ -1,31 +1,16 @@
 ---
 import Lead from "@components/section/Lead.astro";
-import LinkList from "@components/section/LinkList.astro";
-import PostList from "@components/section/PostList.astro";
-import Split from "@components/section/Split.astro";
+import SectionPosts from "@components/section/SectionPosts.astro";
 import SectionLayout from "@layouts/SectionLayout.astro";
-import getSectionPosts from "@utils/getSectionPosts";
-
-const { writing, links } = await getSectionPosts("ai-safety-fieldbuilding");
 ---
 
 <SectionLayout section="ai-safety-fieldbuilding">
   <Lead>
-    Catastrophic and existential risk from AI systems looks like one of the most
-    pressing problems of our generation. Yet, far too few people are working on
-    AI alignment, governance, and advocacy.
+    <p>
+      Catastrophic and existential risk from AI systems looks like one of the
+      most pressing problems of our generation. Yet, far too few people are
+      working on AI alignment, governance, and advocacy.
+    </p>
   </Lead>
-  <PostList posts={writing} />
-  <div class="links">
-    <Split title="Links">
-      <p slot="details">Things that other people made</p>
-      <LinkList posts={links} />
-    </Split>
-  </div>
+  <SectionPosts section="ai-safety-fieldbuilding" />
 </SectionLayout>
-
-<style>
-  .links {
-    margin-top: 110px;
-  }
-</style>

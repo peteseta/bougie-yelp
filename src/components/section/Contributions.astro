@@ -1,0 +1,77 @@
+---
+import { formatCalendarDate } from "@utils/formatDate";
+import { getContributions } from "@utils/github";
+
+/** A year of GitHub activity: a column for each week, as of the last build. */
+interface Props {
+  user: string;
+}
+const { user } = Astro.props;
+const days = await getContributions(user);
+
+const CELL = 10;
+const STEP = 12.5;
+const offset = days[0]?.date.getUTCDay() ?? 0;
+const cells = days.map(({ date, count, level }, i) => ({
+  level,
+  x: Math.floor((i + offset) / 7) * STEP,
+  y: date.getUTCDay() * STEP,
+  label: `${count || "No"} contribution${count === 1 ? "" : "s"} on ${formatCalendarDate(date)}`,
+}));
+const width = Math.max(0, ...cells.map(({ x }) => x)) + CELL;
+const height = 6 * STEP + CELL;
+const total = days.reduce((sum, { count }) => sum + count, 0);
+const count = `${total.toLocaleString("en")} contributions`;
+---
+
+{
+  cells.length > 0 && (
+    <figure>
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label={`GitHub activity: ${count} in the last year`}
+      >
+        {cells.map(({ level, x, y, label }) => (
+          <rect data-level={level} {x} {y} width={CELL} height={CELL} rx="2.5">
+            <title>{label}</title>
+          </rect>
+        ))}
+      </svg>
+      <figcaption>
+        <a href={`https://github.com/${user}`}>{count}</a> in the last year
+      </figcaption>
+    </figure>
+  )
+}
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  rect {
+    fill: var(--activity-0);
+  }
+  [data-level="1"] {
+    fill: var(--activity-1);
+  }
+  [data-level="2"] {
+    fill: var(--activity-2);
+  }
+  [data-level="3"] {
+    fill: var(--activity-3);
+  }
+  [data-level="4"] {
+    fill: var(--activity-4);
+  }
+  figcaption {
+    margin-top: 18px;
+    font-size: 16px;
+    color: var(--ink-muted);
+  }
+  a {
+    color: var(--ink);
+  }
+</style>

@@ -174,7 +174,7 @@ export class Blocks extends CanvasMaterial {
       const landed = age >= 1;
       if (landed) standing.push(block);
       const near =
-        s.moved && Math.hypot(block.x - s.mx, block.y - s.my) < e * 0.42;
+        s.moved && Math.hypot(block.x - s.px, block.y - s.py) < e * 0.42;
       squares.push([
         block.x,
         block.y - (landed ? 0 : size * 1.4),
@@ -185,10 +185,11 @@ export class Blocks extends CanvasMaterial {
 
     let skylineKey = 0;
     if (!s.still && s.t > 0.9) {
-      const peak = s.moved ? s.mx : g.w * (0.5 + 0.42 * Math.sin(s.t * 0.8));
+      const peak = s.mx;
       this.skyline.forEach((block, i) => {
         const spread = Math.exp(-(((block.x - peak) / (e * 0.62)) ** 2));
-        const height = 3.6 * spread * (0.45 + 0.75 * block.height);
+        // It sinks back into the ground as the drawing comes to rest.
+        const height = 3.6 * s.rate * spread * (0.45 + 0.75 * block.height);
         if (block.up > height) return;
         standing.push(block);
         skylineKey = (skylineKey * 31 + i) % 1e9;

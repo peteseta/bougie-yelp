@@ -49,3 +49,18 @@
   --cipher-6: light-dark(#907aa9, #c4a7e7);
   --cipher-on-fill: light-dark(#faf4ed, #191724);
 }
+
+/* The links heading: a chain in link blue */
+:root {
+  --chain: light-dark(#2347d9, #93a5ff);
+  --chain-edge: light-dark(#152c8c, #5d71d8);
+}
+
+/* The GitHub grid, from no activity to the busiest days: the cipher's blue. */
+:root {
+  --activity-0: var(--surface-strong);
+  --activity-1: color-mix(in oklab, var(--cipher-4) 35%, var(--surface-strong));
+  --activity-2: color-mix(in oklab, var(--cipher-4) 60%, var(--surface-strong));
+  --activity-3: var(--cipher-4);
+  --activity-4: color-mix(in oklab, var(--cipher-4) 65%, var(--ink));
+}

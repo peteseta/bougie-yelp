@@ -1,5 +1,12 @@
 import type { Palette } from "./palette";
 
+/** The room a page leaves for a drawing, above something it points at. */
+export interface Mark {
+  x: number;
+  y: number;
+  h: number;
+}
+
 /** The box a word is drawn in, in CSS pixels. */
 export interface Geometry {
   /** Font size of the word at full size. */
@@ -15,6 +22,7 @@ export interface Geometry {
   h: number;
   /** CSS `font` shorthand for drawing the word on a canvas. */
   font: string;
+  marks?: Mark[];
 }
 
 export interface FrameState {
@@ -22,10 +30,15 @@ export interface FrameState {
   t: number;
   /** Seconds since the previous frame. */
   dt: number;
-  /** Pointer position within the box. */
+  /** Real seconds since the previous frame, however fast the clock runs. */
+  real: number;
+  /** The light: it glides to the pointer, and drifts when there is none. */
   mx: number;
   my: number;
-  /** A real pointer is present. Otherwise `mx` and `my` drift on their own. */
+  /** The pointer itself, within the box. Only means something if `moved`. */
+  px: number;
+  py: number;
+  /** A real pointer is present. */
   moved: boolean;
   /** The pointer moved since the last step. */
   stir: boolean;
@@ -33,7 +46,10 @@ export interface FrameState {
   still: boolean;
   /** This frame falls on the low-rate drawing clock. */
   step: boolean;
-  /** Playback speed: 1 is full speed, 0 is at rest. */
+  /**
+   * Playback speed: 1 is full speed, 0 is at rest. Always 0 with reduced motion.
+   * Fade out whatever would look odd when frozen with it.
+   */
   rate: number;
   /** Counter that ticks 2.5 times a second, for hand-drawn wobble. */
   boil: number;
@@ -54,6 +70,8 @@ export interface Material {
   textOpacity(s: FrameState): number;
   /** True in the middle of a gesture that shouldn't be frozen. */
   isBusy?(t: number): boolean;
+  /** True while something still swings in real time. */
+  isMoving?(): boolean;
   setPalette(palette: Palette): void;
   dispose(): void;
 }

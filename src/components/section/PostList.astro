@@ -4,13 +4,11 @@ import type { CollectionEntry } from "astro:content";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
-  /** Smaller titles, for a list that isn't the main part of the page. */
-  compact?: boolean;
 }
-const { posts, compact = false } = Astro.props;
+const { posts } = Astro.props;
 ---
 
-<ul class:list={{ compact }}>
+<ul>
   {
     posts.map(({ id, data }) => (
       <li>
@@ -33,10 +31,10 @@ const { posts, compact = false } = Astro.props;
 
 <style>
   li + li {
-    margin-top: 38px;
+    margin-top: 34px;
   }
   a {
-    font-size: clamp(23px, 2.5vw, 30px);
+    font-size: 19px;
     font-weight: 660;
     line-height: 1.2;
     text-decoration-color: transparent;
@@ -46,18 +44,8 @@ const { posts, compact = false } = Astro.props;
     text-decoration-color: currentColor;
   }
   p {
-    max-width: var(--measure);
-    margin-top: 8px;
+    margin-top: 4px;
     font-size: 16px;
     color: var(--ink-muted);
-  }
-  .compact li + li {
-    margin-top: 26px;
-  }
-  .compact a {
-    font-size: 19px;
-  }
-  .compact p {
-    margin-top: 4px;
   }
 </style>

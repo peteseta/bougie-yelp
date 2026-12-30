@@ -37,6 +37,8 @@ const TOKENS = {
   faceStripe: "--face-stripe",
   faceEye: "--face-eye",
   facePupil: "--face-pupil",
+  chain: "--chain",
+  chainEdge: "--chain-edge",
 } as const;
 
 export type Palette = Readonly<Record<keyof typeof TOKENS, RGB>>;

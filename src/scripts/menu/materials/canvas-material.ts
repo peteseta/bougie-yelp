@@ -26,7 +26,7 @@ export abstract class CanvasMaterial implements Material {
     this.dpr = pixelRatio();
     this.el.width = Math.round(g.w * this.dpr);
     this.el.height = Math.round(g.h * this.dpr);
-    this.field = createTextField(g);
+    if (g.lines.length) this.field = createTextField(g);
     this.prepare();
   }
 

@@ -1,6 +1,6 @@
 ---
 import { SECTIONS, sectionHref, type SectionId } from "@data/sections";
-import getFeaturedPost from "@utils/getFeaturedPost";
+import { getFeedPosts } from "@utils/getFeedPosts";
 import BackIcon from "./BackIcon.astro";
 
 interface Props {
@@ -14,7 +14,8 @@ interface Props {
  * between pages, so a word can grow from the menu into a page heading.
  */
 const { current } = Astro.props;
-const featured = await getFeaturedPost();
+/** The newest selected writings. An arrow points from "blog" to each. */
+const featured = (await getFeedPosts("all")).featured.slice(0, 3);
 ---
 
 <nav
@@ -45,11 +46,16 @@ const featured = await getFeaturedPost();
     }
   </ul>
   {
-    featured && (
-      <p class="featured" data-menu-featured>
+    featured.length > 0 && (
+      <div class="featured" data-menu-featured>
         <canvas aria-hidden="true" />
-        featured: <a href={`/posts/${featured.id}/`}>{featured.data.title}</a>
-      </p>
+        <span>featured:</span>
+        {featured.map(({ id, data }) => (
+          <p>
+            <a href={`/posts/${id}/`}>{data.title}</a>
+          </p>
+        ))}
+      </div>
     )
   }
 </nav>
@@ -72,7 +78,7 @@ const featured = await getFeaturedPost();
     touch-action: pan-y;
   }
   .menu[data-open] {
-    margin-top: max(64px, 8.5svh);
+    margin-top: calc(max(64px, 8.5svh) + var(--space-above));
   }
   @media (max-width: 578px) {
     .menu {
@@ -127,6 +133,8 @@ const featured = await getFeaturedPost();
     position: absolute;
     left: 0;
     bottom: 100%;
+    /* menu.ts reads this too, to place an open word. */
+    margin-bottom: var(--space-above);
     display: inline-flex;
     align-items: center;
     gap: 9px;
@@ -161,8 +169,10 @@ const featured = await getFeaturedPost();
     left: 0;
     z-index: 2;
     width: 100%;
-    margin: 0;
     font-size: max(15px, var(--idle) * 0.46);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5em 0.35em;
     font-weight: 450;
     line-height: 1.4;
     color: var(--ink-muted);
@@ -173,6 +183,9 @@ const featured = await getFeaturedPost();
     position: absolute;
     left: 0;
     max-width: none;
+  }
+  .featured p {
+    grid-column: 2;
   }
   .featured a {
     color: var(--ink);

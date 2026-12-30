@@ -1,14 +1,20 @@
 ---
+import SketchHeading, { type Sketch } from "./SketchHeading.astro";
+
 /** A heading and details on the left, and the content on the right. */
 interface Props {
   title: string;
+  /** Draw the title instead of setting it in type. */
+  sketch?: Sketch;
+  /** Keep the heading in view beside a long list. */
+  sticky?: boolean;
 }
-const { title } = Astro.props;
+const { title, sketch, sticky = false } = Astro.props;
 ---
 
 <section>
-  <header>
-    <h2>{title}</h2>
+  <header class:list={{ sticky }}>
+    {sketch ? <SketchHeading {title} {sketch} /> : <h2>{title}</h2>}
     <slot name="details" />
   </header>
   <div class="content"><slot /></div>
@@ -21,7 +27,7 @@ const { title } = Astro.props;
     gap: 16px 56px;
   }
   section + :global(section) {
-    margin-top: 104px;
+    margin-top: var(--space-part);
   }
   h2 {
     margin: 1px 0 8px;
@@ -31,6 +37,7 @@ const { title } = Astro.props;
   header {
     font-size: 16px;
     color: var(--ink-muted);
+    text-wrap: balance;
   }
   h2 {
     color: var(--ink);
@@ -41,12 +48,17 @@ const { title } = Astro.props;
   .content {
     max-width: var(--measure);
   }
+  @media (min-width: 761px) {
+    .sticky {
+      position: sticky;
+      top: 32px;
+      align-self: start;
+    }
+  }
   @media (max-width: 760px) {
     section {
       grid-template-columns: minmax(0, 1fr);
-    }
-    section + :global(section) {
-      margin-top: 76px;
+      row-gap: 28px;
     }
   }
 </style>

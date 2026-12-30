@@ -10,11 +10,13 @@ interface Props {
   section?: SectionId;
   title?: string;
   description?: string;
+  /** Start the page right under the section's name. */
+  flush?: boolean;
   /** Turn off when the page has its own h1. */
   heading?: boolean;
 }
 
-const { section, heading = true, ...props } = Astro.props;
+const { section, heading = true, flush = false, ...props } = Astro.props;
 const info = section && getSection(section);
 const title =
   props.title ?? (info ? `${info.label} | ${SITE.title}` : SITE.title);
@@ -27,7 +29,7 @@ const ogImage = section ? `/og/${section}.png` : undefined;
   <div class:list={["tools", { open: section }]}>
     <SiteTools search={section === "blog"} />
   </div>
-  <main id="main-content" class:list={{ page: section }}>
+  <main id="main-content" class:list={{ page: section, flush }}>
     {heading && <h1 class="sr-only">{info?.label ?? SITE.title}</h1>}
     <slot />
   </main>
@@ -37,7 +39,10 @@ const ogImage = section ? `/og/${section}.png` : undefined;
   .page {
     width: var(--content-width);
     margin: 0 auto;
-    padding: 40px 0 140px;
+    padding: var(--space-heading) 0 var(--space-part);
+  }
+  .flush {
+    padding-top: 40px;
   }
   .tools {
     position: absolute;

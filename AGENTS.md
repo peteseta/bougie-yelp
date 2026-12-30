@@ -7,10 +7,12 @@ This file contains observations about the codebase structure and conventions for
 The site is a portfolio with a blog in it, built with Astro as static files.
 
 - `src/data/sections.ts` lists the sections: the words on the home page, their addresses and descriptions. Blog posts can belong to the ones in `POST_SECTIONS`.
-- `src/pages/` has a page per section. The feed is at `/blog/`, with `/blog/writing/`, `/blog/weblog/` and `/blog/devlog/` as filters. Posts are at `/posts/<slug>/`.
+- `src/pages/` has a page per section. The feed is at `/blog/`, with `/blog/writing/`, `/blog/weblog/` and `/blog/devlog/` as filters. Posts are at `/posts/<slug>/`. There are no tags.
 - `src/content/work/` holds the jobs and projects on the software engineering page, and `src/data/releases.json` the music.
+- The GitHub grid on the software engineering page is fetched at build time (`src/utils/github.ts`), so it is as fresh as the last deploy.
 - `src/data/currently.json` holds the reading list and the playlist on the about page.
-- `src/scripts/menu/` draws the animated section names. `src/og/` draws the social previews at build time.
+- `src/scripts/menu/` draws the animated section names, and `src/scripts/sketch.ts` uses the same drawings inside pages: the "writing" and "links" headings, and the drawing above the lists on the about page. `src/scripts/menu/motion.ts` is how they all slow down and speed up. `src/og/` draws the social previews at build time.
+- `src/scripts/scribble.ts` is a small pencil drawing for the page itself: the contents, the rings round footnote numbers and the line under the search box.
 - `public/_redirects` keeps old addresses working. Add to it when a page moves.
 
 ### Styles
@@ -32,13 +34,7 @@ The blog supports three distinct post types, each with different purposes and fo
 2. **Devlogs** - Technical development updates and project notes
 3. **Writings** - Long-form original essays and articles
 
-The post type is determined by:
-
-- Explicit `type` field in frontmatter (`weblog`, `devlog`, or `writing`)
-- Auto-detection: posts with `description: via domain.com` are weblogs
-- Default: posts without explicit type or via-pattern are writings
-
-**Note:** When the post type could be ambiguous (e.g., a devlog that happens to link to an external resource), always set the `type` field explicitly to ensure correct categorization.
+The `type` field says which one a post is, and `section` says which part of the site it belongs to (see Sections). Both are required: the build fails without them.
 
 ---
 
@@ -54,11 +50,10 @@ author: Author
 pubDatetime: 2025-12-20T14:23:00-08:00
 title: "Post title here"
 slug: post-title-here
+type: weblog
+section: blog
 featured: false
 draft: false
-tags:
-  - tag1
-  - tag2
 description: via domain.com
 ---
 ```
@@ -122,19 +117,16 @@ pubDatetime: 2025-12-20T14:23:00-08:00
 title: "What I built today"
 slug: what-i-built-today
 type: devlog
+section: software-engineering
 featured: false
 draft: false
-tags:
-  - programming
-  - react
-  - project-name
 description: Brief description of the devlog content
 ---
 ```
 
 ### Key Differences from Weblogs
 
-- **type: devlog** - Must be explicitly set
+- **type: devlog**
 - **description** - Regular description text, NOT `via domain.com`
 - **Content** - Can include code blocks, technical explanations, screenshots
 - **No LinkCard** - Devlogs don't use LinkCard components
@@ -161,19 +153,17 @@ pubDatetime: 2025-12-20T14:23:00-08:00
 modDatetime: 2025-12-21T10:30:00-08:00
 title: "My Essay Title"
 slug: my-essay-slug
+type: writing
+section: blog
 featured: false
 draft: false
-tags:
-  - science
-  - research
-  - essay
 description: A compelling summary of the essay that appears in the feed
 ---
 ```
 
 ### Key Characteristics
 
-- **type** - Optional (omit or set to `writing`)
+- **type: writing**
 - **modDatetime** - Optional, for updated articles
 - **description** - Regular description text, NOT `via domain.com`
 - **Content** - Full essay content with headers, footnotes, citations
@@ -191,14 +181,14 @@ description: A compelling summary of the essay that appears in the feed
 
 ## Sections
 
-A post can also belong to one section of the site, whatever its type:
+Every post belongs to one section of the site, whatever its type:
 
 ```yaml
-section: software-engineering # or ai-safety-fieldbuilding
+section: blog # or software-engineering, or ai-safety-fieldbuilding
 ```
 
-- Leave it out for posts that are only for the blog (the default is `blog`).
-- Every post appears in the blog. A post with a section also appears on that section's page: writings and devlogs by title, weblogs in the list of links by month.
+- `blog` is for posts that are only in the blog.
+- Every post appears in the blog. One in another section also appears on that section's page: writings and devlogs by title, weblogs in the list of links by month.
 - The blog has no filter for sections. They are only found through their own pages.
 
 ---
@@ -214,16 +204,15 @@ section: software-engineering # or ai-safety-fieldbuilding
   - Vary minutes (not always :00)
 - **title**: The post title
 - **slug**: Kebab-case version of the title for URLs
+- **type**: `weblog`, `devlog`, or `writing`
+- **section**: `blog`, `software-engineering` or `ai-safety-fieldbuilding` (see Sections)
 - **description**: Varies by type (see above)
 
 ### Optional Fields
 
-- **type**: `weblog`, `devlog`, or `writing` (auto-detected if omitted)
-- **section**: `software-engineering` or `ai-safety-fieldbuilding` (see Sections)
-- **featured**: Boolean, `true` for highlighted posts. The newest one is also linked from the home page
+- **featured**: Boolean, `true` for highlighted posts. They show as "selected writings" above the feed, and the newest three under "blog" on the home page
 - **draft**: Boolean, `true` to hide from production
 - **modDatetime**: For updated articles (ISO 8601 format)
-- **tags**: Array of lowercase strings, 1-3 tags recommended
 - **ogImage**: OpenGraph image (1200x630 minimum)
 - **canonicalURL**: For cross-posted content
 - **editPost**: Object with edit link configuration
@@ -253,21 +242,6 @@ src/content/blog/YYYY/MM/slug/
   ├── references.bib
   └── diagram.svg
 ```
-
----
-
-## Tag Conventions
-
-Tags are lowercase and descriptive. Common patterns:
-
-- **Technology**: `technology`, `hardware`, `software`, `ai`, `programming`
-- **Domains**: `audio`, `graphics`, `typography`, `automotive`, `robotics`
-- **Topics**: `security`, `politics`, `culture`, `history`, `finance`, `medicine`, `science`
-- **Concepts**: `algorithms`, `color-theory`, `bit-operations`
-- **Companies/Projects**: `apple`, `google`, `react`, `nodejs`
-- **Post Types**: `cool-stuff`, `humor`, `tech-criticism`, `debugging`
-
-Keep tags relevant and limit to 1-3 per post.
 
 ---
 

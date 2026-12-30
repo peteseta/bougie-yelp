@@ -19,7 +19,7 @@ import type { FrameState, Geometry, Material } from "../types";
  */
 const FRAGMENT = `
 uniform sampler2D uAmt, uDir;
-uniform float uGo;
+uniform float uGo, uShine;
 uniform vec3 uLight, uDark, uSheen;
 
 void main() {
@@ -56,7 +56,7 @@ void main() {
   float flake = .45 + .85 * vn(q * 1.6 + D.b * 50.);
 
   vec3 c = mix(uLight, uDark, smoothstep(.35, 1.3, amt));
-  c += uSheen * sheen * flake * smoothstep(.25, .8, amt) * .95;
+  c += uSheen * sheen * flake * smoothstep(.25, .8, amt) * .95 * uShine;
   float a = max(cov * .97, smudge);
   o = vec4(min(c, 1.) * a, a);
 }`;
@@ -237,6 +237,8 @@ export class Graphite implements Material {
     this.shader.set("uM", s.mx, s.my);
     this.shader.set("uSeed", s.boil % VARIANTS);
     this.shader.set("uGo", clamp(progress / 0.8));
+    // The shine belongs to the moving light, so at rest it is plain pencil.
+    this.shader.set("uShine", s.rate);
     this.shader.draw();
   }
 

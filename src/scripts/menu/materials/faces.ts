@@ -159,10 +159,11 @@ export class Faces extends CanvasMaterial {
       return POP[Math.min(POP.length - 1, Math.max(0, frame))];
     });
     const jump = (i: number) =>
-      s.moved && s.mx > boxes[i].x0 && s.mx < boxes[i].x1
+      s.moved && s.px > boxes[i].x0 && s.px < boxes[i].x1
         ? -e * 0.06 * Math.abs(Math.sin(s.t * 9))
         : 0;
-    const wave = s.still ? 0 : WAVE[Math.floor(s.t * 6) % WAVE.length];
+    // At rest the letters stand up straight and the eyes look ahead.
+    const wave = s.rate * WAVE[Math.floor(s.t * 6) % WAVE.length];
 
     const wobble = ([px, py]: Point, amount: number, n: number): Point => [
       px + (noise1((px / e) * 5 + (py / e) * 3.1, n) - 0.5) * amount,
@@ -210,8 +211,7 @@ export class Faces extends CanvasMaterial {
     }
     x.restore();
 
-    const lookX = s.moved ? s.mx : g.w * (0.5 + 0.45 * Math.sin(s.t * 1.1));
-    const lookY = s.moved ? s.my : g.h * 0.35;
+    const { mx: lookX, my: lookY } = s;
     const blink = !s.still && isBlink(s.t);
     const eye = (cx: number, cy: number, r: number, letter: number) => {
       if (scales[letter] < 0.9) return;
@@ -227,7 +227,7 @@ export class Faces extends CanvasMaterial {
       }
       const [ex, ey] = wobble([cx, cy], e * 0.012, seed);
       const distance = Math.hypot(lookX - cx, lookY - cy) || 1;
-      const shift = Math.min(r * 0.42, distance * 0.2) / distance;
+      const shift = (s.rate * Math.min(r * 0.42, distance * 0.2)) / distance;
       x.beginPath();
       x.ellipse(ex, ey, r, r * 1.12, 0, 0, Math.PI * 2);
       x.fillStyle = css(palette.faceEye);

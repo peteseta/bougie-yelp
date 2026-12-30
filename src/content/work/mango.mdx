@@ -11,10 +11,6 @@ devlog: mango-showcase
 
 Mango lets you play PC games by moving your body in front of a webcam. Four of us built it in 24 hours at a hackathon called HelloHacks, and we won first place.
 
-### From the devlog
+In our Minecraft demo, you walk, jump, mine and attack by making those movements yourself. To use the menus, you move the cursor with your index finger and pinch to click. All you need is a webcam, with no headset or sensors.
 
-I used to have a VR headset, but I could never use it in my room—it needed too much space. Moving around with joysticks made me sick, and the cost didn’t feel worth it. I eventually sold it, but the idea stuck with me: why can’t we have immersive, full-body gaming without all the barriers?
-
-The hardest challenge was managing state—keeping track of what the player is doing at any moment without false triggers. Normalizing motion data for different users was also complex; all our calculations were based on unitless, relative measurements.
-
-We also ran into motion jitter. Our initial plan used one vertical motion for both attacking and mining, but it caused double-triggers due to noise. We pivoted—attacking became a horizontal “slash,” while mining used a vertical oscillation. It felt more natural and fixed the problem.
+The hard part was working out what someone means from how they move. At first, mining and attacking were both an up-and-down swing, and one swing would often trigger twice. We turned attacking into a sideways slash, which fixed the problem and felt more natural. We also measured every movement relative to the player, so Mango works for any body size and any distance from the camera.
