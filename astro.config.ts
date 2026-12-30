@@ -6,6 +6,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 import { SITE } from "./src/config";
+import rehypeDemoteHeadings from "./src/utils/rehypeDemoteHeadings";
 
 type LocalFont = Parameters<
   ReturnType<typeof fontProviders.local>["resolveFont"]
@@ -128,7 +129,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeKatex, rehypeDemoteHeadings],
     }),
     shikiConfig: {
       themes: { light: "min-light", dark: "min-dark" },

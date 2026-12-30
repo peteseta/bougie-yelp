@@ -13,7 +13,7 @@
     margin-block: 1.25em;
   }
 
-  .prose :where(h1, h2, h3, h4) {
+  .prose :where(h2, h3, h4, h5) {
     font-family: var(--font-ui);
     font-weight: 700;
     line-height: 1.2;
@@ -21,22 +21,22 @@
     scroll-margin-top: 2rem;
   }
 
-  .prose h1 {
+  .prose h2 {
     margin: 2.4em 0 0.6em;
     font-size: 1.6em;
   }
 
-  .prose h2 {
+  .prose h3 {
     margin: 2em 0 0.5em;
     font-size: 1.25em;
   }
 
-  .prose h3 {
+  .prose h4 {
     margin: 1.8em 0 0.4em;
     font-size: 1.05em;
   }
 
-  .prose h4 {
+  .prose h5 {
     margin: 1.5em 0 0.5em;
   }
 
@@ -82,7 +82,7 @@
     font: 700 2rem/1 var(--font-ui);
   }
 
-  .prose :where(img, video, iframe, embed, object) {
+  .prose :where(img, video, embed, object) {
     max-width: 100%;
     margin-inline: auto;
   }
@@ -166,6 +166,15 @@
     margin-inline: 0.45em 0.35em;
     font: 650 0.95em/1 var(--font-ui);
     text-decoration: none;
+  }
+
+  /* A bigger area to tap than the number itself */
+  @media (pointer: coarse) {
+    .prose a[data-footnote-ref]::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+    }
   }
 
   .prose a[data-footnote-ref] canvas {

@@ -3,10 +3,6 @@ import { LOCALE } from "@config";
 const format = (options: Intl.DateTimeFormatOptions, timeZone: string) =>
   new Intl.DateTimeFormat(LOCALE.dates, { ...options, timeZone });
 
-const short = format(
-  { day: "numeric", month: "short", year: "numeric" },
-  LOCALE.timeZone,
-);
 const long = format(
   { day: "numeric", month: "long", year: "numeric" },
   LOCALE.timeZone,
@@ -17,8 +13,6 @@ const calendar = format(
   "UTC",
 );
 
-/** 8 Oct 2026 */
-export const formatShortDate = (date: Date) => short.format(date);
 /** 8 October 2026 */
 export const formatLongDate = (date: Date) => long.format(date);
 /** October 2026 */

@@ -114,29 +114,32 @@
     const notes = Array.from(
       article.querySelectorAll<HTMLElement>("section[data-footnotes] li[id]"),
     ).flatMap((source) => {
-      const link = article.querySelector<HTMLAnchorElement>(
-        `a[data-footnote-ref][href="#${CSS.escape(source.id)}"]`,
-      );
-      if (!link) return [];
+      // A note can be mentioned more than once. Its arrow is from the first.
+      const links = [
+        ...article.querySelectorAll<HTMLAnchorElement>(
+          `a[data-footnote-ref][href="#${CSS.escape(source.id)}"]`,
+        ),
+      ];
+      if (!links.length) return [];
       const el = document.createElement("div");
       el.className = "footnote";
       el.append(...source.cloneNode(true).childNodes);
       const pointer = new Scribble(1.4);
-      const circle = new Scribble(1.2);
-      const note = { el, link, pointer, circle };
+      const refs = links.map((link) => ({ link, circle: new Scribble(1.2) }));
+      const note = { el, refs, pointer };
 
       const setActive = (active: boolean) => {
-        for (const target of [el, link, pointer.el])
+        for (const target of [el, ...links, pointer.el])
           target.classList.toggle("active", active);
         if (active) {
           pointer.stir();
-          circle.stir();
+          for (const { circle } of refs) circle.stir();
         } else {
           pointer.draw();
-          circle.draw();
+          for (const { circle } of refs) circle.draw();
         }
       };
-      for (const target of [el, link]) {
+      for (const target of [el, ...links]) {
         target.addEventListener("mouseenter", () => setActive(true), {
           signal,
         });
@@ -146,15 +149,20 @@
         target.addEventListener("focusin", () => setActive(true), { signal });
         target.addEventListener("focusout", () => setActive(false), { signal });
       }
-      link.addEventListener(
-        "click",
-        (event) => {
-          // The note is already in view, unless the screen is narrow.
-          if (rail.offsetParent) event.preventDefault();
-        },
-        { signal },
-      );
-      link.append(circle.el);
+      for (const { link, circle } of refs) {
+        link.addEventListener(
+          "click",
+          (event) => {
+            // Its note is usually in view already, and opens in a sheet if the
+            // screen is narrow.
+            if (!rail.offsetParent) return;
+            event.preventDefault();
+            el.scrollIntoView({ block: "nearest" });
+          },
+          { signal },
+        );
+        link.append(circle.el);
+      }
       return [note];
     });
     if (!notes.length) return;
@@ -163,7 +171,7 @@
     );
 
     const place = () => {
-      for (const { link, circle } of notes) {
+      for (const { link, circle } of notes.flatMap(({ refs }) => refs)) {
         const w = Math.max(20, link.offsetWidth + 11);
         const h = 21;
         circle.set(w, h, [ring(w, h)]);
@@ -172,8 +180,8 @@
       const top = rail.getBoundingClientRect().top;
       const row = parseFloat(getComputedStyle(notes[0].el).lineHeight);
       const width = notes[0].el.offsetLeft;
-      const lines = notes.map(({ link }) => {
-        const box = link.getBoundingClientRect();
+      const lines = notes.map(({ refs }) => {
+        const box = refs[0].link.getBoundingClientRect();
         return box.top - top + box.height / 2 + 3;
       });
       const tops = spaceOut(
@@ -203,9 +211,12 @@
         for (const { target, isIntersecting } of changes) {
           if (!isIntersecting) continue;
           seen.unobserve(target);
-          const note = notes.find(({ link }) => link === target);
-          note?.circle.play(450);
-          note?.pointer.play(600);
+          for (const { refs, pointer } of notes) {
+            const i = refs.findIndex(({ link }) => link === target);
+            if (i < 0) continue;
+            refs[i].circle.play(450);
+            if (i === 0) pointer.play(600);
+          }
         }
       },
       { rootMargin: "0px 0px -12% 0px" },
@@ -213,13 +224,14 @@
     const observer = new ResizeObserver(place);
     observer.observe(article);
     observer.observe(rail);
-    for (const { link } of notes) seen.observe(link);
+    for (const { link } of notes.flatMap(({ refs }) => refs))
+      seen.observe(link);
     document.addEventListener(
       "theme:change",
       () => {
-        for (const { pointer, circle } of notes) {
+        for (const { pointer, refs } of notes) {
           pointer.draw();
-          circle.draw();
+          for (const { circle } of refs) circle.draw();
         }
       },
       { signal },
@@ -228,9 +240,9 @@
       controller.abort();
       observer.disconnect();
       seen.disconnect();
-      for (const { pointer, circle } of notes) {
+      for (const { pointer, refs } of notes) {
         pointer.dispose();
-        circle.dispose();
+        for (const { circle } of refs) circle.dispose();
       }
     };
   }

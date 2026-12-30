@@ -6,6 +6,7 @@
   <div class="sheet">
     <span class="number"></span>
     <div class="body"></div>
+    <button type="button" data-close>close</button>
   </div>
 </dialog>
 
@@ -50,7 +51,16 @@
     color: var(--ink-muted);
   }
   .body {
+    flex: 1;
     overflow-wrap: anywhere;
+  }
+  button {
+    flex: none;
+    align-self: flex-start;
+    margin: -12px -12px 0 0;
+    padding: 12px;
+    font: 500 0.9375rem/1.4 var(--font-ui);
+    color: var(--ink-muted);
   }
   .body :global([data-footnote-backref]) {
     display: none;
@@ -74,7 +84,8 @@
 
     // The backdrop counts as the dialog itself.
     if (dialog.open) {
-      if (event.target === dialog || event.target.closest("a")) dialog.close();
+      if (event.target === dialog || event.target.closest("a, [data-close]"))
+        dialog.close();
       return;
     }
 

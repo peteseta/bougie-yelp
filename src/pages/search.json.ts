@@ -1,4 +1,4 @@
-import { formatShortDate } from "@utils/formatDate";
+import { formatLongDate } from "@utils/formatDate";
 import getPosts from "@utils/getPosts";
 import type { APIRoute } from "astro";
 
@@ -14,8 +14,8 @@ export const GET: APIRoute = async () => {
   const entries: SearchEntry[] = posts.map(({ id, data }) => ({
     id,
     title: data.title,
-    description: data.description,
-    date: formatShortDate(data.pubDatetime),
+    description: data.description.replace(/^via /, ""),
+    date: formatLongDate(data.pubDatetime),
   }));
   return Response.json(entries);
 };

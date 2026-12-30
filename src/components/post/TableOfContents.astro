@@ -19,11 +19,9 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
   items.length >= 2 && (
     <div class="toc" data-toc>
       <button type="button" aria-expanded="false" aria-controls="toc-sections">
-        contents
+        In this article
       </button>
-      <a class="title" href="#top" aria-label="contents: back to the top">
-        contents
-      </a>
+      <a class="title">In this article</a>
       <nav id="toc-sections" aria-label="Contents">
         <ol>
           {items.map(({ depth, slug, text }) => (
@@ -62,7 +60,7 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
     overflow-wrap: anywhere;
     transition: color 0.2s;
   }
-  a:hover,
+  a[href]:hover,
   a[aria-current] {
     color: var(--ink);
   }
@@ -190,8 +188,9 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
     const toc = document.querySelector<HTMLElement>("[data-toc]");
     const nav = toc?.querySelector("nav");
     const toggle = toc?.querySelector("button");
+    const title = toc?.querySelector<HTMLAnchorElement>(".title");
     const article = document.getElementById("article");
-    if (!toc || !nav || !toggle || !article) return;
+    if (!toc || !nav || !toggle || !title || !article) return;
 
     const entries = Array.from(nav.querySelectorAll("a")).flatMap((link) => {
       const id = decodeURIComponent(link.hash.slice(1));
@@ -244,6 +243,12 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
     const update = () => {
       reading = 0;
       const box = article.getBoundingClientRect();
+      const under = box.top < 0;
+      if (under !== title.hasAttribute("href")) {
+        title.textContent = under ? "Back to top" : "In this article";
+        if (under) title.href = "#top";
+        else title.removeAttribute("href");
+      }
       // Headings inside a closed <details> aren't part of the page yet.
       const visible = entries.filter(({ target, item }) => {
         item.hidden = !!target.closest("details:not([open])");
