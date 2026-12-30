@@ -7,7 +7,6 @@ export type Site = {
   /** Social preview for pages without their own. Defaults to /og.png. */
   ogImage?: string;
   /** Posts on each page of a tag. */
-  postPerPage: number;
   editPost?: {
     url?: URL["href"];
     text?: string;

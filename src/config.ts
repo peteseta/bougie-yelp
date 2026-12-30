@@ -6,7 +6,6 @@ export const SITE: Site = {
   profile: "https://github.com/peteseta/",
   desc: "My little corner of the internet",
   title: "BougieYelp",
-  postPerPage: 10,
 };
 
 export const LOCALE = {

@@ -45,5 +45,11 @@
 /20/ /blog/20/ 301
 /posts /blog/ 301
 /posts/ /blog/ 301
+
+# Pages that are gone
+/hdimog /blog/ 301
+/hdimog/ /blog/ 301
+/tags /blog/ 301
+/tags/* /blog/ 301
 /archives /blog/ 301
 /archives/ /blog/ 301
