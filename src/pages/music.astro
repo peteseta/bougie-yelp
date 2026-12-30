@@ -1,26 +1,36 @@
 ---
+import "@styles/wiki-palette.css";
 import SongTable from "@components/music/SongTable.astro";
 import SectionLayout from "@layouts/SectionLayout.astro";
 import { formatCalendarDate } from "@utils/formatDate";
-import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import {
+  albumHref,
+  buildRevisions,
+  buildWikitext,
+  type ReleaseGroup,
+} from "@utils/wikiData";
+import { getCollection, getEntry } from "astro:content";
 
 /* Written like an encyclopedia article, in structure and voice. */
 const SPOTIFY = "https://open.spotify.com";
-type Release = CollectionEntry<"releases">;
 
 const releases = (await getCollection("releases")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
-const groups = [
-  { heading: "Albums", kind: "Album" },
-  { heading: "EPs", kind: "EP" },
-  { heading: "Singles", kind: "Single" },
-].map(({ heading, kind }) => ({
+const groups: ReleaseGroup[] = (
+  [
+    { id: "albums", heading: "Albums", kind: "Album" },
+    { id: "eps", heading: "EPs", kind: "EP" },
+    { id: "singles", heading: "Singles", kind: "Single" },
+  ] as const
+).map(({ id, heading, kind }) => ({
+  id,
   heading,
+  kind,
   releases: releases.filter(({ data }) => data.kind === kind),
 }));
 
-const albumHref = ({ id }: Release) => `${SPOTIFY}/album/${id}`;
+const tableReleases = releases.filter(({ data }) => data.inTable);
 const references = await Promise.all(
   [
     "6gznvdZ8aSKdgp3OL2b4j8",
@@ -33,250 +43,1839 @@ const references = await Promise.all(
     return release;
   }),
 );
-const contents = [
-  { id: "discography", label: "Discography" },
-  { id: "songs", label: "Songs and credits" },
-  { id: "references", label: "References" },
-  { id: "external-links", label: "External links" },
+
+const wikitext = buildWikitext(groups, tableReleases, references);
+const revisions = buildRevisions(releases);
+
+const categories = [
+  "Record production discographies",
+  "Canadian record producers",
+  "Thai record producers",
+  "Audio engineers",
+  "Living people",
 ];
 ---
 
 <SectionLayout section="music" flush heading={false}>
-  <article>
-    <h1>Pete Seta production discography</h1>
-    <aside class="box">
-      <h2>Pete Seta</h2>
-      <dl>
-        <dt>Also known as</dt><dd>Pete Setabandhu</dd>
-        <dt>Occupations</dt>
-        <dd>Producer<br />Mixing engineer<br />Mastering engineer</dd>
-        <dt>Based in</dt><dd>Vancouver<br />Bangkok</dd>
-        <dt>Years active</dt><dd>2018 to present</dd>
-        <dt>Works with</dt>
-        <dd>Blanket Theory<br />Maud<br />WLLIS<br />BELT</dd>
-        <dt>Tools</dt><dd>Ableton Live<br />Logic Pro<br />Cubase</dd>
-      </dl>
-    </aside>
-    <p>
-      <b>Pete Seta</b> is a record producer based in Vancouver and Bangkok. He also
-      works as a mixing and mastering engineer. He has produced music since about
-      2018. In June 2022, he released his first song on Spotify, “Paradise”, with
-      Maud and WLLIS.&NoBreak;<sup
-        ><a href="#ref-1" aria-label="Reference 1">[1]</a></sup
-      > The three of them released an album called <cite>Virtues</cite> in September
-      2023.&NoBreak;<sup><a href="#ref-2" aria-label="Reference 2">[2]</a></sup>
-    </p>
-    <p>
-      He started working with professional clients in August 2024. Since then,
-      he has mixed and mastered an EP by BELT called <cite>The First Notch</cite
-      >.&NoBreak;<sup><a href="#ref-3" aria-label="Reference 3">[3]</a></sup> He has
-      also produced, mixed and mastered an EP by Blanket Theory called <cite
-        >Blanket Theory 1</cite
-      >.&NoBreak;<sup><a href="#ref-4" aria-label="Reference 4">[4]</a></sup>
-    </p>
-    <nav class="toc" aria-label="Contents">
-      <h2>Contents</h2>
-      <ol>
-        {
-          contents.map(({ id, label }) => (
-            <li>
-              <a href={`#${id}`}>{label}</a>
-            </li>
-          ))
-        }
-      </ol>
-    </nav>
+  <div class="wiki-shell" data-wiki-shell>
+    <div class="wiki-frame-bar">
+      <button
+        type="button"
+        class="wiki-fullscreen-btn"
+        data-wiki-fullscreen
+        aria-pressed="false"
+        aria-label="Enter fullscreen"
+      >
+        <svg class="icon-expand" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M11 3h4v4M15 3l-4.5 4.5M7 15H3v-4M3 15l4.5-4.5"></path>
+        </svg>
+        <svg class="icon-collapse" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M14.5 3.5 10 8m0 0h4m-4 0V4M3.5 14.5 8 10m0 0H4m4 0v4"
+          ></path>
+        </svg>
+        <span data-wiki-fullscreen-label>fullscreen</span>
+      </button>
+    </div>
 
-    <h2 id="discography">Discography</h2>
-    {
-      groups.map(({ heading, releases }) => (
-        <Fragment>
-          <h3>{heading}</h3>
-          <ul>
-            {releases.map((release) => (
-              <li>
-                <cite>
-                  <a href={albumHref(release)}>{release.data.title}</a>
-                </cite>{" "}
-                {`by ${release.data.artists} (${formatCalendarDate(release.data.date)})`}
-              </li>
-            ))}
-          </ul>
-        </Fragment>
-      ))
-    }
+    <div class="wiki-page" data-wiki-root>
+      {/* Vector 2022 top header bar */}
+      <header class="wiki-header" aria-label="Wikipedia navigation">
+        <div class="wiki-header-start">
+          <button
+            type="button"
+            class="wiki-icon-btn"
+            data-wiki-toc-toggle
+            aria-label="Toggle table of contents"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M1 3v2h18V3zm0 6v2h18V9zm0 6v2h18v-2z"></path>
+            </svg>
+          </button>
 
-    <h2 id="songs">Songs and credits</h2>
-    <SongTable releases={releases.filter(({ data }) => data.inTable)} />
-    <p class="small">
-      This table leaves out two songs on <cite>Virtues</cite> because he isn’t credited
-      on them.
-    </p>
+          <a
+            href="#top"
+            class="wiki-brand"
+            aria-label="Wikipedia, the totally real encyclopedia"
+          >
+            <span class="wiki-wordmark-stack">
+              <span class="wiki-wordmark"
+                >W<span class="wiki-wordmark-mid">IKIPEDI</span>A</span
+              >
+              <span class="wiki-tagline">The Totally Real Encyclopedia</span>
+            </span>
+          </a>
+        </div>
 
-    <h2 id="references">References</h2>
-    <ol class="references">
+        <form class="wiki-search" data-wiki-search-form role="search">
+          <div class="wiki-search-field">
+            <svg
+              class="wiki-search-icon"
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+            >
+              <path
+                d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4zM3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8z"
+              ></path>
+            </svg>
+            <input
+              type="search"
+              placeholder="Search Wikipedia"
+              aria-label="Search Wikipedia"
+              autocomplete="off"
+              data-wiki-search-input
+            />
+            <button type="submit" class="wiki-search-submit">Search</button>
+          </div>
+          <div class="wiki-search-results" data-wiki-search-results hidden>
+            <ul data-wiki-search-list></ul>
+          </div>
+        </form>
+
+        <div class="wiki-header-end">
+          <button type="button" class="wiki-link-btn" data-wiki-action="donate">
+            Donate
+          </button>
+          <button
+            type="button"
+            class="wiki-link-btn"
+            data-wiki-action="account"
+          >
+            Create account
+          </button>
+          <button
+            type="button"
+            class="wiki-link-btn"
+            data-wiki-action="account"
+          >
+            Log in
+          </button>
+        </div>
+      </header>
+
+      {/* Dismissible notice for playful interactive chrome buttons */}
+      <div class="wiki-toast" data-wiki-notice hidden role="status">
+        <span data-wiki-notice-text></span>
+        <button
+          type="button"
+          class="wiki-toast-close"
+          data-wiki-notice-close
+          aria-label="Dismiss notice"
+        >
+          ×
+        </button>
+      </div>
+
       {
-        references.map((release, i) => (
-          <li id={`ref-${i + 1}`}>
-            “<a href={albumHref(release)}>{release.data.title}</a>”. Spotify.
-            Retrieved 30 December 2026.
-          </li>
-        ))
+        /* Vector 2022 two-column body: sticky left Contents sidebar + article */
       }
-    </ol>
+      <div class="wiki-body" data-wiki-body data-view="read" id="top">
+        <aside class="wiki-toc-sidebar" data-wiki-toc aria-label="Contents">
+          <div class="wiki-toc-header">
+            <h2>Contents</h2>
+            <button type="button" class="wiki-toc-hide" data-wiki-toc-hide>
+              hide
+            </button>
+          </div>
+          <nav aria-label="Table of contents">
+            <ul class="wiki-toc-list">
+              <li>
+                <a
+                  href="#top"
+                  class="wiki-toc-link is-active"
+                  data-wiki-toc-link="top"
+                  aria-current="location"
+                >
+                  (Top)
+                </a>
+              </li>
+              <li class="wiki-toc-parent">
+                <div class="wiki-toc-row">
+                  <button
+                    type="button"
+                    class="wiki-toc-chevron"
+                    data-wiki-toc-subtoggle
+                    aria-expanded="true"
+                    aria-label="Toggle Discography subsection"
+                  >
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M2.5 4.2 6 7.8l3.5-3.6"></path>
+                    </svg>
+                  </button>
+                  <a
+                    href="#discography"
+                    class="wiki-toc-link"
+                    data-wiki-toc-link="discography"
+                  >
+                    Discography
+                  </a>
+                </div>
+                <ul class="wiki-toc-sublist">
+                  {
+                    groups.map(({ id, heading }) => (
+                      <li>
+                        <a
+                          href={`#${id}`}
+                          class="wiki-toc-link"
+                          data-wiki-toc-link={id}
+                        >
+                          {heading}
+                        </a>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </li>
+              <li>
+                <a
+                  href="#songs"
+                  class="wiki-toc-link"
+                  data-wiki-toc-link="songs"
+                >
+                  Songs and credits
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#references"
+                  class="wiki-toc-link"
+                  data-wiki-toc-link="references"
+                >
+                  References
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#external-links"
+                  class="wiki-toc-link"
+                  data-wiki-toc-link="external-links"
+                >
+                  External links
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
 
-    <h2 id="external-links">External links</h2>
-    <ul class="external">
-      <li>
-        <a href={`${SPOTIFY}/artist/464E8SAE5JK6cdJkQufFJQ`}>Pete Seta</a> on Spotify
-      </li>
-      <li>
-        <a href={`${SPOTIFY}/playlist/7g3cxHkRpMEZfmA0No0CVr`}
-          >Selected discography</a
-        >, a playlist
-      </li>
-    </ul>
-  </article>
+        <div class="wiki-content-column">
+          {/* Title bar */}
+          <div class="mw-body-header">
+            <div class="mw-title-wrap">
+              <div class="wiki-toc-inline-wrap">
+                <button
+                  type="button"
+                  class="wiki-icon-btn wiki-toc-restore"
+                  data-wiki-toc-toggle
+                  aria-label="Toggle table of contents"
+                  aria-expanded="false"
+                  title="Toggle the table of contents"
+                >
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="3" cy="5" r="1.3"></circle>
+                    <circle cx="3" cy="10" r="1.3"></circle>
+                    <circle cx="3" cy="15" r="1.3"></circle>
+                    <path d="M7 4h11v2H7zm0 5h11v2H7zm0 5h11v2H7z"></path>
+                  </svg>
+                </button>
+                <div
+                  class="wiki-popover wiki-toc-popover"
+                  data-wiki-popover="toc"
+                  data-wiki-toc-popover
+                  hidden
+                >
+                  <div class="wiki-popover-title">Contents</div>
+                  <ul class="wiki-toc-list">
+                    <li>
+                      <a href="#top" class="wiki-toc-link">(Top)</a>
+                    </li>
+                    <li>
+                      <a href="#discography" class="wiki-toc-link"
+                        >Discography</a
+                      >
+                      <ul class="wiki-toc-sublist">
+                        {
+                          groups.map(({ id, heading }) => (
+                            <li>
+                              <a href={`#${id}`} class="wiki-toc-link">
+                                {heading}
+                              </a>
+                            </li>
+                          ))
+                        }
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="#songs" class="wiki-toc-link"
+                        >Songs and credits</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#references" class="wiki-toc-link">References</a>
+                    </li>
+                    <li>
+                      <a href="#external-links" class="wiki-toc-link">
+                        External links
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <h1
+                id="firstHeading"
+                class="firstHeading"
+                data-base-title="Pete Seta production discography"
+              >
+                Pete Seta production discography
+              </h1>
+            </div>
+
+            <div class="wiki-popover-anchor">
+              <button
+                type="button"
+                class="wiki-lang-btn"
+                data-wiki-popover-trigger="lang"
+                aria-expanded="false"
+              >
+                <svg
+                  class="wiki-lang-icon"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M11.1 13.8h-1.8l-.6-1.7H5.5l-.6 1.7H3.1L6.2 5h1.9zm-3-3.2L7.1 7.4 6 10.6zm7.7 4.4c-1.1-.6-2-1.4-2.7-2.4-.9 1-2 1.8-3.3 2.4l-.8-1.4c1.2-.5 2.2-1.2 3-2.1-.6-.9-1.1-1.9-1.4-3h1.6c.2.8.6 1.5 1 2.1.6-.8 1-1.7 1.3-2.7H10V6.4h3V4.8h1.5v1.6h3v1.5h-1.4c-.3 1.4-.9 2.7-1.8 3.8.6.7 1.4 1.3 2.3 1.8z"
+                  ></path>
+                </svg>
+                <span>1 language</span>
+                <svg class="wiki-caret" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2.5 4.2 6 7.8l3.5-3.6"></path>
+                </svg>
+              </button>
+              <div class="wiki-popover" data-wiki-popover="lang" hidden>
+                <div class="wiki-popover-title">Languages</div>
+                <p class="wiki-popover-note">
+                  This article is available in <b>English</b> only.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {
+            /* Vector 2022 page toolbar: Article / Talk | Read / View source / View history / Tools */
+          }
+          <div
+            class="vector-page-toolbar"
+            role="navigation"
+            aria-label="Page actions"
+          >
+            <div class="vector-tabs" role="tablist" aria-label="Namespaces">
+              <button
+                type="button"
+                role="tab"
+                class="vector-tab is-active"
+                data-wiki-ns="article"
+                aria-selected="true"
+              >
+                Article
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="vector-tab"
+                data-wiki-ns="talk"
+                aria-selected="false"
+              >
+                Talk
+              </button>
+            </div>
+
+            <div class="vector-tabs-end">
+              <div class="vector-tabs" role="tablist" aria-label="Views">
+                <button
+                  type="button"
+                  role="tab"
+                  class="vector-tab is-active"
+                  data-wiki-view="read"
+                  aria-selected="true"
+                >
+                  Read
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="vector-tab"
+                  data-wiki-view="source"
+                  aria-selected="false"
+                >
+                  View source
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="vector-tab"
+                  data-wiki-view="history"
+                  aria-selected="false"
+                >
+                  View history
+                </button>
+              </div>
+
+              <div class="wiki-popover-anchor">
+                <button
+                  type="button"
+                  class="vector-tools-btn"
+                  data-wiki-popover-trigger="tools"
+                  aria-expanded="false"
+                >
+                  <span>Tools</span>
+                  <svg
+                    class="wiki-caret"
+                    viewBox="0 0 12 12"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 4.2 6 7.8l3.5-3.6"></path>
+                  </svg>
+                </button>
+                <div
+                  class="wiki-popover wiki-tools-menu"
+                  data-wiki-popover="tools"
+                  hidden
+                >
+                  <div class="wiki-popover-title">General</div>
+                  <ul>
+                    <li>
+                      <button type="button" data-wiki-action="permalink">
+                        Permanent link
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-wiki-action="info">
+                        Page information
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-wiki-action="cite">
+                        Cite this page
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-wiki-action="source">
+                        View wikitext source
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="siteSub" class="site-sub">
+            From Wikipedia, the totally real encyclopedia
+          </div>
+
+          {/* READ VIEW (Main encyclopedia article) */}
+          <article class="mw-parser-output" data-wiki-panel="read">
+            <table class="infobox vcard">
+              <tbody>
+                <tr>
+                  <th colspan="2" class="infobox-above">Pete Seta</th>
+                </tr>
+                <tr>
+                  <th colspan="2" class="infobox-header">
+                    Background information
+                  </th>
+                </tr>
+                <tr>
+                  <th scope="row" class="infobox-label">Also known as</th>
+                  <td class="infobox-data">Pete Setabandhu</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="infobox-label">Occupations</th>
+                  <td class="infobox-data">
+                    <ul class="plainlist">
+                      <li>Producer</li>
+                      <li>Mixing engineer</li>
+                      <li>Mastering engineer</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="infobox-label">Based in</th>
+                  <td class="infobox-data">
+                    <ul class="plainlist">
+                      <li>Vancouver</li>
+                      <li>Bangkok</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="infobox-label">Years active</th>
+                  <td class="infobox-data">2018–present</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="infobox-label">Works with</th>
+                  <td class="infobox-data">
+                    <ul class="plainlist">
+                      <li>Blanket Theory</li>
+                      <li>Maud</li>
+                      <li>WLLIS</li>
+                      <li>BELT</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="infobox-label">Tools</th>
+                  <td class="infobox-data">
+                    <ul class="plainlist">
+                      <li>Ableton Live</li>
+                      <li>Logic Pro</li>
+                      <li>Cubase</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th colspan="2" class="infobox-header">Discography</th>
+                </tr>
+                {
+                  groups.map(({ id, heading, releases: items }) => (
+                    <tr>
+                      <th scope="row" class="infobox-label">
+                        <a href={`#${id}`}>{heading}</a>
+                      </th>
+                      <td class="infobox-data">{items.length}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+
+            <p>
+              <b>Pete Seta</b> is a record producer based in Vancouver and Bangkok.
+              He also works as a mixing and mastering engineer. He has produced music
+              since about 2018. In June 2022, he released his first song on Spotify,
+              “Paradise”, with Maud and WLLIS.&NoBreak;<sup
+                id="cite-ref-1"
+                class="reference"
+                ><a href="#ref-1" aria-label="Reference 1">[1]</a></sup
+              > The three of them released an album called <cite>Virtues</cite> in
+              September 2023.&NoBreak;<sup id="cite-ref-2" class="reference"
+                ><a href="#ref-2" aria-label="Reference 2">[2]</a></sup
+              >
+            </p>
+            <p>
+              He started working with professional clients in August 2024. Since
+              then, he has mixed and mastered an EP by BELT called <cite
+                >The First Notch</cite
+              >.&NoBreak;<sup id="cite-ref-3" class="reference"
+                ><a href="#ref-3" aria-label="Reference 3">[3]</a></sup
+              > He has also produced, mixed and mastered an EP by Blanket Theory called
+              <cite>Blanket Theory 1</cite>.&NoBreak;<sup
+                id="cite-ref-4"
+                class="reference"
+                ><a href="#ref-4" aria-label="Reference 4">[4]</a></sup
+              >
+            </p>
+
+            <div class="mw-heading mw-heading2">
+              <h2 id="discography">Discography</h2>
+              <span class="mw-editsection">
+                <span class="mw-editsection-bracket">[</span><button
+                  type="button"
+                  data-wiki-edit="Discography">edit</button
+                ><span class="mw-editsection-bracket">]</span>
+              </span>
+            </div>
+
+            {
+              groups.map(({ id, heading, kind, releases: groupReleases }) => (
+                <Fragment>
+                  <div class="mw-heading mw-heading3">
+                    <h3 id={id}>{heading}</h3>
+                    <span class="mw-editsection">
+                      <span class="mw-editsection-bracket">[</span>
+                      <button type="button" data-wiki-edit={heading}>
+                        edit
+                      </button>
+                      <span class="mw-editsection-bracket">]</span>
+                    </span>
+                  </div>
+                  <ul class="wiki-list">
+                    {groupReleases.map((release) => (
+                      <li>
+                        {kind === "Single" ? (
+                          <span class="wiki-quoted">
+                            <a
+                              class="external"
+                              href={albumHref(release)}
+                              set:text={release.data.title}
+                            />
+                          </span>
+                        ) : (
+                          <cite>
+                            <a
+                              class="external"
+                              href={albumHref(release)}
+                              set:text={release.data.title}
+                            />
+                          </cite>
+                        )}{" "}
+                        {`by ${release.data.artists} (${formatCalendarDate(release.data.date)})`}
+                      </li>
+                    ))}
+                  </ul>
+                </Fragment>
+              ))
+            }
+
+            <div class="mw-heading mw-heading2">
+              <h2 id="songs">Songs and credits</h2>
+              <span class="mw-editsection">
+                <span class="mw-editsection-bracket">[</span><button
+                  type="button"
+                  data-wiki-edit="Songs and credits">edit</button
+                ><span class="mw-editsection-bracket">]</span>
+              </span>
+            </div>
+            <SongTable releases={tableReleases} />
+            <p class="wiki-note">
+              This table leaves out two songs on <cite>Virtues</cite> because he isn’t
+              credited on them.
+            </p>
+
+            <div class="mw-heading mw-heading2">
+              <h2 id="references">References</h2>
+              <span class="mw-editsection">
+                <span class="mw-editsection-bracket">[</span><button
+                  type="button"
+                  data-wiki-edit="References">edit</button
+                ><span class="mw-editsection-bracket">]</span>
+              </span>
+            </div>
+            <div class="reflist">
+              <ol class="references">
+                {
+                  references.map((release, i) => (
+                    <li id={`ref-${i + 1}`}>
+                      <span class="mw-cite-backlink">
+                        <a href={`#cite-ref-${i + 1}`} aria-label="Jump up">
+                          <b>^</b>
+                        </a>
+                      </span>{" "}
+                      <span class="wiki-quoted">
+                        <a
+                          class="external"
+                          href={albumHref(release)}
+                          set:text={release.data.title}
+                        />
+                      </span>
+                      . <cite>Spotify</cite>. Retrieved 30 December 2026.
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+
+            <div class="mw-heading mw-heading2">
+              <h2 id="external-links">External links</h2>
+              <span class="mw-editsection">
+                <span class="mw-editsection-bracket">[</span>
+                <button type="button" data-wiki-edit="External links"
+                  >edit</button
+                >
+                <span class="mw-editsection-bracket">]</span>
+              </span>
+            </div>
+            <ul class="wiki-list">
+              <li>
+                <a
+                  class="external"
+                  href={`${SPOTIFY}/artist/464E8SAE5JK6cdJkQufFJQ`}
+                  set:text="Pete Seta"
+                />{" "}
+                on Spotify
+              </li>
+              <li>
+                <a
+                  class="external"
+                  href={`${SPOTIFY}/playlist/7g3cxHkRpMEZfmA0No0CVr`}
+                  set:text="Selected discography"
+                />, a playlist
+              </li>
+            </ul>
+
+            {/* Wikipedia Categories box */}
+            <div
+              id="catlinks"
+              class="catlinks"
+              role="region"
+              aria-label="Categories"
+            >
+              <span class="catlinks-label">Categories:</span>
+              <ul>
+                {
+                  categories.map((cat) => (
+                    <li>
+                      <a href="#top">{cat}</a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </article>
+
+          {/* TALK VIEW */}
+          <section
+            class="mw-parser-output wiki-aux-view"
+            data-wiki-panel="talk"
+            hidden
+          >
+            <div class="wiki-tmbox">
+              <p>
+                <b
+                  >This is the talk page for discussing improvements to the Pete
+                  Seta production discography article.</b
+                >
+              </p>
+              <p>
+                This article is within the scope of <b
+                  >WikiProject Discographies</b
+                >{" "}
+                and <b>WikiProject Biography / Musicians</b>. It has been rated
+                as{" "}
+                <b>Start-Class</b> on the project’s quality scale and{" "}
+                <b>Low-importance</b> on the importance scale.
+              </p>
+            </div>
+            <div class="mw-heading mw-heading2">
+              <h2>Notability</h2>
+            </div>
+            <p>
+              Is this page actually on Wikipedia? No — it’s a portfolio page
+              dressed up as a Wikipedia article. All Spotify credits listed in
+              the table are real, however. —<a href="#top">PeteSeta</a>{" "}
+              <span class="wiki-sig-time">18:34, 30 December 2026 (UTC)</span>
+            </p>
+          </section>
+
+          {/* VIEW SOURCE VIEW */}
+          <section
+            class="mw-parser-output wiki-aux-view"
+            data-wiki-panel="source"
+            hidden
+          >
+            <div class="wiki-notice-box">
+              <p>
+                <b
+                  >You do not have permission to edit this page, for the
+                  following reason:</b
+                >
+              </p>
+              <p>
+                This page has been protected to prevent vandalism. You can view
+                and copy the source of this page.
+              </p>
+            </div>
+            <textarea
+              class="wiki-source-textarea"
+              readonly
+              rows={24}
+              aria-label="Wikitext source"
+              data-wiki-source-text>{wikitext}</textarea
+            >
+            <p class="wiki-source-return">
+              Return to{" "}
+              <button
+                type="button"
+                class="wiki-inline-link"
+                data-wiki-view="read"
+              >
+                Pete Seta production discography
+              </button>
+              .
+            </p>
+          </section>
+
+          {/* VIEW HISTORY VIEW */}
+          <section
+            class="mw-parser-output wiki-aux-view"
+            data-wiki-panel="history"
+            hidden
+          >
+            <p class="wiki-history-intro">
+              View logs for this page · Browse revision history chronologically
+              (latest | earliest)
+            </p>
+            <ul class="wiki-history-list">
+              {
+                revisions.map((rev, idx) => (
+                  <li>
+                    <span class="wiki-hist-links">
+                      (
+                      {idx === 0 ? (
+                        "cur"
+                      ) : (
+                        <a href="#top" data-wiki-view="read">
+                          cur
+                        </a>
+                      )}{" "}
+                      |{" "}
+                      {idx === revisions.length - 1 ? (
+                        "prev"
+                      ) : (
+                        <a href="#top" data-wiki-view="read">
+                          prev
+                        </a>
+                      )}
+                      )
+                    </span>{" "}
+                    <span class="wiki-hist-date">{rev.timestamp}</span>{" "}
+                    <span class="wiki-hist-user">
+                      <button
+                        type="button"
+                        class="wiki-inline-link"
+                        data-wiki-ns="talk"
+                      >
+                        {rev.user}
+                      </button>
+                    </span>{" "}
+                    {rev.minor && (
+                      <abbr class="wiki-minor" title="This is a minor edit">
+                        m
+                      </abbr>
+                    )}{" "}
+                    <span class="wiki-hist-size">({rev.bytes})</span>{" "}
+                    <span class="wiki-hist-diff">({rev.diff})</span>{" "}
+                    <span class="wiki-hist-summary">({rev.summary})</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+          {/* Wikipedia article footer */}
+          <footer class="wiki-footer">
+            <p>
+              This page was last edited on 30 December 2026, at 18:34{" "}
+              <span class="wiki-utc">(UTC)</span>.
+            </p>
+            <p>
+              Text is available under the Creative Commons
+              Attribution-ShareAlike 4.0 License; additional terms may apply.
+            </p>
+            <ul class="wiki-footer-links">
+              <li>
+                <button type="button" data-wiki-action="info"
+                  >Privacy policy</button
+                >
+              </li>
+              <li>
+                <button type="button" data-wiki-action="info"
+                  >About Wikipedia</button
+                >
+              </li>
+              <li>
+                <button type="button" data-wiki-action="info"
+                  >Disclaimers</button
+                >
+              </li>
+              <li>
+                <button type="button" data-wiki-action="info"
+                  >Code of Conduct</button
+                >
+              </li>
+              <li>
+                <button type="button" data-wiki-action="source"
+                  >Developers</button
+                >
+              </li>
+              <li>
+                <button type="button" data-wiki-action="info">Statistics</button
+                >
+              </li>
+              <li>
+                <button type="button" data-wiki-action="info"
+                  >Cookie statement</button
+                >
+              </li>
+            </ul>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
 </SectionLayout>
 
+<script>
+  import "../scripts/wiki";
+</script>
+
 <style>
-  article {
-    --font-heading: Georgia, "Times New Roman", serif;
-    --font-body: Arial, Helvetica, sans-serif;
-    font: 16px/26px var(--font-body);
+  .wiki-shell {
+    position: relative;
   }
-  article :global(a) {
-    color: var(--link-wiki);
-    text-decoration: none;
+  .wiki-frame-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin: -18px 0 8px;
   }
-  article :global(a:hover) {
-    text-decoration: underline;
+  .wiki-fullscreen-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 450;
+    line-height: 1;
+    color: var(--ink-muted);
   }
-  .references a,
-  .external a {
-    text-decoration: underline;
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+  .wiki-fullscreen-btn:hover {
+    color: var(--ink);
   }
-  p {
-    margin-bottom: 13px;
+  .wiki-fullscreen-btn svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
-  h1 {
-    margin-bottom: 14px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--line-strong);
-    font: 400 clamp(27px, 2.7vw, 34px) / 1.25 var(--font-heading);
-  }
-  h2,
-  h3 {
-    font-family: var(--font-heading);
-    scroll-margin-top: 20px;
-  }
-  h2 {
-    overflow: hidden;
-    margin: 39px 0 13px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--line-strong);
-    font-size: 25px;
-    font-weight: 400;
-    line-height: 32px;
-  }
-  h3 {
-    margin: 20px 0 4px;
-    font-size: 18px;
-    line-height: 26px;
-  }
-  h2 + h3 {
-    margin-top: 0;
-  }
-  ul,
-  ol {
-    padding-left: 22px;
-  }
-  ul {
-    list-style: disc;
-  }
-  .references {
-    list-style: decimal;
-  }
-  li {
-    padding-left: 2px;
-  }
-  sup {
-    margin-left: 1px;
-    font-size: 12px;
-    line-height: 0;
+  .wiki-fullscreen-btn .icon-collapse {
+    display: none;
   }
 
-  /* The boxes and the table share one border, one padding and one text size. */
-  .box,
-  .toc {
-    padding: 14px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    font-size: 15px;
-    line-height: 22px;
+  /* Fullscreen mode: the Wikipedia clone fills the entire viewport */
+  .wiki-shell[data-fullscreen] {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow-y: auto;
+    background: var(--wiki-bg);
   }
-  .box h2,
-  .toc h2 {
-    overflow: visible;
+  .wiki-shell[data-fullscreen] .wiki-frame-bar {
+    position: fixed;
+    top: 10px;
+    right: 16px;
+    z-index: 60;
+    margin: 0;
+  }
+  .wiki-shell[data-fullscreen] .wiki-fullscreen-btn {
+    padding: 6px 10px;
+    border: 1px solid var(--wiki-border-subtle);
+    background: var(--wiki-surface);
+    color: var(--wiki-ink-subtle);
+    box-shadow: 0 1px 4px var(--wiki-shadow);
+  }
+  .wiki-shell[data-fullscreen] .wiki-fullscreen-btn:hover {
+    background: var(--wiki-surface-strong);
+    color: var(--wiki-ink);
+  }
+  .wiki-shell[data-fullscreen] .wiki-fullscreen-btn .icon-expand {
+    display: none;
+  }
+  .wiki-shell[data-fullscreen] .wiki-fullscreen-btn .icon-collapse {
+    display: block;
+  }
+  .wiki-shell[data-fullscreen] .wiki-page {
+    max-width: 1440px;
+    min-height: 100svh;
+    margin: 0 auto;
+    border: 0;
+  }
+  .wiki-shell[data-fullscreen] .wiki-header {
+    padding-right: 156px;
+  }
+
+  .wiki-page {
+    --wiki-font-serif:
+      "Linux Libertine", Georgia, Times, var(--font-serif), serif;
+    --wiki-font-sans:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica,
+      Arial, sans-serif;
+    background: var(--wiki-bg);
+    color: var(--wiki-ink);
+    border: 1px solid var(--wiki-border-subtle);
+    font-family: var(--wiki-font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .wiki-page [hidden] {
+    display: none !important;
+  }
+
+  /* Links inside the Wikipedia container */
+  .wiki-page :global(a) {
+    color: var(--wiki-link);
+    text-decoration: none;
+  }
+  .wiki-page :global(a:hover) {
+    color: var(--wiki-link-hover);
+    text-decoration: underline;
+  }
+  .mw-parser-output :global(a:visited) {
+    color: var(--wiki-link-visited);
+  }
+  .wiki-page :global(a.external::after) {
+    content: "";
+    display: inline-block;
+    width: 0.72em;
+    height: 0.72em;
+    margin-left: 0.22em;
+    vertical-align: baseline;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='black' d='M6 1h5v5L8.86 3.85 4.7 8 4 7.3l4.15-4.16L6 1ZM2 3h2v1H2v6h6V8h1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='black' d='M6 1h5v5L8.86 3.85 4.7 8 4 7.3l4.15-4.16L6 1ZM2 3h2v1H2v6h6V8h1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .wiki-page :global(.wiki-quoted) {
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .wiki-page :global(.wiki-quoted::before) {
+    content: "“";
+  }
+  .wiki-page :global(.wiki-quoted::after) {
+    content: "”";
+  }
+
+  /* ── Top Vector 2022 header ── */
+  .wiki-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px 6px;
+  }
+  .wiki-header-start {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+  .wiki-icon-btn {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 2px;
+    color: var(--wiki-ink);
+  }
+  .wiki-icon-btn:hover {
+    background: var(--wiki-surface-strong);
+  }
+  .wiki-icon-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+  .wiki-brand {
+    display: flex;
+    align-items: center;
+    color: var(--wiki-ink);
+    text-decoration: none;
+  }
+  .wiki-brand:hover {
+    color: var(--wiki-ink);
+    text-decoration: none;
+  }
+  .wiki-wordmark-stack {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .wiki-wordmark {
+    font-family: var(--wiki-font-serif);
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--wiki-ink);
+  }
+  .wiki-wordmark-mid {
+    font-size: 14.5px;
+  }
+  .wiki-tagline {
+    font-family: var(--wiki-font-serif);
+    font-size: 10.5px;
+    color: var(--wiki-ink);
+    letter-spacing: 0.01em;
+  }
+
+  /* Search box */
+  .wiki-search {
+    position: relative;
+    flex: 1;
+    max-width: 440px;
+    margin-left: 16px;
+  }
+  .wiki-search-field {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+  }
+  .wiki-search-icon {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    fill: var(--wiki-ink-muted);
+    pointer-events: none;
+  }
+  .wiki-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 32px;
+    padding: 0 8px 0 32px;
+    border: 1px solid var(--wiki-border-base);
+    border-radius: 2px 0 0 2px;
+    background: var(--wiki-bg);
+    color: var(--wiki-ink);
+    font-size: 13.5px;
+  }
+  .wiki-search input::placeholder {
+    color: var(--wiki-ink-muted);
+  }
+  .wiki-search input:focus {
+    outline: none;
+    border-color: var(--wiki-link);
+    box-shadow: inset 0 0 0 1px var(--wiki-link);
+  }
+  .wiki-search-submit {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--wiki-border-base);
+    border-left: 0;
+    border-radius: 0 2px 2px 0;
+    background: var(--wiki-surface);
+    color: var(--wiki-ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .wiki-search-submit:hover {
+    background: var(--wiki-bg);
+  }
+  .wiki-search-results {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    border: 1px solid var(--wiki-border-base);
+    border-radius: 2px;
+    background: var(--wiki-bg);
+    box-shadow: 0 2px 6px var(--wiki-shadow);
+  }
+  .wiki-search-results ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wiki-search-results :global(.wiki-search-option) {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 7px 12px;
+    text-align: left;
+  }
+  .wiki-search-results :global(.wiki-search-option:hover) {
+    background: var(--wiki-surface-hover);
+  }
+  .wiki-search-results :global(.wiki-search-title) {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--wiki-ink);
+  }
+  .wiki-search-results :global(.wiki-search-detail) {
+    font-size: 12px;
+    color: var(--wiki-ink-subtle);
+  }
+  .wiki-search-results :global(.wiki-search-empty) {
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--wiki-ink-subtle);
+  }
+
+  .wiki-header-end {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    flex: none;
+  }
+  .wiki-link-btn {
+    color: var(--wiki-link);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .wiki-link-btn:hover {
+    color: var(--wiki-link-hover);
+    text-decoration: underline;
+  }
+
+  /* Notice toast */
+  .wiki-toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 20px;
+    border-bottom: 1px solid var(--wiki-border-subtle);
+    background: var(--wiki-surface);
+    font-size: 13px;
+    color: var(--wiki-ink);
+  }
+  .wiki-toast-close {
+    padding: 0 6px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--wiki-ink-subtle);
+  }
+  .wiki-toast-close:hover {
+    color: var(--wiki-ink);
+  }
+
+  /* ── Two-column Vector 2022 body ── */
+  .wiki-body {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    column-gap: 30px;
+    padding: 18px 28px 28px;
+  }
+  .wiki-body[data-toc-hidden],
+  .wiki-body[data-view="talk"],
+  .wiki-body[data-view="source"],
+  .wiki-body[data-view="history"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wiki-body[data-toc-hidden] .wiki-toc-sidebar,
+  .wiki-body[data-view="talk"] .wiki-toc-sidebar,
+  .wiki-body[data-view="source"] .wiki-toc-sidebar,
+  .wiki-body[data-view="history"] .wiki-toc-sidebar {
+    display: none;
+  }
+
+  /* Sticky left Contents sidebar */
+  .wiki-toc-sidebar {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: calc(100svh - 48px);
+    overflow-y: auto;
+    padding: 4px 0 0 18px;
+    margin-left: -18px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .wiki-toc-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--wiki-border-subtle);
+  }
+  .wiki-toc-header h2 {
     margin: 0;
     padding: 0;
     border: 0;
-    font: 700 15px/22px var(--font-body);
+    font-family: var(--wiki-font-sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--wiki-ink);
   }
-  .box {
+  .wiki-toc-hide {
+    padding: 1px 6px;
+    border-radius: 2px;
+    background: var(--wiki-surface-strong);
+    color: var(--wiki-ink);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .wiki-toc-hide:hover {
+    background: var(--wiki-border-subtle);
+  }
+  .wiki-toc-list,
+  .wiki-toc-sublist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wiki-toc-list > li {
+    margin: 2px 0;
+  }
+  .wiki-toc-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .wiki-toc-chevron {
+    position: absolute;
+    left: -18px;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 22px;
+    color: var(--wiki-ink-subtle);
+  }
+  .wiki-toc-chevron svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.15s;
+  }
+  .wiki-toc-parent.is-collapsed .wiki-toc-chevron svg {
+    transform: rotate(-90deg);
+  }
+  .wiki-toc-parent.is-collapsed .wiki-toc-sublist {
+    display: none;
+  }
+  .wiki-toc-sublist {
+    padding-left: 14px;
+  }
+  .wiki-toc-link {
+    display: block;
+    padding: 4px 0;
+    color: var(--wiki-link);
+    text-decoration: none;
+  }
+  .wiki-toc-link:hover {
+    color: var(--wiki-link-hover);
+    text-decoration: underline;
+  }
+  .wiki-toc-link.is-active {
+    font-weight: 700;
+    color: var(--wiki-ink);
+  }
+  .wiki-toc-link.is-active:hover {
+    color: var(--wiki-ink);
+  }
+
+  /* ── Article title bar & Vector 2022 toolbar ── */
+  .mw-body-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--wiki-border-base);
+  }
+  .mw-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .wiki-toc-inline-wrap {
+    position: relative;
+    display: none;
+  }
+  .wiki-body[data-toc-hidden][data-view="read"] .wiki-toc-inline-wrap {
+    display: block;
+  }
+  .firstHeading {
+    margin: 0;
+    font-family: var(--wiki-font-serif);
+    font-size: clamp(23px, 2.3vw, 28.8px);
+    font-weight: 400;
+    line-height: 1.375;
+    color: var(--wiki-ink);
+  }
+
+  .wiki-popover-anchor {
+    position: relative;
+    flex: none;
+  }
+  .wiki-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 2px;
+    color: var(--wiki-link);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .wiki-lang-btn:hover {
+    background: var(--wiki-surface-hover);
+  }
+  .wiki-lang-icon {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+  }
+  .wiki-caret {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wiki-popover {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 25;
+    min-width: 210px;
+    padding: 10px 14px;
+    border: 1px solid var(--wiki-border-base);
+    border-radius: 2px;
+    background: var(--wiki-bg);
+    box-shadow: 0 2px 6px var(--wiki-shadow);
+    font-size: 13px;
+    color: var(--wiki-ink);
+  }
+  .wiki-toc-popover {
+    left: 0;
+    right: auto;
+    min-width: 220px;
+  }
+  .wiki-popover-title {
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--wiki-border-subtle);
+    font-weight: 700;
+    color: var(--wiki-ink-subtle);
+  }
+  .wiki-popover-note {
+    margin: 0;
+    line-height: 1.45;
+  }
+  .wiki-tools-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wiki-tools-menu li + li {
+    margin-top: 2px;
+  }
+  .wiki-tools-menu button {
+    display: block;
+    width: 100%;
+    padding: 4px 0;
+    text-align: left;
+    color: var(--wiki-link);
+  }
+  .wiki-tools-menu button:hover {
+    text-decoration: underline;
+  }
+
+  /* Page toolbar (Article / Talk | Read / View source / View history / Tools) */
+  .vector-page-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    border-bottom: 1px solid var(--wiki-border-subtle);
+    font-size: 13px;
+  }
+  .vector-tabs,
+  .vector-tabs-end {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .vector-tab {
+    position: relative;
+    padding: 9px 0 7px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--wiki-link);
+    white-space: nowrap;
+  }
+  .vector-tab:hover {
+    border-bottom-color: var(--wiki-link);
+    color: var(--wiki-link-hover);
+  }
+  .vector-tab.is-active {
+    border-bottom-color: var(--wiki-ink);
+    color: var(--wiki-ink);
+  }
+  .vector-tab.is-active:hover {
+    border-bottom-color: var(--wiki-ink);
+    color: var(--wiki-ink);
+  }
+  .vector-tools-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 6px;
+    border-radius: 2px;
+    color: var(--wiki-ink);
+  }
+  .vector-tools-btn:hover {
+    background: var(--wiki-surface-strong);
+  }
+
+  .site-sub {
+    margin: 7px 0 14px;
+    font-size: 12.8px;
+    line-height: 1.4;
+    color: var(--wiki-ink);
+  }
+
+  /* ── Article body typography (.mw-parser-output) ── */
+  .mw-parser-output {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--wiki-ink);
+  }
+  .mw-parser-output p {
+    margin: 0.5em 0 0.7em;
+  }
+  .mw-parser-output cite {
+    font-style: italic;
+  }
+  sup.reference {
+    margin-left: 1px;
+    font-size: 80%;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Infobox (table.infobox.vcard) */
+  .infobox {
     float: right;
-    width: 300px;
-    margin: 6px 0 26px 32px;
+    clear: right;
+    width: 22em;
+    max-width: 100%;
+    margin: 0.2em 0 1em 1.4em;
+    padding: 0.2em;
+    border: 1px solid var(--wiki-border-base);
+    border-spacing: 3px;
+    background: var(--wiki-surface);
+    color: var(--wiki-ink);
+    font-size: 88%;
+    line-height: 1.5;
   }
-  .box h2 {
-    margin-bottom: 10px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--line-strong);
-    font-size: 17px;
+  .infobox-above {
+    padding: 0.25em 0.4em;
+    background: var(--wiki-infobox-accent);
+    font-size: 125%;
+    font-weight: 700;
     text-align: center;
   }
-  dl {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 8px 12px;
+  .infobox-header {
+    padding: 0.2em 0.4em;
+    background: var(--wiki-infobox-accent);
+    font-weight: 700;
+    text-align: center;
   }
-  dt {
+  .infobox-label {
+    width: 1%;
+    padding: 0.2em 0.9em 0.2em 0.4em;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  .infobox-data {
+    padding: 0.2em 0.4em;
+    vertical-align: top;
+  }
+  .plainlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plainlist li {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Section headings with [edit] links */
+  .mw-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.65em;
+  }
+  .mw-heading2 {
+    overflow: hidden;
+    margin: 1.15em 0 0.45em;
+    padding-bottom: 0.17em;
+    border-bottom: 1px solid var(--wiki-border-base);
+  }
+  .mw-heading2 h2 {
+    margin: 0;
+    font-family: var(--wiki-font-serif);
+    font-size: 1.5em;
+    font-weight: 400;
+    line-height: 1.375;
+    scroll-margin-top: 20px;
+  }
+  .mw-heading3 {
+    margin: 0.85em 0 0.25em;
+  }
+  .mw-heading3 h3 {
+    margin: 0;
+    font-family: var(--wiki-font-sans);
+    font-size: 1.16em;
+    font-weight: 700;
+    line-height: 1.5;
+    scroll-margin-top: 20px;
+  }
+  .mw-heading2 + .mw-heading3 {
+    margin-top: 0.35em;
+  }
+  .mw-editsection {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--wiki-font-sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    user-select: none;
+  }
+  .mw-editsection-bracket {
+    color: var(--wiki-ink-subtle);
+  }
+  .mw-editsection button {
+    padding: 0 1px;
+    color: var(--wiki-link);
+  }
+  .mw-editsection button:hover {
+    color: var(--wiki-link-hover);
+    text-decoration: underline;
+  }
+
+  /* Lists */
+  .wiki-list {
+    margin: 0.3em 0 0.55em 1.6em;
+    padding: 0;
+    list-style: disc;
+  }
+  .wiki-list li {
+    margin-bottom: 0.15em;
+  }
+
+  .wiki-note {
+    margin: 0.4em 0 0.7em;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--wiki-ink-subtle);
+  }
+
+  /* References */
+  .reflist {
+    font-size: 90%;
+    line-height: 1.5;
+  }
+  .references {
+    margin: 0.4em 0 0.8em;
+    padding-left: 2.2em;
+    list-style: decimal;
+  }
+  .references li {
+    margin-bottom: 0.35em;
+    padding: 1px 4px;
+    border-radius: 2px;
+    scroll-margin-top: 24px;
+  }
+  .references li:target {
+    background: var(--wiki-target);
+  }
+  .mw-cite-backlink a {
+    font-size: 90%;
+  }
+
+  /* Categories box (#catlinks) */
+  .catlinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 6px;
+    margin-top: 1.6em;
+    padding: 6px 10px;
+    border: 1px solid var(--wiki-border-base);
+    background: var(--wiki-surface);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .catlinks-label {
+    color: var(--wiki-ink);
+  }
+  .catlinks ul {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .catlinks li {
+    display: inline-flex;
+    align-items: center;
+  }
+  .catlinks li:not(:last-child)::after {
+    content: "";
+    display: inline-block;
+    height: 0.9em;
+    margin: 0 7px;
+    border-right: 1px solid var(--wiki-border-base);
+  }
+
+  /* Auxiliary views (Talk, View source, View history) */
+  .wiki-tmbox,
+  .wiki-notice-box {
+    margin: 0.5em 0 1em;
+    padding: 10px 14px;
+    border: 1px solid var(--wiki-border-base);
+    border-left: 8px solid var(--wiki-notice-border);
+    background: var(--wiki-surface);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .wiki-tmbox p:first-child,
+  .wiki-notice-box p:first-child {
+    margin-top: 0;
+  }
+  .wiki-tmbox p:last-child,
+  .wiki-notice-box p:last-child {
+    margin-bottom: 0;
+  }
+  .wiki-sig-time {
+    font-size: 13px;
+    color: var(--wiki-ink-subtle);
+  }
+  .wiki-source-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--wiki-border-base);
+    background: var(--wiki-surface);
+    color: var(--wiki-ink);
+    font-family: var(--font-code);
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .wiki-inline-link {
+    color: var(--wiki-link);
+  }
+  .wiki-inline-link:hover {
+    color: var(--wiki-link-hover);
+    text-decoration: underline;
+  }
+  .wiki-source-return {
+    margin-top: 0.75em;
+    font-size: 14px;
+  }
+  .wiki-history-intro {
+    font-size: 13.5px;
+    color: var(--wiki-ink-subtle);
+  }
+  .wiki-history-list {
+    margin: 0.6em 0 1em;
+    padding-left: 1.4em;
+    list-style: disc;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .wiki-hist-links,
+  .wiki-hist-size {
+    color: var(--wiki-ink-subtle);
+  }
+  .wiki-hist-diff {
+    color: var(--wiki-diff-pos);
     font-weight: 700;
   }
-  .toc {
-    display: inline-block;
-    min-width: 190px;
-    margin-top: 7px;
+  .wiki-hist-summary {
+    font-style: italic;
+    color: var(--wiki-ink-subtle);
   }
-  .toc ol {
-    margin-top: 4px;
-    padding: 0;
-    counter-reset: contents;
+  .wiki-minor {
+    font-weight: 700;
+    text-decoration: none;
   }
-  .toc li {
-    padding: 0;
-    counter-increment: contents;
+
+  /* Footer */
+  .wiki-footer {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: 1px solid var(--wiki-border-base);
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--wiki-ink-subtle);
   }
-  .toc li::before {
-    content: counter(contents);
-    display: inline-block;
-    width: 20px;
-    color: var(--ink-soft);
+  .wiki-footer p {
+    margin: 0 0 4px;
   }
-  .small {
+  .wiki-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
     margin: 10px 0 0;
-    font-size: 14px;
-    line-height: 22px;
-    color: var(--ink-soft);
+    padding: 0;
+    list-style: none;
+  }
+  .wiki-footer-links button {
+    color: var(--wiki-link);
+    font-size: 12px;
+  }
+  .wiki-footer-links button:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive breakpoints */
+  @media (max-width: 960px) {
+    .wiki-body {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 16px 20px 24px;
+    }
+    .wiki-toc-sidebar {
+      display: none;
+    }
+    .wiki-body[data-view="read"] .wiki-toc-inline-wrap {
+      display: block;
+    }
+    .wiki-header-end {
+      display: none;
+    }
   }
   @media (max-width: 760px) {
-    .box {
+    .wiki-shell[data-fullscreen] .wiki-header {
+      padding: 48px 14px 6px;
+    }
+    .wiki-header {
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      gap: 8px 12px;
+    }
+    .wiki-search {
+      order: 3;
+      flex: 1 0 100%;
+      max-width: none;
+      margin-left: 0;
+    }
+    .wiki-body {
+      padding: 14px 14px 20px;
+    }
+    .mw-body-header {
+      flex-wrap: wrap;
+    }
+    .infobox {
       float: none;
-      width: auto;
-      margin: 0 0 20px;
+      width: 100%;
+      margin: 0.5em 0 1.2em;
     }
   }
 </style>

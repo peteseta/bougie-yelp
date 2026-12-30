@@ -10,7 +10,7 @@ const KIND = { Album: "an album", EP: "an EP", Single: "a single" };
 ---
 
 <div class="scroll" tabindex="0" role="region" aria-label="Songs and credits">
-  <table>
+  <table class="wikitable">
     <thead>
       <tr>
         <th scope="col">Song</th>
@@ -19,11 +19,15 @@ const KIND = { Album: "an album", EP: "an EP", Single: "a single" };
       </tr>
     </thead>
     {
-      releases.map(({ data }) => (
-        <tbody>
+      releases.map(({ id, data }) => (
+        <tbody data-release-id={id}>
           <tr class="release">
             <th colspan="3" scope="rowgroup">
-              <cite>{data.title}</cite>{" "}
+              {data.kind === "Single" ? (
+                <Fragment>“{data.title}”</Fragment>
+              ) : (
+                <cite>{data.title}</cite>
+              )}{" "}
               <span>
                 is {KIND[data.kind]} by {data.artists} from{" "}
                 {data.date.getUTCFullYear()}
@@ -31,13 +35,21 @@ const KIND = { Album: "an album", EP: "an EP", Single: "a single" };
             </th>
           </tr>
           {data.songs.map((song) => (
-            <tr data-preview={song.preview}>
+            <tr
+              id={`track-${song.track}`}
+              data-preview={song.preview}
+              data-wiki-song={`${song.title} — ${data.title}`}
+            >
               <td>
                 <span class="song">
                   {song.preview && <PreviewButton title={song.title} />}
-                  <a href={`https://open.spotify.com/track/${song.track}`}>
-                    {song.title}
-                  </a>
+                  <span class="wiki-quoted">
+                    <a
+                      class="external"
+                      href={`https://open.spotify.com/track/${song.track}`}
+                      set:text={song.title}
+                    />
+                  </span>
                 </span>
               </td>
               <td data-length>{song.length}</td>
@@ -54,21 +66,26 @@ const KIND = { Album: "an album", EP: "an EP", Single: "a single" };
   .scroll {
     overflow-x: auto;
   }
-  table {
+  table.wikitable {
     width: 100%;
+    margin: 0.75em 0 0.5em;
     border-collapse: collapse;
-    font-size: 15px;
-    line-height: 22px;
+    background: var(--wiki-surface);
+    color: var(--wiki-ink);
+    font-size: 90%;
+    line-height: 1.5;
   }
   th,
   td {
-    padding: 7px 14px;
-    border: 1px solid var(--line-strong);
+    padding: 0.35em 0.6em;
+    border: 1px solid var(--wiki-border-base);
     text-align: left;
     vertical-align: middle;
   }
   thead th {
-    background: var(--surface-strong);
+    background: var(--wiki-surface-strong);
+    font-weight: 700;
+    text-align: center;
   }
   thead th:nth-child(2),
   td:nth-child(2) {
@@ -76,8 +93,13 @@ const KIND = { Album: "an album", EP: "an EP", Single: "a single" };
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+  thead th:nth-child(2) {
+    text-align: center;
+  }
   .release th {
-    background: var(--surface);
+    background: var(--wiki-surface-neutral);
+    font-weight: 700;
+    text-align: left;
   }
   .release span {
     font-weight: 400;
@@ -85,21 +107,24 @@ const KIND = { Album: "an album", EP: "an EP", Single: "a single" };
   .song {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
   /* The row that is playing is its own progress bar. */
   [data-playing] td {
     background: linear-gradient(var(--playing-soft), var(--playing-soft))
       no-repeat 0 0 / calc(var(--played, 0px) - var(--left, 0px)) 100%;
   }
+  tr.wiki-flash td {
+    background: var(--wiki-target);
+  }
   @media (max-width: 760px) {
-    table {
-      font-size: 13.5px;
-      line-height: 19px;
+    table.wikitable {
+      font-size: 13px;
+      line-height: 1.45;
     }
     th,
     td {
-      padding: 6px 7px;
+      padding: 0.3em 0.45em;
     }
     td:nth-child(3) {
       min-width: 86px;

@@ -1,7 +1,8 @@
 /*
  * Design tokens. Every color on the site comes from here, from
- * menu-palette.css, or from chart-palette.css. Each one holds its light and dark value side by side, and
- * `color-scheme` picks between them.
+ * menu-palette.css, from chart-palette.css, or from wiki-palette.css. Each one
+ * holds its light and dark value side by side, and `color-scheme` picks between
+ * them.
  */
 :root {
   color-scheme: light dark;

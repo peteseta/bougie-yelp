@@ -1,0 +1,30 @@
+/*
+ * Colors for the Wikipedia-style music page, following Wikimedia Codex's
+ * light and dark palettes.
+ */
+:root {
+  --wiki-bg: light-dark(#ffffff, #101418);
+  --wiki-surface: light-dark(#f8f9fa, #202122);
+  --wiki-surface-strong: light-dark(#eaecf0, #27292d);
+  --wiki-surface-neutral: light-dark(#f1f3f5, #1b1e22);
+  --wiki-surface-hover: light-dark(#eaf3ff, #1f2e47);
+
+  --wiki-ink: light-dark(#202122, #eaecf0);
+  --wiki-ink-subtle: light-dark(#54595d, #a2a9b1);
+  --wiki-ink-muted: light-dark(#72777d, #72777d);
+
+  --wiki-border-base: light-dark(#a2a9b1, #54595d);
+  --wiki-border-subtle: light-dark(#c8ccd1, #3c4044);
+
+  --wiki-link: light-dark(#3366cc, #88a3e8);
+  --wiki-link-hover: light-dark(#3056a9, #a3b8ef);
+  --wiki-link-visited: light-dark(#6a60b0, #a799cd);
+  --wiki-link-red: light-dark(#dd3333, #ff6e6e);
+
+  --wiki-target: light-dark(#eaf3ff, #1f2e47);
+  /* Infobox musical artist: non_performing_personnel (producers/engineers) */
+  --wiki-infobox-accent: light-dark(#bfe0bf, #274029);
+  --wiki-notice-border: light-dark(#3366cc, #88a3e8);
+  --wiki-diff-pos: light-dark(#006400, #5fd35f);
+  --wiki-shadow: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.45));
+}
