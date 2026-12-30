@@ -2,7 +2,7 @@
   "https://thecomplexrebel.substack.com/p/overlord-profile-kevin-roberts": {
     "title": "Overlord Profile: Kevin Roberts - by Andi Roach",
     "description": "The Author of Project 2025",
-    "image": "/linkcard-cache/images/adfe91b160e1f43d.jpg",
+    "image": "/linkcard-cache/images/adfe91b160e1f43d.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!MUfm!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3316e5ec-9469-4d37-b9e9-83f90dd39aab_1024x1370.png",
     "favicon": "/linkcard-cache/favicons/6bde6b400def65e8.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!uxe8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F76f07c3a-0267-44c9-8d3b-82a5b43e59b9%2Ffavicon-16x16.png",
@@ -38,7 +38,7 @@
   "https://timkellogg.me/blog/2025/02/03/s1": {
     "title": "S1: The $6 R1 Competitor? - Tim Kellogg",
     "description": "Principal AI Architect. Creator of open-strix, a harness for building agent teams. Writing about AI architecture, stateful agents, and what happens when you give AI memory.",
-    "image": "/linkcard-cache/images/29358865535714e6.png",
+    "image": "/linkcard-cache/images/29358865535714e6.webp",
     "imageOrigin": "https://cdn.pixabay.com/photo/2024/08/13/16/50/ai-generated-8966531_960_720.png",
     "favicon": "/linkcard-cache/favicons/b7000927e4c8ec15.ico",
     "faviconOrigin": "https://timkellogg.me/favicon.ico",
@@ -56,7 +56,7 @@
   "https://www.abortretry.fail/p/so-powerful-its-kind-of-ridiculous": {
     "title": "So powerful, it's kind of ridiculous",
     "description": "the history of 3dfx Interactive",
-    "image": "/linkcard-cache/images/caee363a15b0449d.jpg",
+    "image": "/linkcard-cache/images/caee363a15b0449d.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!SjiU!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F86d7a7dc-38ee-4829-b1e5-911fb426d03d_1024x839.png",
     "favicon": "/linkcard-cache/favicons/1f03595a8c645767.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!nnZp!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1b6b5b0a-6c3e-42d5-9a22-2a031f028725%2Ffavicon-16x16.png",
@@ -83,7 +83,7 @@
   "https://www.bbc.com/news/articles/cq6yg204pvmo": {
     "title": "Plane GPS systems are under sustained attack - is the solution a new atomic clock?",
     "description": "How a new atomic clock might be the way to tackle attacks on plane GPS systems",
-    "image": "",
+    "image": "/linkcard-cache/images/c4d187c67e3af076.webp",
     "imageOrigin": "https://ichef.bbci.co.uk/news/1024/branded_news/ed7c/live/705a2b40-f524-11ef-9e61-71ee71f26eb1.png",
     "favicon": "/linkcard-cache/favicons/52636c631235d025.png",
     "faviconOrigin": "https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/favicon-32x32.png",
@@ -92,10 +92,10 @@
   "https://cerebras.ai/blog/mistral-le-chat": {
     "title": "Cerebras brings instant inference to Mistral Le Chat - Cerebras",
     "description": "Cerebras January update: Fastest DeepSeek R1-70B, Mayo Clinic genomic model, Davos appearance, and more! Learn how we're accelerating AI with real-time inference, machine learning, and case studies.",
-    "image": "/linkcard-cache/images/2234f151d5d14af7.jpg",
-    "imageOrigin": "https://cdn.sanity.io/images/e4qjo92p/production/7c4cad7bed76ad1c754236ec1be87a0f62c4c50f-1280x960.jpg?rect=0,144,1280,672&amp;w=1200&amp;h=630&amp;fit=max&amp;auto=format",
+    "image": "/linkcard-cache/images/2234f151d5d14af7.webp",
+    "imageOrigin": "https://cdn.sanity.io/images/e4qjo92p/production/7c4cad7bed76ad1c754236ec1be87a0f62c4c50f-1280x960.jpg?rect=0,144,1280,672&w=1200&h=630&fit=max&auto=format",
     "favicon": "/linkcard-cache/favicons/8ca950f4f3a5b2a8.svg",
-    "faviconOrigin": "https://cdn.sanity.io/images/e4qjo92p/production/4176e884cf8c14f8c6bcb59fb9f3e332ac90497d-1000x1000.svg?w=512&amp;h=512&amp;fit=max&amp;auto=format",
+    "faviconOrigin": "https://cdn.sanity.io/images/e4qjo92p/production/4176e884cf8c14f8c6bcb59fb9f3e332ac90497d-1000x1000.svg?w=512&h=512&fit=max&auto=format",
     "fetchedAt": "2026-05-06T07:48:05.492Z"
   },
   "https://wyounas.github.io/aws/concurrency/2025/10/30/reproducing-the-aws-outage-race-condition-with-model-checker/": {
@@ -110,7 +110,7 @@
   "https://www.dissonances.blog/p/the-ear-does-not-do-a-fourier-transform": {
     "title": "The ear does not do a Fourier transform - by galen",
     "description": "Sensory coding 2: electric boogaloo",
-    "image": "/linkcard-cache/images/584a0b97badb1520.jpg",
+    "image": "/linkcard-cache/images/584a0b97badb1520.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!KT9h!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd0ee9e15-988a-44d6-a1c2-22b14fd0a53c_1836x325.png",
     "favicon": "/linkcard-cache/favicons/e25c67e0c28d83b9.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!-jFf!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd21ddfa1-1e25-4a32-a111-3654c226b90c%2Ffavicon-16x16.png",
@@ -119,7 +119,7 @@
   "https://www.asimov.press/p/nigeria-crops": {
     "title": "Why Nigeria Accepted GMOs - Asimov Press",
     "description": "Genetically modified crops are finding a foothold in the Global South, producing some unlikely leaders in agritech.",
-    "image": "/linkcard-cache/images/fdeddf36f3e7902e.jpg",
+    "image": "/linkcard-cache/images/fdeddf36f3e7902e.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!Cyb2!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F023e6f06-8b09-4d6a-8bbb-d31bbf80b371_2000x1260.jpeg",
     "favicon": "/linkcard-cache/favicons/80de9ca1a728d3ba.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!SLt_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Feaf04790-7be8-4dd4-8559-1e8b686243b9%2Ffavicon-16x16.png",
@@ -128,7 +128,7 @@
   "https://www.lesswrong.com/posts/jb4bBdeEEeypNkqzj/orienting-to-3-year-agi-timelines": {
     "title": "Orienting to 3 year AGI timelines — LessWrong",
     "description": "My median expectation is that AGI will be created 3 years from now. I share some thoughts on how to orient to and plan for short AGI timelines.",
-    "image": "/linkcard-cache/images/f15295788a869010.png",
+    "image": "/linkcard-cache/images/f15295788a869010.webp",
     "imageOrigin": "https://res.cloudinary.com/lesswrong-2-0/image/upload/f_auto,q_auto/v1/mirroredImages/jb4bBdeEEeypNkqzj/h8pffleqjmze4cbnt9ge",
     "favicon": "/linkcard-cache/favicons/5a0047dc3b9557a5.ico",
     "faviconOrigin": "https://res.cloudinary.com/lesswrong-2-0/image/upload/v1497915096/favicon_lncumn.ico",
@@ -137,7 +137,7 @@
   "https://github.com/cellwebb/gac": {
     "title": "GitHub - thomwebb/gac: Intelligent LLM-powered git commit message generator that understands your code! · GitHub",
     "description": "Intelligent LLM-powered git commit message generator that understands your code! - thomwebb/gac",
-    "image": "",
+    "image": "/linkcard-cache/images/e029d41adcf66bae.webp",
     "imageOrigin": "https://opengraph.githubassets.com/b2a0566549c339f23e5dbdbdcfcf2499f4ca2092c6e551294734d8a57d5392ec/thomwebb/gac",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -146,7 +146,7 @@
   "https://www.jenn.site/after-my-dad-died-we-found-the-love-letters/": {
     "title": "after my dad died, we found the love letters | Jenneral HQ 🌠",
     "description": "a few days after dad died, we found the love letters, hidden away among his things. one of them said, i love dota and i love peaches, but i love you more. i ...",
-    "image": "/linkcard-cache/images/ed3f018961da8edc.png",
+    "image": "/linkcard-cache/images/ed3f018961da8edc.webp",
     "imageOrigin": "https://www.jenn.site/static/og-image.png",
     "favicon": "/linkcard-cache/favicons/a61f669648c76591.svg",
     "faviconOrigin": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%A0%3C/text%3E%3C/svg%3E",
@@ -155,8 +155,8 @@
   "https://typefully.com/DanHollick/why-do-we-need-dithering-Ut7oD4k": {
     "title": "Why do we need dithering? | Dan Hollick",
     "description": "Before we all mute the word 'dithering' I thought I'd explain a little bit about why we needed to dither digital images in the first place. \n\nAlthough it's an aesthetic now, we used to need dithering to trick our eyes into seeing more colors than were actually there. 👇",
-    "image": "/linkcard-cache/images/0d927b152553eece.png",
-    "imageOrigin": "https://screenshots.typefully.com/screenshot?size=1200x640&amp;url=https://typefully.com/DanHollick/Ut7oD4k/card",
+    "image": "/linkcard-cache/images/16b9046b67014495.webp",
+    "imageOrigin": "https://screenshots.typefully.com/screenshot?size=1200x640&url=https://typefully.com/DanHollick/Ut7oD4k/card",
     "favicon": "/linkcard-cache/favicons/08b57ada6a52a25d.jpg",
     "faviconOrigin": "https://typefully-user-avatars.s3.amazonaws.com/_generic/account/10679/typefully_profile.jpeg",
     "fetchedAt": "2026-05-06T07:48:07.402Z"
@@ -164,7 +164,7 @@
   "https://seed.line.me/index_en.html": {
     "title": "LINE Seed",
     "description": "Meet LINE Seed. LINE'S very first typeface is born.",
-    "image": "/linkcard-cache/images/323fc6675307fc15.jpg",
+    "image": "/linkcard-cache/images/323fc6675307fc15.webp",
     "imageOrigin": "https://seed.line.me/src/images/favicon/ogTag.jpg",
     "favicon": "/linkcard-cache/favicons/ada09f6d1bb89e6f.png",
     "faviconOrigin": "https://seed.line.me/src/images/favicon/favicon192.png",
@@ -173,7 +173,7 @@
   "https://devpost.com/software/mango-full-body-gesture-control-for-any-game": {
     "title": "Mango - Full-Body Gesture Control for Any Game | Devpost",
     "description": "Mango - Full-Body Gesture Control for Any Game - Mango turns your webcam into a full-body motion controller, letting anyone play PC games using ges...",
-    "image": "/linkcard-cache/images/774b64a300dd9577.png",
+    "image": "/linkcard-cache/images/774b64a300dd9577.webp",
     "imageOrigin": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/003/817/257/datas/medium.png",
     "favicon": "/linkcard-cache/favicons/1dc925909183b938.ico",
     "faviconOrigin": "https://devpost.com/favicon.ico",
@@ -191,7 +191,7 @@
   "https://www.medscape.com/viewarticle/many-popular-beliefs-about-allergies-arent-supported-2025a1000uem": {
     "title": "Many Beliefs About Allergies Unsupported by Evidence",
     "description": "Extreme elimination diets and similar drastic measures can cause unnecessary stress when many allergy issues could benefit from more thoughtful management.",
-    "image": "/linkcard-cache/images/0cf80657c325da03.jpg",
+    "image": "/linkcard-cache/images/0cf80657c325da03.webp",
     "imageOrigin": "https://img.medscapestatic.com/vim/live/professional_assets/medscape/images/thumbnail_library/dt-251104-asian-child-drinking-milk-800x450.jpg",
     "favicon": "/linkcard-cache/favicons/f10074f932787f90.ico",
     "faviconOrigin": "https://www.medscape.com/favicon.ico",
@@ -201,7 +201,7 @@
     "title": "SAM 3",
     "description": "With SAM 3 you can use text and visual prompts to precisely identify, segment, and follow any object in images or videos—coming soon to Instagram Edits and Vibes on the Meta AI app.",
     "image": "",
-    "imageOrigin": "https://scontent-icn2-1.xx.fbcdn.net/v/t39.2365-6/384127954_1010009116964035_2906046058102555347_n.jpg?_nc_cat=101&amp;ccb=1-7&amp;_nc_sid=aa6a2f&amp;_nc_ohc=3SqaaEuWCNEQ7kNvwEJXq3J&amp;_nc_oc=AdqTRryCAJPfZ6dgOVPLRXkViOc2zGvNiJV-j2mKCzw_vouaEH6EC4xKlTaa2IL0lQs&amp;_nc_zt=14&amp;_nc_ht=scontent-icn2-1.xx&amp;_nc_gid=Ehqbc88NA-2QzfuutxKBHg&amp;_nc_ss=7b289&amp;oh=00_Af5Pl5cwIi9mRSpcHdpsZYdSTanRYrLQ8Pf_2X6kbIW5_w&amp;oe=6A00BBC5",
+    "imageOrigin": "https://scontent-icn2-1.xx.fbcdn.net/v/t39.2365-6/384127954_1010009116964035_2906046058102555347_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=3SqaaEuWCNEQ7kNvwEJXq3J&_nc_oc=AdqTRryCAJPfZ6dgOVPLRXkViOc2zGvNiJV-j2mKCzw_vouaEH6EC4xKlTaa2IL0lQs&_nc_zt=14&_nc_ht=scontent-icn2-1.xx&_nc_gid=Ehqbc88NA-2QzfuutxKBHg&_nc_ss=7b289&oh=00_Af5Pl5cwIi9mRSpcHdpsZYdSTanRYrLQ8Pf_2X6kbIW5_w&oe=6A00BBC5",
     "favicon": "/linkcard-cache/favicons/1575d45e84e9040d.ico",
     "faviconOrigin": "https://static.xx.fbcdn.net/rsrc.php/y5/r/m4nf26cLQxS.ico",
     "fetchedAt": "2026-05-06T07:48:08.751Z"
@@ -209,7 +209,7 @@
   "https://www.oneusefulthing.org/p/three-years-from-gpt-3-to-gemini": {
     "title": "Three Years from GPT-3 to Gemini 3 - by Ethan Mollick",
     "description": "From chatbots to agents",
-    "image": "/linkcard-cache/images/96d2a15c24ec6447.jpg",
+    "image": "/linkcard-cache/images/96d2a15c24ec6447.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!f-5x!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe20744fc-7146-409d-8eff-519e9a2d13d7_2181x1296.png",
     "favicon": "/linkcard-cache/favicons/2ee2a2a7e6898f11.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!UFMP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F233e9990-95ea-44ab-afc4-5abfe44f24d4%2Ffavicon-16x16.png",
@@ -218,7 +218,7 @@
   "https://blog.trailofbits.com/2025/09/24/supply-chain-attacks-are-exploiting-our-assumptions/": {
     "title": "Supply chain attacks are exploiting our assumptions - The Trail of Bits Blog",
     "description": "Supply chain attacks exploit fundamental trust assumptions in modern software development, from typosquatting to compromised build pipelines, while new defensive tools are emerging to make these trust relationships explicit and verifiable.",
-    "image": "/linkcard-cache/images/2a6cfa369f43ad81.png",
+    "image": "/linkcard-cache/images/2a6cfa369f43ad81.webp",
     "imageOrigin": "https://blog.trailofbits.com/img/tob.png",
     "favicon": "/linkcard-cache/favicons/b2355ca6ca5fdca5.ico",
     "faviconOrigin": "https://blog.trailofbits.com/favicon.ico",
@@ -227,7 +227,7 @@
   "https://computer.rip/2025-11-22-RuBee.html": {
     "title": "RuBee",
     "description": "",
-    "image": "/linkcard-cache/images/2e300753b396013b.png",
+    "image": "/linkcard-cache/images/2e300753b396013b.webp",
     "imageOrigin": "https://computer.rip/static/social-icon.png",
     "favicon": "/linkcard-cache/favicons/6df1343904d6b817.svg",
     "faviconOrigin": "https://computer.rip/static/cubes.svg",
@@ -245,7 +245,7 @@
   "https://www.lesswrong.com/posts/vpNG99GhbBoLov9og/claude-4-5-opus-soul-document#comments": {
     "title": "Claude 4.5 Opus' Soul Document — LessWrong",
     "description": "Update 2025-12-02: Amanda Askell has kindly confirmed that the document was used in supervised learning and will share the full version and more deta…",
-    "image": "/linkcard-cache/images/e53c2538c873fc2c.png",
+    "image": "/linkcard-cache/images/e53c2538c873fc2c.webp",
     "imageOrigin": "https://res.cloudinary.com/lesswrong-2-0/image/upload/f_auto,q_auto/v1/mirroredImages/vpNG99GhbBoLov9og/mfacs5fofsh6bbd1cmxb",
     "favicon": "/linkcard-cache/favicons/5a0047dc3b9557a5.ico",
     "faviconOrigin": "https://res.cloudinary.com/lesswrong-2-0/image/upload/v1497915096/favicon_lncumn.ico",
@@ -254,7 +254,7 @@
   "https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components": {
     "title": "Denial of Service and Source Code Exposure in React Server Components – React",
     "description": "The library for web and native user interfaces",
-    "image": "/linkcard-cache/images/3f5fbf304f03aacf.png",
+    "image": "/linkcard-cache/images/3f5fbf304f03aacf.webp",
     "imageOrigin": "https://react.dev/images/og-blog.png",
     "favicon": "/linkcard-cache/favicons/3d683122333ce221.png",
     "faviconOrigin": "https://react.dev/favicon-32x32.png",
@@ -263,7 +263,7 @@
   "https://www.theguardian.com/global-development/2025/dec/02/chile-salmon-farms-fish-industry": {
     "title": "‘Those who eat Chilean salmon cannot imagine how much human blood it carries with it’ | Chile | The Guardian",
     "description": "The country is the world’s second-largest producer of the popular fish, and the biggest supplier to the US, but its farms are beset by accusations of dangerous labour conditions, antibiotic overuse and ecological harm",
-    "image": "/linkcard-cache/images/0cd0b7d643b0597f.jpg",
+    "image": "/linkcard-cache/images/0cd0b7d643b0597f.webp",
     "imageOrigin": "https://i.guim.co.uk/img/media/3dca7aef4085ef09f019e4a618429c0b639ebb71/739_0_5840_4672/master/5840.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=810ed2ca137fbd484aaf5632692ff6ee",
     "favicon": "/linkcard-cache/favicons/4a9ce02e9c1a3125.ico",
     "faviconOrigin": "https://static.guim.co.uk/images/favicon-32x32.ico",
@@ -290,14 +290,14 @@
   "https://www.willienotwilly.com/contact-sheet-prompting": {
     "title": "Contact Sheet Prompting | Willie Falloon",
     "description": "Generating cohesive multi-frame narratives with Nano Banana Pro's reasoning capabilities.",
-    "image": "/linkcard-cache/images/4c581435eb49f64f.jpg",
+    "image": "/linkcard-cache/images/4c581435eb49f64f.webp",
     "imageOrigin": "https://willienotwilly.com/contact-sheet-og.jpg",
     "favicon": "/linkcard-cache/favicons/30f945a26e1b76ed.ico",
     "faviconOrigin": "https://www.willienotwilly.com/favicon.ico?favicon.0b3bf435.ico",
     "fetchedAt": "2026-05-06T07:48:10.742Z"
   },
   "https://www.allaboutcircuits.com/industry-articles/fpgas-need-a-new-future/": {
-    "title": "Just a moment...",
+    "title": "FPGAs Need a New Future",
     "description": "",
     "image": "",
     "imageOrigin": "",
@@ -308,7 +308,7 @@
   "https://laurenleek.substack.com/p/how-google-maps-quietly-allocates": {
     "title": "How Google Maps quietly allocates survival across London’s restaurants - and how I built a dashboard to see through it",
     "description": "I wanted a dinner recommendation and got a research agenda instead. Using 13000+ restaurants, I rebuild its ratings with machine learning and map how algorithmic visibility actually distributes power.",
-    "image": "/linkcard-cache/images/535348f10fb5bdba.jpg",
+    "image": "/linkcard-cache/images/535348f10fb5bdba.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!sPnJ!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F65709628-04f8-4288-b0c0-7f933fab17c3_1893x753.png",
     "favicon": "/linkcard-cache/favicons/f9af7871e9d83378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!OvAt!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8681b9f0-71da-4202-88e7-ddcc0df589e8%2Ffavicon-16x16.png",
@@ -326,7 +326,7 @@
   "https://www.404media.co/flock-exposed-its-ai-powered-cameras-to-the-internet-we-tracked-ourselves/": {
     "title": "Flock Exposed Its AI-Powered Cameras to the Internet. We Tracked Ourselves",
     "description": "Flock left at least 60 of its people-tracking Condor PTZ cameras live streaming and exposed to the open internet.",
-    "image": "",
+    "image": "/linkcard-cache/images/cdc10d748efae8fb.webp",
     "imageOrigin": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/size/w1200/2025/12/1222.gif",
     "favicon": "/linkcard-cache/favicons/078755f5647c8513.png",
     "faviconOrigin": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/size/w256h256/format/png/2023/08/favicon-3.svg",
@@ -335,7 +335,7 @@
   "https://github.com/shrimbly/node-banana": {
     "title": "GitHub - shrimbly/node-banana: Free and open node based generative workflows. · GitHub",
     "description": "Free and open node based generative workflows. . Contribute to shrimbly/node-banana development by creating an account on GitHub.",
-    "image": "/linkcard-cache/images/31f7fb36949ae9f9.png",
+    "image": "/linkcard-cache/images/31f7fb36949ae9f9.webp",
     "imageOrigin": "https://opengraph.githubassets.com/e30791d3692c4ddce61434be8bc77dd5f3e9278acae3f057021281b2b69d139f/shrimbly/node-banana",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -344,7 +344,7 @@
   "https://poniesandlight.co.uk/reflect/gamma/": {
     "title": "Notes on Gamma",
     "description": "The nuance between seeing and perceiving, linearity and non-linearity, what EOTFs are – and how to draw nice smooth gradients against the odds",
-    "image": "/linkcard-cache/images/1779a8a01ee1f2ba.png",
+    "image": "/linkcard-cache/images/1779a8a01ee1f2ba.webp",
     "imageOrigin": "https://poniesandlight.co.uk//img/reflect/gamma/gradient_2_2_gamma_srgb_swapchain.png",
     "favicon": "/linkcard-cache/favicons/f6f29fcc0bcf92c5.svg",
     "faviconOrigin": "https://poniesandlight.co.uk//img/favicon.svg",
@@ -353,7 +353,7 @@
   "https://asteriskmag.com/issues/12-books/you-arent-in-the-dsm": {
     "title": "You Aren’t In The DSM—Asterisk",
     "description": "Five editions on, the DSM shoulders more responsibilities than it was ever intended for. How did we get here?",
-    "image": "",
+    "image": "/linkcard-cache/images/29db8dcac135d161.webp",
     "imageOrigin": "https://asteriskmag.com/media/pages/issues/12/you-arent-in-the-dsm/a807cf3a9c-1761174861/copy-of-copy-of-copy-of-copy-of-copy-of-copy-of-copy-of-copy-of-copy-of-copy-of-copy-of-happy-independence-day-19-1600x900-crop-sharpen50.png",
     "favicon": "/linkcard-cache/favicons/0de05565307581bd.svg",
     "faviconOrigin": "https://asteriskmag.com/media/pages/issues/12/17de57a619-1759505920/asterisk_marks_28.svg",
@@ -371,7 +371,7 @@
   "https://harpers.org/archive/2025/12/kicking-robots-james-vincent-humanoids/": {
     "title": "Kicking Robots, by James Vincent",
     "description": "Humanoids and the tech-­industry hype machine",
-    "image": "",
+    "image": "/linkcard-cache/images/87ad351acb639c0d.webp",
     "imageOrigin": "https://wp.harpers.org/wp-content/uploads/2025/11/CUT-7-scaled.jpg",
     "favicon": "/linkcard-cache/favicons/be7604ff247dd35c.png",
     "faviconOrigin": "https://wp.harpers.org/wp-content/themes/timber/assets/img/favicon-192x192.png",
@@ -389,14 +389,14 @@
   "https://about.fb.com/news/2025/12/our-new-sam-audio-model-transforms-audio-editing/": {
     "title": "Our New SAM Audio Model Transforms Audio Editing",
     "description": "We're introducing SAM Audio, a state-of-the-art AI model that enables you to segment sound.",
-    "image": "/linkcard-cache/images/f0ccbcf6f23789a4.jpg",
+    "image": "/linkcard-cache/images/f0ccbcf6f23789a4.webp",
     "imageOrigin": "https://about.fb.com/wp-content/uploads/2025/12/SAM-Audio_Social-Share.jpg?w=1200",
     "favicon": "/linkcard-cache/favicons/9a90c0f7e41c6dab.png",
     "faviconOrigin": "https://about.fb.com/wp-content/uploads/2021/10/meta-favicon.png?fit=16%2C16",
     "fetchedAt": "2026-05-06T07:48:13.474Z"
   },
   "https://larr.net/p/namings.html": {
-    "title": "Site not found &middot; GitHub Pages",
+    "title": "Programmers and software developers lost the plot on naming their tools",
     "description": "",
     "image": "",
     "imageOrigin": "",
@@ -434,7 +434,7 @@
   "https://www.lr.org/en/knowledge/press-room/press-listing/press-release/2026/alarm-overload-is-undermining-safety-at-sea-as-new-research-shows-crews-face-tens-of-thousands-of-daily-alerts/": {
     "title": "Alarm overload is undermining safety at sea shows new LR research | LR",
     "description": "Analysis of more than 40 million alarm-related events shows most alarms offer little operational value, disrupt rest and push crews toward risky workarounds.",
-    "image": "/linkcard-cache/images/4b8d7167a7958344.png",
+    "image": "/linkcard-cache/images/4b8d7167a7958344.webp",
     "imageOrigin": "https://www.lr.org/globalassets/alarm-management-social-2026.png",
     "favicon": "/linkcard-cache/favicons/ae4084bc27ae21e2.ico",
     "faviconOrigin": "https://www.lr.org/favicon.ico",
@@ -443,7 +443,7 @@
   "https://www.theguardian.com/news/ng-interactive/2025/dec/04/the-long-read-snail-farm-tax-avoidance-scheme-terry-ball": {
     "title": "The snail farm don: is this the most brazen tax avoidance scheme of all time? | Tax avoidance | The Guardian",
     "description": "<strong>The long read:</strong> Terry Ball – renowned shoe salesman, friend to former mafiosi – has resolved to spend his last years finding ways to cheat authorities he feels have cheated him. His greatest ruse? A tax-dodging snail empire",
-    "image": "/linkcard-cache/images/e49fd1d0ac278c38.jpg",
+    "image": "/linkcard-cache/images/e49fd1d0ac278c38.webp",
     "imageOrigin": "https://i.guim.co.uk/img/media/21bc904715552ae411751866161f4b0dec511559/1_0_4998_4000/master/4998.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=307d2f48b5addf6b83ba7aabe74f1096",
     "favicon": "/linkcard-cache/favicons/4a9ce02e9c1a3125.ico",
     "faviconOrigin": "https://static.guim.co.uk/images/favicon-32x32.ico",
@@ -452,7 +452,7 @@
   "https://www.asimov.press/p/clinic-loop": {
     "title": "Clinic-in-the-Loop - by Ruxandra Teslo and Asimov Press",
     "description": "Clinical trials are engines for scientific discovery. Better drugs require not just more trials, but also improved data collection, to create therapeutic feedback loops.",
-    "image": "/linkcard-cache/images/fcbcde0e8cf208c8.jpg",
+    "image": "/linkcard-cache/images/fcbcde0e8cf208c8.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!IRsW!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F88e224af-d240-43ca-b5ef-8433777e19bc_2000x1260.jpeg",
     "favicon": "/linkcard-cache/favicons/80de9ca1a728d3ba.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!SLt_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Feaf04790-7be8-4dd4-8559-1e8b686243b9%2Ffavicon-16x16.png",
@@ -461,7 +461,7 @@
   "https://www.wallpaper.com/design-interiors/corporate-design-branding/volvo-new-font-volvo-centum": {
     "title": "Volvo Centum is Dalton Maag's new typeface for Volvo | Wallpaper*",
     "description": "Designed for the information age, Volvo Centum is an ultra-legible typeface for Volvo's interfaces",
-    "image": "/linkcard-cache/images/5d28a6bc88c0e5df.jpg",
+    "image": "/linkcard-cache/images/5d28a6bc88c0e5df.webp",
     "imageOrigin": "https://cdn.mos.cms.futurecdn.net/Bbk6idpyNNyVN9L889eenE-2560-80.jpg",
     "favicon": "/linkcard-cache/favicons/e0ca6ec9bb998ffa.png",
     "faviconOrigin": "https://cdn.mos.cms.futurecdn.net/flexiimages/iiwmrp3wre1656622788.png",
@@ -479,7 +479,7 @@
   "https://restofworld.org/2026/iran-blackout-tiered-internet/": {
     "title": "Iran is building a two-tier internet that locks 85 million citizens out of the global web - Rest of World",
     "description": "The 15-day blackout is a test run for Barracks Internet, a system where only regime insiders get full connectivity.",
-    "image": "/linkcard-cache/images/8134091b0b5cd2bd.jpg",
+    "image": "/linkcard-cache/images/8134091b0b5cd2bd.webp",
     "imageOrigin": "https://restofworld.org/wp-content/uploads/2026/01/GettyImages-2256840554-scaled-e1769150202393-1600x900.jpg",
     "favicon": "/linkcard-cache/favicons/ccd9434839df6835.ico",
     "faviconOrigin": "https://restofworld.org/favicon.ico",
@@ -488,7 +488,7 @@
   "https://www.eff.org/deeplinks/2026/01/report-ice-using-palantir-tool-feeds-medicaid-data": {
     "title": "Report: ICE Using Palantir Tool That Feeds On Medicaid Data | Electronic Frontier Foundation",
     "description": "ICE is using a Palantir tool that uses Medicaid and other government data to stalk people for arrest. This is exactly the kind of data privacy abuse that EFF has been warning about.",
-    "image": "/linkcard-cache/images/79de0d6aca1b0728.png",
+    "image": "/linkcard-cache/images/79de0d6aca1b0728.webp",
     "imageOrigin": "https://www.eff.org/files/banner_library/surveillance-og-2.png",
     "favicon": "/linkcard-cache/favicons/6c131b33e4587be1.ico",
     "faviconOrigin": "https://www.eff.org/favicon.ico",
@@ -497,7 +497,7 @@
   "https://stratechery.com/2026/tsmc-risk/": {
     "title": "TSMC Risk – Stratechery by Ben Thompson",
     "description": "If hyperscalers and chip companies don’t build up a TSMC competitor they are set to forego billions of dollars in revenue and stunt the AI revolution.",
-    "image": "/linkcard-cache/images/ecf8b6ce645098f9.png",
+    "image": "/linkcard-cache/images/ecf8b6ce645098f9.webp",
     "imageOrigin": "https://stratechery.com/wp-content/uploads/2026/01/tsmc-risk-2.png",
     "favicon": "/linkcard-cache/favicons/763dfeabfb0becb3.png",
     "faviconOrigin": "https://i0.wp.com/stratechery.com/wp-content/uploads/2018/03/cropped-android-chrome-512x512-1.png?fit=32%2C32&#038;ssl=1",
@@ -506,7 +506,7 @@
   "https://github.com/tldev/posturr": {
     "title": "GitHub - tldev/dorso: A macOS app that blurs your screen when you slouch. · GitHub",
     "description": "A macOS app that blurs your screen when you slouch. - tldev/dorso",
-    "image": "/linkcard-cache/images/2e4321a50698fe52.png",
+    "image": "/linkcard-cache/images/2e4321a50698fe52.webp",
     "imageOrigin": "https://opengraph.githubassets.com/48ab6d7b40f505f06cb35057993e47d52a49da0553ed767a75846a83604ddd55/tldev/dorso",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -515,7 +515,7 @@
   "https://www.governance.fyi/p/america-vs-singapore-you-cant-save": {
     "title": "America vs. Singapore: You Can’t Save Your Way out of Economic Shocks",
     "description": "Saving regret has less to do with procrastination than we thought, and more to do with whether your country absorbs economic shocks or lets them hit your savings",
-    "image": "/linkcard-cache/images/b87b26cfb6af75e2.jpg",
+    "image": "/linkcard-cache/images/b87b26cfb6af75e2.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!mrn8!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb306c317-e1de-4420-95f5-9d3f1bc7b28f_800x430.jpeg",
     "favicon": "/linkcard-cache/favicons/69900280f4408964.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!y0nB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fabecfdef-c82b-469f-9e7d-ec00faae6278%2Ffavicon-16x16.png",
@@ -533,7 +533,7 @@
   "https://1517.substack.com/p/powder-and-stone-or-why-medieval": {
     "title": "Powder & Stone. Or, Why Medieval Rulers Loved Castles.",
     "description": "And how gunpowder and castles led to modern states and centralized taxation. Part I.",
-    "image": "/linkcard-cache/images/237ce03beca7b7aa.jpg",
+    "image": "/linkcard-cache/images/237ce03beca7b7aa.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!XQXi!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fc17d52a4-212e-4567-b65f-3b17dcce7bb4_3840x2160.png",
     "favicon": "/linkcard-cache/favicons/541591bf790f0ada.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!rfiq!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F18958721-770c-4045-bc07-2a4399c46f38%2Ffavicon-16x16.png",
@@ -578,7 +578,7 @@
   "https://spencer.wtf/2026/02/20/cleaning-up-merged-git-branches-a-one-liner-from-the-cias-leaked-dev-docs.html": {
     "title": "Cleaning up merged git branches: a one-liner from the CIA's leaked dev docs | spencer.wtf",
     "description": "How to delete all merged git branches locally with a single command. This one-liner has been in my zshrc since 2017 — I found it buried in the CIA's Vault7 l...",
-    "image": "/linkcard-cache/images/3611fb40b38a8e11.png",
+    "image": "/linkcard-cache/images/3611fb40b38a8e11.webp",
     "imageOrigin": "https://spencer.wtf/assets/images/ogimage.png",
     "favicon": "/linkcard-cache/favicons/4afa04bfa46eb44a.png",
     "faviconOrigin": "https://spencer.wtf/assets/favicon/favicon-96x96.png",
@@ -596,7 +596,7 @@
   "https://harpers.org/archive/2026/03/childs-play-sam-kriss-ai-startup-roy-lee/": {
     "title": "Child’s Play, by Sam Kriss",
     "description": "Tech’s new generation and the end of thinking",
-    "image": "",
+    "image": "/linkcard-cache/images/70e935a85ea0ecbe.webp",
     "imageOrigin": "https://wp.harpers.org/wp-content/uploads/2026/02/CUT-12-scaled.jpg",
     "favicon": "/linkcard-cache/favicons/be7604ff247dd35c.png",
     "faviconOrigin": "https://wp.harpers.org/wp-content/themes/timber/assets/img/favicon-192x192.png",
@@ -614,8 +614,8 @@
   "https://www.youtube.com/watch?v=l-kZGrDz7PU": {
     "title": "Flock CEO calls Deflock a \"terrorist organization\" - YouTube",
     "description": "In an interview with Forbes, the CEO of Flock labels Deflock as a so-called \"terrorist organization\".The interview: https://youtu.be/fVCVQcd9PLc?si=qVLkcKMDD...",
-    "image": "/linkcard-cache/images/9d28ed7a681a5d19.jpg",
-    "imageOrigin": "https://i.ytimg.com/vi/l-kZGrDz7PU/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgZShlMA8=&amp;rs=AOn4CLCwI6ZwuDrFxjCu2qvjkQnobIvWbA",
+    "image": "/linkcard-cache/images/9d28ed7a681a5d19.webp",
+    "imageOrigin": "https://i.ytimg.com/vi/l-kZGrDz7PU/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgZShlMA8=&rs=AOn4CLCwI6ZwuDrFxjCu2qvjkQnobIvWbA",
     "favicon": "/linkcard-cache/favicons/49ab5ad30638f70b.png",
     "faviconOrigin": "https://www.youtube.com/s/desktop/2279fdfc/img/favicon_32x32.png",
     "fetchedAt": "2026-05-06T07:48:19.284Z"
@@ -623,7 +623,7 @@
   "https://phys.org/news/2026-01-coffee-agent-substitute-electron-microscopy.html": {
     "title": "Coffee as a staining agent substitute in electron microscopy",
     "description": "To ensure that the tissue structures of biological samples are easily recognizable under the electron microscope, they are treated with a staining agent. The standard staining agent for this is uranyl acetate. However, some laboratories are not allowed to use this highly toxic and radioactive substance for safety reasons.",
-    "image": "/linkcard-cache/images/22d5db8418a984fc.jpg",
+    "image": "/linkcard-cache/images/22d5db8418a984fc.webp",
     "imageOrigin": "https://scx2.b-cdn.net/gfx/news/2026/coffee-as-a-staining-a.jpg",
     "favicon": "/linkcard-cache/favicons/76e58375e3c1458d.ico",
     "faviconOrigin": "https://phys.org/favicon.ico",
@@ -632,7 +632,7 @@
   "https://mistral.ai/news/voxtral-transcribe-2": {
     "title": "Voxtral transcribes at the speed of sound. | Mistral AI",
     "description": "Precision diarization, real-time transcription, and a new audio playground.",
-    "image": "/linkcard-cache/images/be7be69c22bfbe6d.png",
+    "image": "/linkcard-cache/images/be7be69c22bfbe6d.webp",
     "imageOrigin": "https://mistral.ai/img/mistral-cover.png",
     "favicon": "/linkcard-cache/favicons/1d2dbeea1694f67f.ico",
     "faviconOrigin": "https://mistral.ai/favicon.ico?favicon.0bdom63cxw5mm.ico?dpl=b1947093aa207e8509f35dbe04249fc0bb8e1bb5ee0dda61a1734245e11337ef363966383730623436616132613730303039333462656361",
@@ -641,7 +641,7 @@
   "https://wikiedu.org/blog/2026/01/29/generative-ai-and-wikipedia-editing-what-we-learned-in-2025/": {
     "title": "Generative AI and Wikipedia editing: What we learned in 2025 – Wiki Education",
     "description": "Like many organizations, Wiki Education has grappled with generative AI, its impacts, opportunities, and threats, for several years. As an organization that runs large-scale programs to bring new e…",
-    "image": "/linkcard-cache/images/79694909ced5b945.png",
+    "image": "/linkcard-cache/images/79694909ced5b945.webp",
     "imageOrigin": "https://wikiedu.org/wp-content/uploads/2026/01/GenAI-blog-post-2026-feature-image.png",
     "favicon": "/linkcard-cache/favicons/bcf1c81227488a09.ico",
     "faviconOrigin": "https://wikiedu.org/favicon.ico",
@@ -650,7 +650,7 @@
   "https://spectrum.ieee.org/3d-scanning-particle-accelerator-antscan": {
     "title": "Antscan's 3D Scanning Reveals Ant Anatomy - IEEE Spectrum",
     "description": "Antscan's 3d scanning efforts capture ants' anatomy in stunning detail, providing invaluable insights for science, education, and creative industries.",
-    "image": "/linkcard-cache/images/928eaf56c7dddee5.jpg",
+    "image": "/linkcard-cache/images/928eaf56c7dddee5.webp",
     "imageOrigin": "https://spectrum.ieee.org/media-library/image.jpg?id=65150276&width=1200&height=600&coordinates=0%2C214%2C0%2C36",
     "favicon": "/linkcard-cache/favicons/8be89329726ea207.png",
     "faviconOrigin": "https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy8yNjU5NjY0OS9vcmlnaW4ucG5nIiwiZXhwaXJlc19hdCI6MTc4NTc0NjUwNn0.pFbPADvK9fyfasig9FMci3xf6UeB_WJaER5Yea_eRpI/img.png?width=48&height=48",
@@ -659,7 +659,7 @@
   "https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation": {
     "title": "The Waymo World Model: A New Frontier For Autonomous Driving Simulation",
     "description": "We are excited to introduce the Waymo World Model, a frontier generative model that sets a new bar for large-scale, hyper-realistic autonomous driving simulation. ",
-    "image": "/linkcard-cache/images/5c54bba2f81ba6be.png",
+    "image": "/linkcard-cache/images/5c54bba2f81ba6be.webp",
     "imageOrigin": "https://lh3.googleusercontent.com/pcL3e60qMHH67WyyOeA1d-8Tjx2B4kwe90bpyvAyWOgf8Clb40mPxyjhpSAaH1ZsJzvtOxhU-eMYvfy5G_YYPYyGvRmRYlLHxOs",
     "favicon": "/linkcard-cache/favicons/0911de7ecac3840e.png",
     "faviconOrigin": "https://waymo.com/favicon.png",
@@ -668,7 +668,7 @@
   "https://daringfireball.net/2026/03/apple_enclaves_neo_camera_indicator": {
     "title": "Daring Fireball: Apple Exclaves and the Secure Design of the MacBook Neo’s On-Screen Camera Indicator",
     "description": "“What that means in practice is that even a kernel-level exploit would not be able to turn on the camera without the light appearing on screen.”",
-    "image": "/linkcard-cache/images/b6e7cb4ea6e57dd8.png",
+    "image": "/linkcard-cache/images/b6e7cb4ea6e57dd8.webp",
     "imageOrigin": "https://daringfireball.net/graphics/df-wide-card.png",
     "favicon": "/linkcard-cache/favicons/b2b2380d6218e80a.ico",
     "faviconOrigin": "https://daringfireball.net/favicon.ico",
@@ -677,7 +677,7 @@
   "https://www.404media.co/cbp-tapped-into-the-online-advertising-ecosystem-to-track-peoples-movements/": {
     "title": "CBP Tapped Into the Online Advertising Ecosystem To Track Peoples’ Movements",
     "description": "An internal DHS document obtained by 404 Media shows for the first time CBP used location data sourced from the online advertising industry to track phone locations. ICE has bought access to similar tools.",
-    "image": "/linkcard-cache/images/7901a6a991983a0a.jpg",
+    "image": "/linkcard-cache/images/7901a6a991983a0a.webp",
     "imageOrigin": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/size/w1200/2026/02/54723348049_72eefb5739.jpg",
     "favicon": "/linkcard-cache/favicons/078755f5647c8513.png",
     "faviconOrigin": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/size/w256h256/format/png/2023/08/favicon-3.svg",
@@ -686,8 +686,8 @@
   "https://www.anthropic.com/news/mozilla-firefox-security": {
     "title": "Partnering with Mozilla to improve Firefox’s security \\ Anthropic",
     "description": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
-    "image": "/linkcard-cache/images/9d688be382ec115b.png",
-    "imageOrigin": "https://www.anthropic.com/api/opengraph-illustration?name=Object%20Desktop&amp;backgroundColor=coral",
+    "image": "/linkcard-cache/images/9d688be382ec115b.webp",
+    "imageOrigin": "https://www.anthropic.com/api/opengraph-illustration?name=Object%20Desktop&backgroundColor=coral",
     "favicon": "/linkcard-cache/favicons/201ca28a734cdc5f.png",
     "faviconOrigin": "https://www.anthropic.com/images/icons/favicon-32x32.png",
     "fetchedAt": "2026-05-06T07:48:20.795Z"
@@ -695,7 +695,7 @@
   "https://adnanthekhan.com/posts/clinejection/": {
     "title": "Clinejection — Compromising Cline's Production Releases just by Prompting an Issue Triager | Adnan Khan - Security Research",
     "description": "Clinejection — Compromising Cline's Production Releases just by Prompting an Issue Triager - Security research by adnanthekhan",
-    "image": "",
+    "image": "/linkcard-cache/images/633341e1f3809895.webp",
     "imageOrigin": "https://adnanthekhan.com/_astro/images/clinejection.BWC24kLc.png",
     "favicon": "/linkcard-cache/favicons/3c8f34b6c807e6f6.ico",
     "faviconOrigin": "https://adnanthekhan.com/favicon.ico",
@@ -704,7 +704,7 @@
   "https://www.vanityfair.com/news/2018/01/brotopia-silicon-valley-secretive-orgiastic-inner-sanctum": {
     "title": "“Oh My God, This Is So F---ed Up”: Inside Silicon Valley’s Secretive, Orgiastic Dark Side | Vanity Fair",
     "description": "Some of the most powerful men in Silicon Valley are regulars at exclusive, drug-fueled, sex-laced parties—gatherings they describe not as scandalous, or even secret, but as a bold, unconventional lifestyle choice. Yet, while the guys get laid, the women get screwed. In an adaptation from her new book, Brotopia, Emily Chang exposes the tired and toxic dynamic at play.",
-    "image": "/linkcard-cache/images/772f524d237c9eca.jpg",
+    "image": "/linkcard-cache/images/772f524d237c9eca.webp",
     "imageOrigin": "https://media.vanityfair.com/photos/5a3d410fc907581c4e97c686/16:9/w_1280,c_limit/t-MAG-0218-Brotopia.jpg",
     "favicon": "/linkcard-cache/favicons/7e39508e0ea530f0.ico",
     "faviconOrigin": "https://www.vanityfair.com/verso/static/vanityfair-global/assets/favicon.ico",
@@ -722,7 +722,7 @@
   "https://github.com/eggricesoy/filmkit": {
     "title": "GitHub - eggricesoy/filmkit: Create and manage Fujifilm camera profiles, with ease and speed. Connect your camera and you are good to go! · GitHub",
     "description": "Create and manage Fujifilm camera profiles, with ease and speed. Connect your camera and you are good to go! - eggricesoy/filmkit",
-    "image": "/linkcard-cache/images/195f4edbca1ced7c.png",
+    "image": "/linkcard-cache/images/195f4edbca1ced7c.webp",
     "imageOrigin": "https://opengraph.githubassets.com/cfe68b5a7df8727ba3d772c689b8a3df9db7a80d3741949c32bc5a82253bad50/eggricesoy/filmkit",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -740,7 +740,7 @@
   "https://www.codastory.com/armed-conflict/the-ai-powered-forever-wars-start-now/": {
     "title": "The AI-powered ‘forever wars’ start now - Coda Story",
     "description": "In Iran, artificial intelligence is being used to select targets, summarize intelligence and make the ‘kill chain’ ruthlessly efficient",
-    "image": "",
+    "image": "/linkcard-cache/images/1c7e3cb5d889970b.webp",
     "imageOrigin": "https://www.codastory.com/wp-content/uploads/2026/03/P-C-board-768x432.gif",
     "favicon": "/linkcard-cache/favicons/e51b3a7f8dba4bbc.png",
     "faviconOrigin": "https://www.codastory.com/wp-content/uploads/2019/07/cropped-LogoWeb2021Transparent-1-32x32.png",
@@ -749,7 +749,7 @@
   "https://www.lumafield.com/scan-of-the-month/health-wearables": {
     "title": "Inside Health Wearables: CT Scans of Oura, Dexcom, Omnipod & Jabra",
     "description": "Experience the engineering behind today’s leading health wearables including Oura Ring, Dexcom G7, Omnipod, and Jabra Hearing Aids. Industrial CT scans reveal how these devices merge medical precision with consumer design.",
-    "image": "/linkcard-cache/images/1699db5d558db0b1.jpg",
+    "image": "/linkcard-cache/images/1699db5d558db0b1.webp",
     "imageOrigin": "https://cdn.prod.website-files.com/63e15418201b6e2a5cabb911/6993be41b53672d6f35bedc7_og-image-sotm-health-wearables.jpg",
     "favicon": "/linkcard-cache/favicons/4380aa90e72db606.png",
     "faviconOrigin": "https://www.lumafield.com/favicon.ico",
@@ -758,7 +758,7 @@
   "https://www.michaelgeist.ca/2026/03/a-tale-of-two-bills-lawful-access-returns-with-changes-to-warrantless-access-but-dangerous-backdoor-surveillance-risks-remains/": {
     "title": "A Tale of Two Bills: Lawful Access Returns With Changes to Warrantless Access But Dangerous Backdoor Surveillance Risks Remain - Michael Geist",
     "description": "The decades-long battle over lawful access entered a new phase yesterday with the introduction of Bill C-22, the Lawful Access Act. This bill follows the attempt last spring to bury lawful access provisions in Bill C-2, a border measures bill that was the new government’s first piece of substantive legislation. The lawful access elements of the bill faced an immediate backlash given the inclusion of unprecedented rules permitting widespread warrantless access to personal information. Those rules were on very shaky constitutional ground and the government ultimately decided to hit the reset button on lawful access by proceeding with the border measures in a different bill.  Lawful access never dies, however. Bill C-22 cover the two main aspects of lawful access: law enforcement access to personal information held by communication service providers such as ISPs and wireless providers and the development of surveillance and monitoring capabilities within Canadian networks. In fact, the bill is separated into two with the first half dealing with “timely access to data and information” and the second establishing the Supporting Authorized Access to Information Act (SAAIA).",
-    "image": "",
+    "image": "/linkcard-cache/images/01e3e50ee0ec7f70.webp",
     "imageOrigin": "https://www.michaelgeist.ca/wp-content/uploads/2026/03/screenshot_4102.png",
     "favicon": "/linkcard-cache/favicons/5f6deccc3a67ac1f.jpg",
     "faviconOrigin": "https://www.michaelgeist.ca/wp-content/uploads/2017/12/cropped-MichaelGeist2017-32x32.jpg",
@@ -767,7 +767,7 @@
   "https://www.together.ai/blog/mamba-3": {
     "title": "Mamba-3",
     "description": "Meet Mamba-3: the SSM built for inference. Faster than Transformers at decode, stronger than Mamba-2, and open-source from day one.",
-    "image": "/linkcard-cache/images/2d086f8ae6655c7f.jpg",
+    "image": "/linkcard-cache/images/2d086f8ae6655c7f.webp",
     "imageOrigin": "https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69b7a26c1981b395c1cb68d1_20260311_Mamba3_1200x630%20(1).jpg",
     "favicon": "/linkcard-cache/favicons/e3a9f7762c242740.png",
     "faviconOrigin": "https://www.together.ai/favicon.ico",
@@ -776,7 +776,7 @@
   "https://ogirardot.writizzy.com/p/good-software-knows-when-to-stop": {
     "title": "Good software knows when to stop | Olivier Girardot's Ramblings",
     "description": "Good software knows what problem it solves and what needs to be tackled by another tool",
-    "image": "",
+    "image": "/linkcard-cache/images/2b8b071d56d8dce3.webp",
     "imageOrigin": "https://ogirardot.writizzy.com/_og/d/c_DefaultPost,title_Good+software+knows+when+to+stop,description_Good+software+knows+what+problem+it+solves+and+what+needs+to+be+tackled+by+another+tool,p_Ii9wL2dvb2Qtc29mdHdhcmUta25vd3Mtd2hlbi10by1zdG9wIg.png",
     "favicon": "/linkcard-cache/favicons/9debf51df0ce1c74.ico",
     "faviconOrigin": "https://ogirardot.writizzy.com/favicon.ico",
@@ -803,8 +803,8 @@
   "https://www.anthropic.com/research/labor-market-impacts": {
     "title": "Labor market impacts of AI: A new measure and early evidence \\ Anthropic",
     "description": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
-    "image": "/linkcard-cache/images/2f70191a52231ffa.png",
-    "imageOrigin": "https://www.anthropic.com/api/opengraph-illustration?name=Hand%20NodeLine&amp;backgroundColor=cactus",
+    "image": "/linkcard-cache/images/2f70191a52231ffa.webp",
+    "imageOrigin": "https://www.anthropic.com/api/opengraph-illustration?name=Hand%20NodeLine&backgroundColor=cactus",
     "favicon": "/linkcard-cache/favicons/201ca28a734cdc5f.png",
     "faviconOrigin": "https://www.anthropic.com/images/icons/favicon-32x32.png",
     "fetchedAt": "2026-05-06T07:48:23.255Z"
@@ -848,7 +848,7 @@
   "https://acoup.blog/2026/03/25/miscellanea-the-war-in-iran/": {
     "title": "Miscellanea: The War in Iran – A Collection of Unmitigated Pedantry",
     "description": "This post is a set of my observations on the current war in Iran and my thoughts on the broader strategic implications. I am not, of course, an expert on the region nor do I have access to any special information, so I am going to treat that all with a high degree of uncertainty.…",
-    "image": "",
+    "image": "/linkcard-cache/images/c2b0f6df6f484410.webp",
     "imageOrigin": "https://acoup.blog/wp-content/uploads/2026/03/image-3.png",
     "favicon": "/linkcard-cache/favicons/ffd5531d3bf3d483.jpg",
     "faviconOrigin": "https://i0.wp.com/acoup.blog/wp-content/uploads/2019/05/cropped-altar-of-domitius-ahenobarb-1-1.jpg?fit=32%2C32&#038;ssl=1",
@@ -857,7 +857,7 @@
   "https://computer.rip/2026-03-14-lotusnotes.html": {
     "title": "LotusNotes",
     "description": "",
-    "image": "/linkcard-cache/images/2e300753b396013b.png",
+    "image": "/linkcard-cache/images/2e300753b396013b.webp",
     "imageOrigin": "https://computer.rip/static/social-icon.png",
     "favicon": "/linkcard-cache/favicons/6df1343904d6b817.svg",
     "faviconOrigin": "https://computer.rip/static/cubes.svg",
@@ -875,7 +875,7 @@
   "https://blog.janestreet.com/can-you-reverse-engineer-our-neural-network/": {
     "title": "Jane Street Blog - Can you reverse engineer our neural network?",
     "description": "A lot of “capture-the-flag” style ML puzzles give you a black box neural net, and your job is to figure out what it does. When we were thinking of creating o...",
-    "image": "",
+    "image": "/linkcard-cache/images/38cd9faff42621f0.webp",
     "imageOrigin": "https://blog.janestreet.com/can-you-reverse-engineer-our-neural-network/puzzle.png",
     "favicon": "/linkcard-cache/favicons/fffea17c2ea66c4d.png",
     "faviconOrigin": "https://blog.janestreet.com/favicon.ico",
@@ -893,7 +893,7 @@
   "https://blogs.windows.com/windows-insider/2026/03/20/our-commitment-to-windows-quality/": {
     "title": "Our commitment to Windows quality | Windows Insider Blog",
     "description": "Hello Windows Insiders,\n\nI want to speak to you directly, as an engineer who has spent his career building technology that people depend on every day. Windows touches more people's lives than almost any technology on Earth. Every day, we hear from th",
-    "image": "/linkcard-cache/images/4ae2835e2025764d.png",
+    "image": "/linkcard-cache/images/4ae2835e2025764d.webp",
     "imageOrigin": "https://winblogs.thesourcemediaassets.com/sites/44/2026/03/WIP-Email_Option-2.png",
     "favicon": "/linkcard-cache/favicons/7f395784937dff01.jpg",
     "faviconOrigin": "https://winblogs.thesourcemediaassets.com/sites/44/2021/06/cropped-browser-icon-logo-32x32.jpg",
@@ -902,7 +902,7 @@
   "https://hatchet.run/blog/supertoast-tables": {
     "title": "Hatchet · Supertoast tables",
     "description": "How we prevent large payloads from blowing up our Postgres instances",
-    "image": "/linkcard-cache/images/61a820732867b9df.png",
+    "image": "/linkcard-cache/images/61a820732867b9df.webp",
     "imageOrigin": "https://hatchet.run/assets/og-PqKfvZWg.png",
     "favicon": "/linkcard-cache/favicons/242e0a533b85cb36.ico",
     "faviconOrigin": "data:image/x-icon;base64,AAABAAEAICAAAAEAIACoEAAAFgAAACgAAAAgAAAAQAAAAAEAIAAAAAAAABAAACMuAAAjLgAAAAAAAAAAAAAaBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8ZBgL/GQYD/xoHA/8YBQH/FgMA/xYDAP8WAwD/FgMA/xcEAP8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GAUC/y8aE/8iDwr/GQYC/0YvJv9sUkT/alBC/2pQQv9rUUP/WkI2/yAMB/8ZBgL/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xcEAf8/KSD/w6KI/2BHOv8VAwD/Ri8m/9a0mP//2rn//ti3///Zt//20bH/h2tZ/x4LBv8ZBgL/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8XBAH/Pykg/8uqj///373/s5R8/x8MB/8XBAH/UDgt/9+8n///27r//9m4///auf/307P/h2tZ/x4LBv8ZBgL/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/FwQB/z8pIP/Lqo///9u6///auf/vy6z/Tzct/xcEAf8XBQH/WUE1/+XCpf//27r//9m4///auf/207L/h2tZ/x4LBv8ZBgL/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xcEAf8/KSD/y6qP///buv//2bj//9m4///cuv+gg27/GwgE/xoHA/8YBQH/Y0o9/+vIqf//27r//9m4///auf/207P/h2tZ/x4LBv8ZBgL/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8XBAH/Pykg/8uqj///27r//9m4///ZuP//2bj//9q5/+bDpf9AKiH/GAUB/xoHA/8ZBgL/blRF//DNrf//27n//9m4///auf/307P/h2tZ/x4LBv8ZBgL/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/FwQB/z8pIP/Lqo///9y6///ZuP//2bj//9m4///ZuP//2bj//9u6/41xX/8YBQL/GgcD/xoHA/8aBwP/eV5O//TQsf//2rn//9m4///auf/307P/h2tZ/x4LBv8ZBgL/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xgFAf8+KB//y6qP///cuv//2rn//9u6///buf//27n//9u5///buf//3bv/27md/zUgGf8YBQL/GgcD/xkGA/8cCQX/hWlX//fUs///2rn//9m4///auf/307P/hmpY/x4KBv8ZBgP/GgcD/xoHA/8aBwP/GgcD/xoHA/8ZBgL/MRwV/8Skiv//3Lr//9u5/+G+of+EaFb/fWJS/35iUv9+YlL/fmJS/35iUv98YFD/NiEZ/xgGAv8aBwP/GgcD/xkGAv8fCwf/kHRg//rWtv//2rn//9m4///auf/20rL/eF1N/xkGA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xYEAP9yWEn//tq4///ZuP//2rn/7ciq/19HOv8UAgD/FgQA/xYEAP8WBAD/FgQA/xYEAP8ZBgL/GgcD/xoHA/8aBwP/GgcD/xkGAv8iDgn/nH5q//zYt///2bj//9m4///cu//Tspb/KxcQ/xkGAv8aBwP/GgcD/xoHA/8aBwP/FgQA/3BWR//+2bj//9m4///ZuP//27r/5cKk/1hANP8XBQH/GgcD/xoHA/8aBwP/GgcD/xoHA/8YBQH/FgQA/xYEAP8WBAD/FgQA/xUCAP8iDwv/qIp0///auf//2bj//9y7/9Gwlf8qFhD/GQYC/xoHA/8aBwP/GgcD/xoHA/8ZBgL/LxoT/8Cfhv//3Lr//9m4///ZuP//27r/3ryf/083LP8XBAH/GgcD/xoHA/8aBwP/HAkE/2RLPf+IbFr/hmpZ/4ZqWf+Galn/hmpZ/4RoV/+uj3j//di3///auf/00LD/c1hJ/xkGAv8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8YBQH/OiQc/8ali///27r//9m4///ZuP//3Lr/1rSZ/0YvJv8XBAH/GgcD/xoHA/8YBQH/fmNS//7buv//3Lr//9y6///cuv//3Lr//9y6///buf//2rn/9dGx/4BkU/8cCQX/GQcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8XBQH/OyUd/8ali///27r//9m4///ZuP//3Lr/zq2S/z4oH/8XBQH/GgcD/xgFAv81Hxj/27mc///buv//2bj//9m4///ZuP//2bj//9q5//TRsf+AZVT/HAkF/xkGAv8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8XBAH/OyUd/8ali///27r//9m4///ZuP//27r/xaSL/zYhGf8XBQH/GgcD/xkGAv+PcmD//9u6///ZuP//2bj//9m4///auf/10bH/gGVU/x0JBf8ZBgL/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8XBQH/OyUd/8ali///27r//9m4///ZuP//27r/u5uD/zAbFP8YBQH/GAUB/0ErIv/nw6X//9q5///ZuP//2rn/9dGx/4BlVP8dCQX/GQYC/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8XBQH/OyUd/8ali///27r//9m4///ZuP//2rn/sZF6/yoWEP8YBQH/GwgE/6KEb///3Lr//9q5//XRsf+AZVT/HAkF/xkGAv8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8XBAH/OiUd/8ali///27r//9m4///ZuP/+2rn/pohy/yYSDP8WAwD/Tzgu//HNrv/10rL/gGVU/x0JBf8ZBgL/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8XBQH/OyUd/8Wkiv/817b/+9a1//zWtf/61bT/l3pm/yEOCf8gDQj/qot1/4NoVv8dCQX/GQYC/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8YBQH/NB8Y/2BHOv9hSDv/YUg7/2JJPP9cRDf/JxMN/xkGAv8tGBL/HwwH/xkGAv8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8YBgL/FgMA/xYDAP8WAwD/FgMA/xYEAP8ZBgP/GgcD/xkGAv8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/GgcD/xoHA/8aBwP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
@@ -911,7 +911,7 @@
   "https://www.jackpearce.co.uk/posts/starlink-failover/#the-450-standby-plan": {
     "title": "Starlink Mini as a failover - Jack Pearce",
     "description": "I recently picked up a Starlink Mini to use as a backup connection for my home network. The underlying technology is fascinating - thousands of satellites in low Earth orbit delivering broadband almost anywhere. With the new £4.50 standby plan, it's an excellent way to keep things online.",
-    "image": "",
+    "image": "/linkcard-cache/images/55573e3214a59ec8.webp",
     "imageOrigin": "https://static.jackpearce.co.uk/images/posts/2025/starlink-uk-install.jpeg",
     "favicon": "/linkcard-cache/favicons/ca733c33919d8a13.png",
     "faviconOrigin": "https://www.jackpearce.co.uk/favicon-96x96.png",
@@ -947,7 +947,7 @@
   "https://ramimac.me/teampcp/": {
     "title": "Incident Timeline // TeamPCP Supply Chain Campaign",
     "description": "Timeline and IOCs for TeamPCP's March 2026 supply chain campaign. Trivy, KICS, LiteLLM, and 45+ npm packages compromised through chained credential theft.",
-    "image": "/linkcard-cache/images/ec00333071b67759.png",
+    "image": "/linkcard-cache/images/ec00333071b67759.webp",
     "imageOrigin": "https://ramimac.me/teampcp/og-image.png",
     "favicon": "/linkcard-cache/favicons/e995187f0a014d22.ico",
     "faviconOrigin": "https://ramimac.me/favicon.ico",
@@ -974,7 +974,7 @@
   "https://www.henrikkarlsson.xyz/p/looking-for-alice": {
     "title": "Looking for Alice - by Henrik Karlsson - Escaping Flatland",
     "description": "Not dating",
-    "image": "/linkcard-cache/images/1a69f7f3c1d25b0d.jpg",
+    "image": "/linkcard-cache/images/1a69f7f3c1d25b0d.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!yPWW!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F3c6398db-b77f-41fe-8604-5639f4717a9a_800x688.jpeg",
     "favicon": "/linkcard-cache/favicons/73f2834c7b4f99fd.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!NLOm!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F212e611c-82bd-4622-a8dc-5cbd2695c8a2%2Ffavicon-16x16.png",
@@ -983,7 +983,7 @@
   "https://www.instantdb.com/essays/architecture": {
     "title": "A backend for AI-coded apps",
     "description": "Instant 1.0 is out! This essay shows a bunch of demos, to explain why we think Instant is the best backend for AI-coded apps. We also cover the architecture that makes all of it work.",
-    "image": "/linkcard-cache/images/e94d2f538d34d51a.jpg",
+    "image": "/linkcard-cache/images/e94d2f538d34d51a.webp",
     "imageOrigin": "https://www.instantdb.com/img/essays/architecture.jpg",
     "favicon": "/linkcard-cache/favicons/b7b2d7aa977fbe80.png",
     "faviconOrigin": "https://www.instantdb.com/img/icon/favicon-196x196.png",
@@ -992,7 +992,7 @@
   "https://hbr.org/2026/03/when-using-ai-leads-to-brain-fry": {
     "title": "When Using AI Leads to “Brain Fry”",
     "description": "As firms increasingly incentivize employees to build and oversee complex teams of agents—for example, by measuring and rewarding token consumption as a proxy for performance—people are finding themselves pushed to their cognitive limits. Participants in a recent study described a “buzzing” feeling or a mental fog with difficulty focusing, slower decision-making, and headaches. The authors call this phenomenon “AI brain fry,” defined as mental fatigue from excessive use or oversight of AI tools beyond one’s cognitive capacity. This AI-associated mental strain carries significant costs in the form of increased employee errors, decision fatigue, and intention to quit. The findings also show how AI-driven workflows can be designed to diminish burnout and point toward specific manager, team, and organizational practices to avoid mental fatigue even as AI work intensifies.",
-    "image": "/linkcard-cache/images/2027deecdb0d6489.jpg",
+    "image": "/linkcard-cache/images/2027deecdb0d6489.webp",
     "imageOrigin": "https://hbr.org/resources/images/article_assets/2026/03/Mar26_06_1053577584.jpg",
     "favicon": "/linkcard-cache/favicons/a106f5f659a6a42e.png",
     "faviconOrigin": "https://hbr.org/resources/images/android-chrome-192x192.png",
@@ -1001,14 +1001,14 @@
   "https://thetailrisk.substack.com/p/how-to-rig-a-disputed-elections-prediction": {
     "title": "How To Rig a Disputed Election's Prediction Markets for $10 Million or Less",
     "description": "Polymarket's decentralized oracle can be bought for less than a rounding error on a campaign budget, and no one is talking about it.",
-    "image": "/linkcard-cache/images/3e72005d5d7b57a1.jpg",
+    "image": "/linkcard-cache/images/3e72005d5d7b57a1.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!73Sw!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff78a3ddb-7c24-44f7-a3e2-b2683b2657cb_922x566.png",
     "favicon": "/linkcard-cache/favicons/ca5b53906904e5a8.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!-3Z0!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F271edca8-0c71-4133-9259-8cf6a6a6e77d%2Ffavicon-16x16.png",
     "fetchedAt": "2026-05-06T07:48:26.950Z"
   },
   "https://cacm.acm.org/news/how-nasa-built-artemis-iis-fault-tolerant-computer/": {
-    "title": "Attention Required! | Cloudflare",
+    "title": "How NASA Built Artemis II’s Fault-Tolerant Computer",
     "description": "",
     "image": "",
     "imageOrigin": "",
@@ -1019,7 +1019,7 @@
   "https://davidoks.blog/p/how-funerals-keep-africa-poor": {
     "title": "How funerals keep Africa poor - David Oks",
     "description": "Why the poorest people in the world spend fortunes burying their dead",
-    "image": "/linkcard-cache/images/69976d7dbc2edf24.jpg",
+    "image": "/linkcard-cache/images/69976d7dbc2edf24.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!m4zD!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0417c22b-4a4f-40c2-8baa-118fb9ffb2f6_2362x1575.png",
     "favicon": "/linkcard-cache/favicons/c325c851eaf29d5a.svg",
     "faviconOrigin": "https://substackcdn.com/icons/substack/icon.svg",
@@ -1028,7 +1028,7 @@
   "https://dynomight.net/colors/": {
     "title": "New colors without shooting lasers into your eyes",
     "description": "Can optical illusions take you outside the human color gamut?",
-    "image": "/linkcard-cache/images/e358f000ceeeb2a1.jpg",
+    "image": "/linkcard-cache/images/e358f000ceeeb2a1.webp",
     "imageOrigin": "https://dynomight.net/img/colors/goat.jpg",
     "favicon": "/linkcard-cache/favicons/450e526a4e9e6715.png",
     "faviconOrigin": "https://dynomight.net/favicon.ico",
@@ -1037,7 +1037,7 @@
   "https://astral.sh/blog/open-source-security-at-astral": {
     "title": "Open source security at Astral",
     "description": "Insights and guidance from our engineering team on how Astral secures its tools.",
-    "image": "/linkcard-cache/images/e747ffba4b4c3138.jpg",
+    "image": "/linkcard-cache/images/e747ffba4b4c3138.webp",
     "imageOrigin": "https://astral.sh/static/OpenGraph/Astral.jpg",
     "favicon": "/linkcard-cache/favicons/f08a151d6c9217b0.png",
     "faviconOrigin": "https://astral.sh/static/favicon-32x32.png",
@@ -1064,7 +1064,7 @@
   "https://interpret.csis.org/translations/starlink-militarization-and-its-impact-on-global-strategic-stability/": {
     "title": "Starlink Militarization and Its Impact on Global Strategic Stability - Interpret: China",
     "description": "In this piece, two researchers from PLA-affiliated National University of Defense Technology argue that Starlink will negatively impact global stability, in light of its clear military applications, increased risks of accidents and collisions in space, and SpaceX's close relationship with the U.S. military. The authors foresee a worsening security dilemma as other countries react to broad U.S. deployment of Starlink, thereby impacting strategic stability in space.",
-    "image": "/linkcard-cache/images/259fb600aee8b7d1.png",
+    "image": "/linkcard-cache/images/259fb600aee8b7d1.webp",
     "imageOrigin": "https://interpret.csis.org/wp-content/uploads/2022/03/logo.png",
     "favicon": "/linkcard-cache/favicons/67801b7c3ecc1d4e.png",
     "faviconOrigin": "https://interpret.csis.org/wp-content/uploads/2022/01/favicon.png",
@@ -1073,7 +1073,7 @@
   "https://github.com/aloshdenny/reverse-SynthID": {
     "title": "GitHub - aloshdenny/reverse-SynthID: reverse engineering Gemini's SynthID detection · GitHub",
     "description": "reverse engineering Gemini's SynthID detection. Contribute to aloshdenny/reverse-SynthID development by creating an account on GitHub.",
-    "image": "/linkcard-cache/images/0d5a9f0a3b5fe822.png",
+    "image": "/linkcard-cache/images/0d5a9f0a3b5fe822.webp",
     "imageOrigin": "https://opengraph.githubassets.com/1309718d82596ae9ee8962a0441cee9b2b4356c97b64ed2cd3215503d168e622/aloshdenny/reverse-SynthID",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -1082,7 +1082,7 @@
   "https://www.worksinprogress.news/p/what-really-stopped-the-boats?publication_id=90387&post_id=194798120&triggerShare=true&isFreemail=true&r=z7e9j&triedRedirect=true": {
     "title": "The myth of Nauru - by Amelia Wood and Works in Progress",
     "description": "Many countries want to copy Australia’s immigration rules. But its most-copied border policy is not the one that worked.",
-    "image": "/linkcard-cache/images/f51ddbb620e52077.jpg",
+    "image": "/linkcard-cache/images/f51ddbb620e52077.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!4Usw!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb9272d33-2523-4bbd-8902-0eb6d620b7c0_1024x683.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -1091,7 +1091,7 @@
   "https://worksinprogress.co/issue/the-worlds-most-complex-machine/": {
     "title": "The world’s most complex machine - Works in Progress Magazine",
     "description": "By betting on extreme ultraviolet lithography long before it worked, ASML became the chokepoint for cutting-edge chips.",
-    "image": "/linkcard-cache/images/8b7589c30d9533b4.jpg",
+    "image": "/linkcard-cache/images/8b7589c30d9533b4.webp",
     "imageOrigin": "https://worksinprogress.co/wip-image/uploads/2026/04/WIP_i23-Share_Cards-asml.jpg",
     "favicon": "/linkcard-cache/favicons/7908cde02d7ed78d.ico",
     "faviconOrigin": "https://worksinprogress.co/images/favicon.ico",
@@ -1100,7 +1100,7 @@
   "https://www.newyorker.com/magazine/2026/04/13/sam-altman-may-control-our-future-can-he-be-trusted": {
     "title": "Sam Altman May Control Our Future—Can He Be Trusted? | The New Yorker",
     "description": "New interviews and closely guarded documents shed light on the persistent doubts about the head of OpenAI, Ronan Farrow and Andrew Marantz write.",
-    "image": "/linkcard-cache/images/2b548a43727a55a9.jpg",
+    "image": "/linkcard-cache/images/2b548a43727a55a9.webp",
     "imageOrigin": "https://media.newyorker.com/photos/69cd326ac6ea0f4558d6e181/16:9/w_1280,c_limit/r47927.jpg",
     "favicon": "/linkcard-cache/favicons/6d40cd07eaf82288.ico",
     "faviconOrigin": "https://www.newyorker.com/verso/static/thenewyorker-us/assets/favicon.ico",
@@ -1109,7 +1109,7 @@
   "https://www.worksinprogress.news/p/whats-new-in-biology-spring-2026": {
     "title": "What’s new in biology: spring 2026",
     "description": "A breakthrough drug for pancreatic cancer, organ recovery, weight loss drugs that preserve muscle, a whole-cell simulation, how plants make nicotine, semaglutide fails for Alzheimer’s, and more.",
-    "image": "/linkcard-cache/images/cb4ecc90b12deae8.jpg",
+    "image": "/linkcard-cache/images/cb4ecc90b12deae8.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!wUvS!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6506cc44-8c3e-4e77-930d-08232d306766_1187x785.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -1127,7 +1127,7 @@
   "https://emmastephenson1.substack.com/p/all-consuming": {
     "title": "All-Consuming - by Emma Stephenson - Embivalent",
     "description": "I tried to buy nothing for a year. I really tried.",
-    "image": "/linkcard-cache/images/334123681fbf1f28.jpg",
+    "image": "/linkcard-cache/images/334123681fbf1f28.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!3lfo!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F347e3df9-3479-4578-8ef9-565cc59e0dfc_2044x1344.png",
     "favicon": "/linkcard-cache/favicons/cd20ac32eaedda4f.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!L3fl!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F643c8915-4ce7-41ec-9bc3-ac69fc6fa380%2Ffavicon-16x16.png",
@@ -1145,7 +1145,7 @@
   "https://publicdomainreview.org/essay/magic-by-return-of-post/": {
     "title": "Magic by Return of Post: How Mail Order Delivered the Occult\n — The Public Domain Review",
     "description": "What allowed occultism to blossom in the United States at the turn of the 20th century? Linotype machines, cheap pulp paper, and newly improved postal networks. Allan Johnson investigates the forgotten history and (still living) world of mail-order magic.",
-    "image": "/linkcard-cache/images/6563587d0b56c776.jpg",
+    "image": "/linkcard-cache/images/6563587d0b56c776.webp",
     "imageOrigin": "https://pdr-assets.b-cdn.net/essays/magic-by-return-of-post/psychic-featured.jpg",
     "favicon": "/linkcard-cache/favicons/9732f19e66772899.png",
     "faviconOrigin": "https://publicdomainreview.org/android-icon-192x192.png",
@@ -1154,7 +1154,7 @@
   "https://simonwillison.net/2026/Apr/24/deepseek-v4/": {
     "title": "DeepSeek V4—almost on the frontier, a fraction of the price",
     "description": "Chinese AI lab DeepSeek’s last model release was V3.2 (and V3.2 Speciale) last December. They just dropped the first of their hotly anticipated V4 series in the shape of two …",
-    "image": "/linkcard-cache/images/58bdcb92ecdbe077.jpg",
+    "image": "/linkcard-cache/images/58bdcb92ecdbe077.webp",
     "imageOrigin": "https://static.simonwillison.net/static/2026/deepseek-v4-card.jpg",
     "favicon": "/linkcard-cache/favicons/7c98bdc4b8781381.ico",
     "faviconOrigin": "https://simonwillison.net/favicon.ico",
@@ -1172,7 +1172,7 @@
   "https://asteriskmag.com/issues/14/the-mystery-in-the-medicine-cabinet": {
     "title": "The Mystery in the Medicine Cabinet—Asterisk",
     "description": "Acetaminophen, ibuprofen, and what doctors probably want you to know.",
-    "image": "",
+    "image": "/linkcard-cache/images/26a5cfcc6361b7cf.webp",
     "imageOrigin": "https://asteriskmag.com/media/pages/issues/14/the-mystery-in-the-medicine-cabinet/e71f2c3954-1776281832/dynomight-social-1600x900-crop-sharpen50.png",
     "favicon": "/linkcard-cache/favicons/fca630f33ae2bf97.svg",
     "faviconOrigin": "https://asteriskmag.com/media/pages/issues/14/77cec97831-1776192301/asterisk_marks_30.svg",
@@ -1181,7 +1181,7 @@
   "https://nik.digital/posts/compositing-blending": {
     "title": "Compositing & Blending • Niklas Gadermann",
     "description": "Exploring the math and intuition behind blend modes in the browser",
-    "image": "/linkcard-cache/images/2f24d7dd7f2d3010.png",
+    "image": "/linkcard-cache/images/2f24d7dd7f2d3010.webp",
     "imageOrigin": "https://nik.digital/posts/compositing-blending/opengraph-image-1wdqp3?9295f72f0f3c774d",
     "favicon": "/linkcard-cache/favicons/b1e2f08b306b96db.ico",
     "faviconOrigin": "https://nik.digital/favicon.ico?favicon.ae6989e9.ico",
@@ -1190,7 +1190,7 @@
   "https://www.nber.org/papers/w35117": {
     "title": "Does Employment Slow Cognitive Decline? Evidence from Labor Market Shocks | NBER",
     "description": "Founded in 1920, the NBER is a private, non-profit, non-partisan organization dedicated to conducting economic research and to disseminating research findings among academics, public policy makers, and business professionals.",
-    "image": "/linkcard-cache/images/8bd07506376f662b.jpg",
+    "image": "/linkcard-cache/images/8bd07506376f662b.webp",
     "imageOrigin": "https://www.nber.org/sites/default/files/2022-06/NBER-FB-Share-Tile-1200.jpg",
     "favicon": "/linkcard-cache/favicons/9fcc1d07f8cb15c8.ico",
     "faviconOrigin": "https://www.nber.org/themes/custom/nber/favicon.ico",
@@ -1208,7 +1208,7 @@
   "https://nsokolsky.substack.com/p/how-dating-app-algorithms-likely": {
     "title": "How dating app algorithms (likely) work in 2026",
     "description": "My understanding based off official sources, unofficial commentary, Reddit theories, and first principles thinking.",
-    "image": "/linkcard-cache/images/446f7cb0ad7ccbf6.jpg",
+    "image": "/linkcard-cache/images/446f7cb0ad7ccbf6.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!ETB3!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff5678146-8bc8-49f3-b5be-ab5eafc55f31_1672x941.png",
     "favicon": "/linkcard-cache/favicons/c325c851eaf29d5a.svg",
     "faviconOrigin": "https://substackcdn.com/icons/substack/icon.svg",
@@ -1217,7 +1217,7 @@
   "https://worksinprogress.co/issue/why-japan-has-such-good-railways/": {
     "title": "Why Japan has such good railways - Works in Progress Magazine",
     "description": "Japan's railways are the finest in the world. Other countries can copy its formula.",
-    "image": "/linkcard-cache/images/95164b81d6cbd051.jpg",
+    "image": "/linkcard-cache/images/95164b81d6cbd051.webp",
     "imageOrigin": "https://worksinprogress.co/wip-image/uploads/2026/04/WIP_i23-Share_Cards-japanese-railways.jpg",
     "favicon": "/linkcard-cache/favicons/7908cde02d7ed78d.ico",
     "faviconOrigin": "https://worksinprogress.co/images/favicon.ico",
@@ -1226,7 +1226,7 @@
   "https://patricknathan.substack.com/p/nothing-to-see-here": {
     "title": "Nothing to See Here - by Patrick Nathan",
     "description": "An accidental craft talk about the Midwest",
-    "image": "/linkcard-cache/images/c68cb2b8cada059d.jpg",
+    "image": "/linkcard-cache/images/c68cb2b8cada059d.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!1a7F!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd6b1048d-30b3-435b-aad8-451ed921c9c7_1818x1228.heic",
     "favicon": "/linkcard-cache/favicons/0f9348f8adbece95.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!o9ZK!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff07681ef-bf2f-4c49-b659-f8c4a9a3d553%2Ffavicon-16x16.png",
@@ -1235,7 +1235,7 @@
   "https://citizenlab.ca/research/uncovering-global-telecom-exploitation-by-covert-surveillance-actors/": {
     "title": "Bad Connection: Uncovering Global Telecom Exploitation by Covert Surveillance Actors - The Citizen Lab",
     "description": "Our investigation uncovers two sophisticated telecom surveillance campaigns and, for the first time, links real-world attack traffic to mobile operator signalling infrastructure. The findings expose how suspected commercial surveillance vendors (CSVs) exploit the global telecom interconnect ecosystem, leverage private operator networks, and conduct covert location tracking operations that can persist undetected for years.",
-    "image": "/linkcard-cache/images/7aa292211f5de834.jpg",
+    "image": "/linkcard-cache/images/7aa292211f5de834.webp",
     "imageOrigin": "https://citizenlab.ca/wp-content/uploads/2026/04/1_Bad-Connection-01.jpg",
     "favicon": "/linkcard-cache/favicons/9cca25ad9b50b8df.png",
     "faviconOrigin": "https://citizenlab.ca/wp-content/uploads/2025/10/cropped-Favicon-Large-32x32.png",
@@ -1244,7 +1244,7 @@
   "https://eclecticlight.co/2026/05/02/how-fast-is-a-macos-vm-and-how-small-could-it-be/": {
     "title": "How fast is a macOS VM, and how small could it be? – The Eclectic Light Company",
     "description": "Latest Geekbench performance figures for macOS VMs, and testing of how few cores and how little memory is really needed: could you run a macOS VM usefully on a MacBook Neo?",
-    "image": "/linkcard-cache/images/3424046238238797.png",
+    "image": "/linkcard-cache/images/3424046238238797.webp",
     "imageOrigin": "https://eclecticlight.co/wp-content/uploads/2015/01/cropped-eclecticlightlogo-e1421784280911.png?w=200",
     "favicon": "/linkcard-cache/favicons/f699cffb408423fe.png",
     "faviconOrigin": "https://eclecticlight.co/wp-content/uploads/2015/01/cropped-eclecticlightlogo-e1421784280911.png?w=32",
@@ -1271,7 +1271,7 @@
   "https://margaretstorey.com/blog/2026/02/18/cognitive-debt-revisited/": {
     "title": "What I’m Hearing About Cognitive Debt (So Far)",
     "description": "A week ago, I wrote about how Generative and Agentic AI may be amplifying what I’ve been calling cognitive debt: the accumulated gap between a system’s evolving structure and a team’s shared unders...",
-    "image": "/linkcard-cache/images/650b584d945c9cfd.png",
+    "image": "/linkcard-cache/images/650b584d945c9cfd.webp",
     "imageOrigin": "http://margaretstorey.com/assets/images/ms_logo.png",
     "favicon": "/linkcard-cache/favicons/23b54674af4312fb.ico",
     "faviconOrigin": "https://margaretstorey.com/favicon.ico",
@@ -1280,14 +1280,14 @@
   "https://www.fda.gov/news-events/press-announcements/fda-approves-first-ever-gene-therapy-treatment-genetic-hearing-loss-under-national-priority-voucher": {
     "title": "FDA Approves First-Ever Gene Therapy for Treatment of Genetic Hearing Loss Under National Priority Voucher Program | FDA",
     "description": "The U.S. Food and Drug Administration today approved Otarmeni (lunsotogene parvec-cwha), the first-ever dual adeno-associated virus (AAV) vector-based gene therapy.",
-    "image": "/linkcard-cache/images/7267a8b84dd402d4.png",
+    "image": "/linkcard-cache/images/7267a8b84dd402d4.webp",
     "imageOrigin": "https://www.fda.gov/themes/custom/preview/img/FDA-Social-Graphic.png",
     "favicon": "/linkcard-cache/favicons/90eec20e0da3cfad.ico",
     "faviconOrigin": "https://www.fda.gov/themes/custom/preview/favicon.ico",
     "fetchedAt": "2026-05-06T07:48:32.534Z"
   },
   "https://thereader.mitpress.mit.edu/the-whistleblower-who-uncovered-the-nsas-big-brother-machine/": {
-    "title": "Access Denied",
+    "title": "The Whistleblower Who Uncovered the NSA’s ‘Big Brother Machine’",
     "description": "",
     "image": "",
     "imageOrigin": "",
@@ -1298,7 +1298,7 @@
   "https://nobodyaskedforthis.lol/posts/connected-car/": {
     "title": "The Car That Watches You Back — Nobody Asked for This",
     "description": "How the connected car became an advertising surface. From Stellantis startup pop-ups to GSTV pumps to Gulp Radio aisles, and the consent infrastructure the automobile never developed.",
-    "image": "/linkcard-cache/images/0feab0701608ec7c.jpg",
+    "image": "/linkcard-cache/images/0feab0701608ec7c.webp",
     "imageOrigin": "https://nobodyaskedforthis.lol/_astro/cover.CnDJPfAi_Z2sCHde.jpg",
     "favicon": "/linkcard-cache/favicons/4839755a7da6d4ee.svg",
     "faviconOrigin": "https://nobodyaskedforthis.lol/favicon.svg",
@@ -1307,7 +1307,7 @@
   "https://www.bbc.com/news/articles/cvgzk91leweo": {
     "title": "Smuggling Starlink tech into Iran to beat the internet blackout",
     "description": "Sahand tells the BBC World Service he sends satellite internet terminals into Iran to help show \"the real picture\".",
-    "image": "/linkcard-cache/images/b6b43259935e0b71.jpg",
+    "image": "/linkcard-cache/images/b6b43259935e0b71.webp",
     "imageOrigin": "https://ichef.bbci.co.uk/news/1024/branded_news/8c14/live/20b8b580-44c8-11f1-ac78-2112837ce2aa.jpg",
     "favicon": "/linkcard-cache/favicons/52636c631235d025.png",
     "faviconOrigin": "https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/favicon-32x32.png",
@@ -1318,7 +1318,7 @@
     "description": "",
     "image": "",
     "imageOrigin": "",
-    "favicon": "/linkcard-cache/favicons/c0ffd7710d0d3042.ico",
+    "favicon": "",
     "faviconOrigin": "https://blog.stuffedcow.net/favicon.ico",
     "fetchedAt": "2026-05-06T07:48:32.717Z"
   },
@@ -1343,7 +1343,7 @@
   "https://80000hours.org/problem-profiles/artificial-intelligence/": {
     "title": "Why AI risks are the world’s most pressing problems | 80,000 Hours",
     "description": "AGI could rapidly transform the world, posing existential risks to humanity. Here’s why working on AI risks could be the most important use of your career.",
-    "image": "",
+    "image": "/linkcard-cache/images/793947bdd670a3a8.webp",
     "imageOrigin": "https://80000hours.org/wp-content/uploads/2026/02/Neural_network_-_Midjourney_and_Grok.png",
     "favicon": "/linkcard-cache/favicons/ce5b2eae90835046.ico",
     "faviconOrigin": "https://80000hours.org/favicon.ico",
@@ -1397,7 +1397,7 @@
   "https://www.writingruxandrabio.com/p/extending-womens-fertility-the-last": {
     "title": "Extending women's fertility: the last frontier",
     "description": "Or how to fight the gender wage gap effectively",
-    "image": "/linkcard-cache/images/1125a53e96bae5a1.jpg",
+    "image": "/linkcard-cache/images/1125a53e96bae5a1.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!E_3T!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F19a31ff4-1504-459f-8eeb-3324736af486_1478x1176.png",
     "favicon": "/linkcard-cache/favicons/c2258cee74e586f0.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!mPP0!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa488f4da-16ab-45ee-a1f8-791314c80ee8%2Ffavicon-16x16.png",
@@ -1406,7 +1406,7 @@
   "https://www.not-ship.com/burning-man-moop/": {
     "title": "The map that keeps Burning Man honest",
     "description": "The event's Leave No Trace principle isn't just a promise — it's measured, mapped, and made public.",
-    "image": "/linkcard-cache/images/875bdfe9a63ce478.jpg",
+    "image": "/linkcard-cache/images/875bdfe9a63ce478.webp",
     "imageOrigin": "https://storage.ghost.io/c/f0/60/f060ef3f-d4e0-4af4-9255-1373fbf0a44f/content/images/size/w1200/2026/05/featured-new.jpg",
     "favicon": "/linkcard-cache/favicons/d20220fb08287b1c.png",
     "faviconOrigin": "https://storage.ghost.io/c/f0/60/f060ef3f-d4e0-4af4-9255-1373fbf0a44f/content/images/size/w256h256/2025/07/Artboard-9v@2x-1.png",
@@ -1415,14 +1415,14 @@
   "https://blog.google/innovation-and-ai/technology/developers-tools/multi-token-prediction-gemma-4/": {
     "title": "Multi-token-prediction in Gemma 4",
     "description": "An overview of how Multi-Token Prediction (MTP) drafters are making Gemma 4 models up to 3x faster at inference.",
-    "image": "",
+    "image": "/linkcard-cache/images/1ddd5d28a8cb6306.webp",
     "imageOrigin": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Social_Share_Image_7bOA183.width-1300.png",
     "favicon": "/linkcard-cache/favicons/bef6930700d62e83.ico",
     "faviconOrigin": "https://blog.google/favicon.ico",
     "fetchedAt": "2026-05-16T09:33:13.767Z"
   },
   "https://www.science.org/content/article/not-alive-not-dead-disembodied-human-brains-used-drug-testing": {
-    "title": "Just a moment...",
+    "title": "Not alive, not dead: Disembodied human brains used in drug testing",
     "description": "",
     "image": "",
     "imageOrigin": "",
@@ -1442,7 +1442,7 @@
   "https://samkriss.substack.com/p/if-you-let-ai-do-your-writing-i-will": {
     "title": "If you let AI do your writing, I will come to your house and kill you",
     "description": "Did you think I wouldn’t be able to tell? I can tell.",
-    "image": "/linkcard-cache/images/dcf10f3370d41b62.jpg",
+    "image": "/linkcard-cache/images/dcf10f3370d41b62.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!T9HI!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa4850192-6d97-4046-b900-aeeb6643ecdd_1788x1481.jpeg",
     "favicon": "/linkcard-cache/favicons/948dcfdc463188b5.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!PFkY!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F53cf7d04-ae95-43b9-8c0c-7a4a290c872b%2Ffavicon-16x16.png",
@@ -1451,7 +1451,7 @@
   "https://www.worksinprogress.news/p/pancreatic-cancer-just-met-its-match": {
     "title": "Pancreatic cancer just met its match",
     "description": "A disease that was once a death sentence is increasingly treatable",
-    "image": "/linkcard-cache/images/247e47a161a1ad05.jpg",
+    "image": "/linkcard-cache/images/247e47a161a1ad05.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!g0vJ!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F550d5195-91fd-4de4-8728-2ef983781ba9_2916x1764.png",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -1460,7 +1460,7 @@
   "https://www.goodfire.ai/research/a-geometric-calculator": {
     "title": "A Geometric Calculator Inside a Neural Network",
     "description": "We found a neural mechanism that operates over manifolds: a general-purpose addition module inside Llama 3.1 8B which manipulates circular representations of numbers.",
-    "image": "/linkcard-cache/images/2709d4ae4a047514.png",
+    "image": "/linkcard-cache/images/2709d4ae4a047514.webp",
     "imageOrigin": "https://cdn.prod.website-files.com/67b4608695ee3b31a669d3a9/67f8223b7a5017e5e1e983ac_opengraph.png",
     "favicon": "/linkcard-cache/favicons/603fa50ead9027ff.png",
     "faviconOrigin": "https://www.goodfire.ai/favicon.ico",
@@ -1469,7 +1469,7 @@
   "https://www.bbc.com/future/article/20260515-the-1950s-blunder-which-causes-mass-hay-fever-in-japan": {
     "title": "Japan is gripped by mass allergies. A 1950s project is to blame",
     "description": "A decision made 70 years ago to reforest vast swathes of Japan with just two kinds of tree has come back to haunt the country.",
-    "image": "/linkcard-cache/images/e9add38b237c6172.jpg",
+    "image": "/linkcard-cache/images/e9add38b237c6172.webp",
     "imageOrigin": "https://ychef.files.bbci.co.uk/624x351/p0nly7ch.jpg",
     "favicon": "/linkcard-cache/favicons/d28cd65c7e8e9326.png",
     "faviconOrigin": "https://static.files.bbci.co.uk/bbcdotcom/web/20260622-112318-8580374aad-web-3.11.0-5/favicon-32x32.png",
@@ -1478,7 +1478,7 @@
   "https://wilreidie.substack.com/p/a-right-to-roam": {
     "title": "A Right to Roam - by Wil Reidie - A Winter Book",
     "description": "Notes from a new home in the woods",
-    "image": "/linkcard-cache/images/add129ec009d15bb.jpg",
+    "image": "/linkcard-cache/images/add129ec009d15bb.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!cNEM!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0eb5d866-537b-4610-b8d0-3e2cc3dce655_4000x3000.jpeg",
     "favicon": "/linkcard-cache/favicons/23e57a293e65bf25.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!o6wQ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe41cd249-3166-4215-90ac-6f6032b597ee%2Ffavicon-16x16.png",
@@ -1487,7 +1487,7 @@
   "https://www.worksinprogress.news/p/how-asml-took-over-the-world": {
     "title": "How ASML took over the world",
     "description": "The strange path to global monopoly",
-    "image": "/linkcard-cache/images/c040c676be02706a.jpg",
+    "image": "/linkcard-cache/images/c040c676be02706a.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!6IMC!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2702d04e-ecfe-495d-955e-039e7aaca872_3200x1679.webp",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -1496,7 +1496,7 @@
   "https://github.blog/news-insights/policy-news-and-insights/why-age-assurance-laws-matter-for-developers/": {
     "title": "Why age assurance laws matter for developers - The GitHub Blog",
     "description": "Youth safety requirements are moving down the tech stack to operating systems and app stores—raising new questions for open source developers.",
-    "image": "",
+    "image": "/linkcard-cache/images/7b6f3f5bb4a4d9d0.webp",
     "imageOrigin": "https://github.blog/wp-content/uploads/2026/01/4ba0cd42388a255e04c78e5143548f22e577d68e0f15f68e6a3c76c18b927981-1920x1080-1.png",
     "favicon": "/linkcard-cache/favicons/0ef5dcc01be869a1.ico",
     "faviconOrigin": "https://github.githubassets.com/favicon.ico",
@@ -1505,7 +1505,7 @@
   "https://www.worksinprogress.news/p/the-mystery-of-inheritance": {
     "title": "How we learned what genes are made of",
     "description": "In the 1940s, scientists made a discovery now fundamental to biology: genes are encoded in DNA. The story involves bacteria, dead mice, and a kitchen cream separator.",
-    "image": "/linkcard-cache/images/72e0ee606afaf268.jpg",
+    "image": "/linkcard-cache/images/72e0ee606afaf268.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!d6bL!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F43f9666f-d8db-442b-9647-8b6eef2b438d_2640x1588.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -1514,7 +1514,7 @@
   "https://www.henrikkarlsson.xyz/p/love-and-change": {
     "title": "Love is to be invested in someone’s continual expansion",
     "description": "This is one of the joys and challenges of love: the more skillfully you love someone, the more held, encouraged, and accepted they feel, the more they change.",
-    "image": "/linkcard-cache/images/fb0ce65de83cc811.jpg",
+    "image": "/linkcard-cache/images/fb0ce65de83cc811.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!1UBl!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd655002b-2f56-404c-9149-8d5dc26f0d40_1533x2000.jpeg",
     "favicon": "/linkcard-cache/favicons/73f2834c7b4f99fd.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!NLOm!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F212e611c-82bd-4622-a8dc-5cbd2695c8a2%2Ffavicon-16x16.png",
@@ -1523,7 +1523,7 @@
   "https://lr0.org/blog/p/arabic/": {
     "title": "An interactive introduction to the terrific experience of rendering Arabic typography and its technical debt | La Vita Nouva",
     "description": "Once upon a time, a frontend ticket landed on my queue which was not properly mine, but the only other Arabic reader on the team was on leave. It went roughly as follows; a block of mixed-content Arabic prose on the …",
-    "image": "/linkcard-cache/images/437484ba7b68fb97.jpg",
+    "image": "/linkcard-cache/images/437484ba7b68fb97.webp",
     "imageOrigin": "https://lr0.org/i/arabic-met-folio.jpg",
     "favicon": "/linkcard-cache/favicons/0596d084944f0a18.ico",
     "faviconOrigin": "https://lr0.org/favicon.ico",
@@ -1532,7 +1532,7 @@
   "https://desfontain.es/blog/banning-noise.html": {
     "title": "Banning noise will be a disaster for statistical data products - Ted is writing things",
     "description": "Sadly, taking away valuable disclosure avoidance tools doesn't make fundamental trade-offs go away.",
-    "image": "/linkcard-cache/images/00de8f3e09636149.png",
+    "image": "/linkcard-cache/images/00de8f3e09636149.webp",
     "imageOrigin": "https://desfontain.es/blog/images/banning-noise.png",
     "favicon": "/linkcard-cache/favicons/1a96dd95103c6ced.ico",
     "faviconOrigin": "https://desfontain.es/favicon.ico",
@@ -1541,7 +1541,7 @@
   "https://newsletter.semianalysis.com/p/chinas-unitree-will-dominate-global?publication_id=6349492&post_id=199486639&triggerShare=true&isFreemail=true&r=z7e9j&triedRedirect=true": {
     "title": "How China's Unitree Will Dominate Global Robotics",
     "description": "The Fastest Iteration Cycle In Next-Gen Robotics Should See Unprecedented Acceleration",
-    "image": "/linkcard-cache/images/e1186f2adbcd6cc9.jpg",
+    "image": "/linkcard-cache/images/e1186f2adbcd6cc9.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!MVvu!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F900ea090-420b-45d2-9d4f-2706e614ab42_1672x941.png",
     "favicon": "/linkcard-cache/favicons/9c67e5a34e3a9d8e.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!K1nI!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Feb70a504-d9fb-4de3-a88e-22d9e1c39181%2Ffavicon-16x16.png",
@@ -1550,7 +1550,7 @@
   "https://www.seangoedecke.com/doing-nothing-at-work/": {
     "title": "Doing nothing at work",
     "description": "",
-    "image": "/linkcard-cache/images/841159fc784b870f.jpg",
+    "image": "/linkcard-cache/images/841159fc784b870f.webp",
     "imageOrigin": "https://www.seangoedecke.com/og-image.jpg",
     "favicon": "/linkcard-cache/favicons/d224186c7831ff34.png",
     "faviconOrigin": "https://www.seangoedecke.com/favicon-32x32.png?v=ac7bb3aa286bd21c42741d9c9aa60cb7",
@@ -1559,16 +1559,16 @@
   "https://www.selc.org/news/xai-built-an-illegal-power-plant-to-power-its-data-center/": {
     "title": "xAI built an illegal power plant to power its data center - Southern Environmental Law Center",
     "description": "",
-    "image": "/linkcard-cache/images/ed6f89b794078478.jpg",
+    "image": "/linkcard-cache/images/ed6f89b794078478.webp",
     "imageOrigin": "https://www.selc.org/wp-content/uploads/2026/02/010_xAI-102531-700x467.jpeg",
-    "favicon": "/linkcard-cache/favicons/d66fe5af7b17c590.ico",
+    "favicon": "",
     "faviconOrigin": "https://www.selc.org/favicon.ico",
     "fetchedAt": "2026-06-29T04:40:00.668Z"
   },
   "https://worksinprogress.co/issue/albertas-war-on-rats/": {
     "title": "How Alberta eradicated rats - Works in Progress Magazine",
     "description": "Rats have conquered nearly every place on earth where humans live. Only Alberta soldiers on.",
-    "image": "/linkcard-cache/images/2c484bdc1c68a2fc.jpg",
+    "image": "/linkcard-cache/images/2c484bdc1c68a2fc.webp",
     "imageOrigin": "https://worksinprogress.co/wip-image/uploads/2026/06/alberta-rats-share-card-.jpg",
     "favicon": "/linkcard-cache/favicons/7908cde02d7ed78d.ico",
     "faviconOrigin": "https://worksinprogress.co/images/favicon.ico",
@@ -1577,7 +1577,7 @@
   "https://cognition.ai/blog/frontier-code": {
     "title": "Introducing FrontierCode | Cognition",
     "description": "Today’s coding benchmarks have established that models can write correct code, but the question we should really be asking is: can models actually write good code?",
-    "image": "/linkcard-cache/images/166bc6f6641587a7.jpg",
+    "image": "/linkcard-cache/images/166bc6f6641587a7.webp",
     "imageOrigin": "https://cognition.com/images/frontier-code/evals-blog-1.jpg",
     "favicon": "/linkcard-cache/favicons/a88418862913aa8a.svg",
     "faviconOrigin": "https://cognition.ai/icon.svg?icon.02p1cu6k7~r2~.svg?dpl=dpl_2jgR4BS6jMZFcqusriQMuhrHcV9f",
@@ -1611,7 +1611,7 @@
     "fetchedAt": "2026-06-29T04:40:01.458Z"
   },
   "https://www.science.org/content/blog-post/methyl-methacrylate-tank": {
-    "title": "Just a moment...",
+    "title": "That Methyl Methacrylate Tank",
     "description": "",
     "image": "",
     "imageOrigin": "",
@@ -1622,7 +1622,7 @@
   "https://www.worksinprogress.news/p/how-the-squamish-struck-gold-in-vancouver?publication_id=90387&post_id=201279539&triggerShare=true&isFreemail=true&r=z7e9j&triedRedirect=true": {
     "title": "How the Squamish built Senakw",
     "description": "Just beyond central Vancouver, the Squamish Nation is building one of the most ambitious and unusual housing developments in the world, and getting rich in the process. How they did it has lessons for",
-    "image": "/linkcard-cache/images/d6b8dd9e0113735c.jpg",
+    "image": "/linkcard-cache/images/d6b8dd9e0113735c.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!vblJ!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F329f0b93-5c09-40fe-8b35-ec72f380af6c_2640x1760.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -1658,7 +1658,7 @@
   "https://opensourceaimustwin.com/?share=v2": {
     "title": "Opensource AI Must Win",
     "description": "Civilizational intelligence infrastructure must remain free to study, build, deploy, and run, not rented from closed institutions.",
-    "image": "/linkcard-cache/images/75b26277144aff3a.png",
+    "image": "/linkcard-cache/images/75b26277144aff3a.webp",
     "imageOrigin": "https://opensourceaimustwin.com/og-image.png",
     "favicon": "/linkcard-cache/favicons/d2ce768a561a550e.ico",
     "faviconOrigin": "https://opensourceaimustwin.com/favicon.ico",
@@ -1667,7 +1667,7 @@
   "https://tonsky.me/blog/every-frame-perfect/": {
     "title": "Every Frame Perfect @ tonsky.me",
     "description": "How imprecise UI animations erode trust in product",
-    "image": "/linkcard-cache/images/9598a4863721543c.png",
+    "image": "/linkcard-cache/images/9598a4863721543c.webp",
     "imageOrigin": "https://dynogee.com/gen?id=24m2qx9uethuw6p&title=Every+Frame+Perfect",
     "favicon": "/linkcard-cache/favicons/d68a92ad34dcc6ef.png",
     "faviconOrigin": "https://tonsky.me/i/favicon.png?t=1782676429",
@@ -1676,7 +1676,7 @@
   "https://vorpus.github.io/performativeUI/#/": {
     "title": "performative-ui | AI-native React Components",
     "description": "Components that signal how oversubscribed your funding round is.",
-    "image": "/linkcard-cache/images/95afea3fc9ac8055.png",
+    "image": "/linkcard-cache/images/95afea3fc9ac8055.webp",
     "imageOrigin": "https://performative-ui.cncl.co/og.png",
     "favicon": "/linkcard-cache/favicons/6a0d833a6cc9b067.svg",
     "faviconOrigin": "https://vorpus.github.io/performativeUI/assets/favicon-B8IrIBAN.svg",
@@ -1685,7 +1685,7 @@
   "https://www.lesswrong.com/posts/vzHtHHBJoKATi5SeK/empowerment-corrigibility-etc-are-simple-abstractions-of-a": {
     "title": "Empowerment, corrigibility, etc. are simple abstractions (of a messed-up ontology) — LessWrong",
     "description": "Tl;dr: Alignment is often conceptualized as AIs helping humans achieve their goals: AIs that increase people’s agency and empowerment; AIs that are helpful, corrigible, and/or obedient; AIs that avoid manipulating people. But that last one—manipulation—points to a challenge for all these desiderata: a human’s goals are themselves under-determined and manipulable, and it’s awfully hard to pin down a principled distinction between changing people’s goals in a good way (“providing counsel”, “providing information”, “sharing ideas”) versus a bad way (“manipulating”, “brainwashing”) …",
-    "image": "",
+    "image": "/linkcard-cache/images/01ac7b2ace92ed8e.webp",
     "imageOrigin": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_fill,ar_1.91,g_auto/SocialPreview/c0yjbqinaomitct5itxi",
     "favicon": "/linkcard-cache/favicons/5a0047dc3b9557a5.ico",
     "faviconOrigin": "https://res.cloudinary.com/lesswrong-2-0/image/upload/v1497915096/favicon_lncumn.ico",
@@ -1694,7 +1694,7 @@
   "https://www.noemamag.com/making-food-out-of-thin-air/": {
     "title": "Is Bacteria The Future Of Farming?",
     "description": "On the outskirts of Helsinki, a pioneering factory is harvesting natural, scalable proteins without the need for fair weather or animals.",
-    "image": "",
+    "image": "/linkcard-cache/images/b2277b90de74ad5a.webp",
     "imageOrigin": "https://noemamag.imgix.net/2024/08/Noemamag_x_Jim_Linear_300dpi_Solein_artwork_02.png?fit=crop&fm=png&h=628&ixlib=php-3.3.1&w=1200&wpsize=noema-social-facebook&s=909350c554cee0e86db464e1edc3743e",
     "favicon": "/linkcard-cache/favicons/9d5be74f77a7af77.png",
     "faviconOrigin": "https://www.noemamag.com/wp-content/uploads/2020/06/cropped-ms-icon-310x310-1-32x32.png",
@@ -1703,7 +1703,7 @@
   "https://www.copetti.org/writings/consoles/playstation/": {
     "title": "PlayStation Architecture | A Practical Analysis",
     "description": "An in-depth analysis that explains how this console works internally",
-    "image": "/linkcard-cache/images/58a60fa2dc2d0da3.jpg",
+    "image": "/linkcard-cache/images/58a60fa2dc2d0da3.webp",
     "imageOrigin": "https://www.copetti.org/images/consoles/covers_top/playstation_hu_db0648b76d4ceb7d.6e4cc84c331c1d3d518938b7de839a58.jpg",
     "favicon": "/linkcard-cache/favicons/a7f17c4eb0b53372.ico",
     "faviconOrigin": "https://www.copetti.org/favicon.ico",
@@ -1721,7 +1721,7 @@
   "https://unsung.aresluna.org/a-few-interesting-modern-pixel-fonts/": {
     "title": "A few interesting modern pixel fonts – Unsung",
     "description": "A blog about software craft and quality",
-    "image": "/linkcard-cache/images/77cd805cd0da8c6c.png",
+    "image": "/linkcard-cache/images/77cd805cd0da8c6c.webp",
     "imageOrigin": "https://unsung.aresluna.org/_media/a-few-interesting-modern-pixel-fonts/ogimage.png",
     "favicon": "/linkcard-cache/favicons/5b685d3d62e3797f.png",
     "faviconOrigin": "https://unsung.aresluna.org/a-few-interesting-modern-pixel-fonts/_unsung/favicon.png",
@@ -1730,7 +1730,7 @@
   "https://montanaskeptic.substack.com/p/the-spacex-ipo-will-be-the-theft": {
     "title": "The SpaceX IPO Will Be the Theft of the Century",
     "description": "An S-1 full of fantasies, insiders who will pocket millions, index companies that have changed the rules: it's all a recipe for regular people to have their pockets picked.",
-    "image": "/linkcard-cache/images/edf75740377c9528.jpg",
+    "image": "/linkcard-cache/images/edf75740377c9528.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!mFfl!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8006de60-0b5e-44eb-9055-b499c1382113_1284x1856.png",
     "favicon": "/linkcard-cache/favicons/ebcc4e6be84e08b1.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!GjiA!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff7fd2165-0443-4376-a2ac-8af2809fc309%2Ffavicon-16x16.png",
@@ -1748,7 +1748,7 @@
   "https://www.youtube.com/watch?v=U_6HxPkrgcg": {
     "title": "Remaking BBC test cards to teach you video processing - YouTube",
     "description": "What happens when my probably neurospicy mind watches too much @mattstvbarn? I spend way too much time studying and restoring test cards, and use them to exp...",
-    "image": "/linkcard-cache/images/3c31e43c7b17c876.jpg",
+    "image": "/linkcard-cache/images/3c31e43c7b17c876.webp",
     "imageOrigin": "https://i.ytimg.com/vi/U_6HxPkrgcg/maxresdefault.jpg",
     "favicon": "/linkcard-cache/favicons/a20bdfd5effa7f04.png",
     "faviconOrigin": "https://www.youtube.com/s/desktop/6740ecb6/img/favicon_32x32.png",
@@ -1766,7 +1766,7 @@
   "https://www.404media.co/demand-is-booming-for-ursa-ag-new-no-tech-repairable-tractor/": {
     "title": "Demand Is Booming for New No Tech, Repairable Tractor",
     "description": "\"There is consumer pressure to back away from technology that is unnecessary to perform everyday tasks.\"",
-    "image": "",
+    "image": "/linkcard-cache/images/31f1caa62f8d9975.webp",
     "imageOrigin": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/size/w1200/2026/06/CleanShot-2026-06-03-at-11.06.42@2x.png",
     "favicon": "/linkcard-cache/favicons/078755f5647c8513.png",
     "faviconOrigin": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/size/w256h256/format/png/2023/08/favicon-3.svg",
@@ -1775,7 +1775,7 @@
   "https://martinalderson.com/posts/xais-new-rental-business/": {
     "title": "xAI is looking more like a datacentre REIT than a frontier lab - Martin Alderson",
     "description": "xAI is renting huge amounts of GPU capacity to Anthropic and Google. Financial engineering ahead of the SpaceX IPO, a real compute shortage, or a genuine datacentre advantage? Probably all three.",
-    "image": "/linkcard-cache/images/2f7419bbd071a9f2.png",
+    "image": "/linkcard-cache/images/2f7419bbd071a9f2.webp",
     "imageOrigin": "https://martinalderson.com/img/og/xai-is-looking-more-like-a-datacentre-reit-than-a-frontier-lab.png",
     "favicon": "/linkcard-cache/favicons/1eece2a4a9d76d6b.png",
     "faviconOrigin": "https://martinalderson.com/favicon-32x32.png",
@@ -1784,7 +1784,7 @@
   "https://www.patreon.com/DanyBittel/posts/printing-splats-161333338": {
     "title": "Printing Gaussian Splats | Patreon",
     "description": "A while ago Teng Xu from crysta.ai contacted me and offered to print one of my insects as a present. Ever since I'm fascinated by the proces",
-    "image": "",
+    "image": "/linkcard-cache/images/b7ff35068b1d487f.webp",
     "imageOrigin": "https://www.patreon.com/meta-image/post/161333338",
     "favicon": "/linkcard-cache/favicons/31713d37401d6084.svg",
     "faviconOrigin": "https://c5.patreon.com/external/favicon/rebrand/favicon.svg?v=af5597c2ef",
@@ -1793,7 +1793,7 @@
   "https://www.newyorker.com/culture/the-weekend-essay/what-jack-kerouac-left-behind": {
     "title": "What Jack Kerouac Left Behind | The New Yorker",
     "description": "Joyce Johnson writes about her affair with Jack Kerouac, whom she met on a blind date in New York before he published “On the Road.”",
-    "image": "/linkcard-cache/images/d5ec9ba6167d4db8.jpg",
+    "image": "/linkcard-cache/images/d5ec9ba6167d4db8.webp",
     "imageOrigin": "https://media.newyorker.com/photos/6a0f7eb50970a2f74e6dcec1/16:9/w_1280,c_limit/Johnson_WhatGetsKept_shutterstock_editorial_15988926hi.jpg",
     "favicon": "/linkcard-cache/favicons/6d40cd07eaf82288.ico",
     "faviconOrigin": "https://www.newyorker.com/verso/static/thenewyorker-us/assets/favicon.ico",
@@ -1811,14 +1811,14 @@
   "https://cerebras.ai/blog/100x-defect-tolerance-how-cerebras-solved-the-yield-problem": {
     "title": "100x Defect Tolerance: How Cerebras Solved the Yield Problem - Cerebras",
     "description": "Cerebras is the go-to platform for fast and effortless AI training. Learn more at cerebras.ai.",
-    "image": "/linkcard-cache/images/f9c4e4a0a887ed26.png",
-    "imageOrigin": "https://cdn.sanity.io/images/e4qjo92p/production/0aa1f017d6130b0f0c9a2b95d085dbbc0c8407dd-2146x1144.png?rect=0,9,2146,1127&amp;w=1200&amp;h=630&amp;fit=max&amp;auto=format",
+    "image": "/linkcard-cache/images/f9c4e4a0a887ed26.webp",
+    "imageOrigin": "https://cdn.sanity.io/images/e4qjo92p/production/0aa1f017d6130b0f0c9a2b95d085dbbc0c8407dd-2146x1144.png?rect=0,9,2146,1127&w=1200&h=630&fit=max&auto=format",
     "favicon": "/linkcard-cache/favicons/09b22ca1a8d8b071.png",
-    "faviconOrigin": "https://cdn.sanity.io/images/e4qjo92p/production/e7a55ae5ab7e2c4fdfd4e66a51f628d1f2f44207-967x967.png?w=512&amp;h=512&amp;fit=max&amp;auto=format",
+    "faviconOrigin": "https://cdn.sanity.io/images/e4qjo92p/production/e7a55ae5ab7e2c4fdfd4e66a51f628d1f2f44207-967x967.png?w=512&h=512&fit=max&auto=format",
     "fetchedAt": "2026-06-29T04:53:24.326Z"
   },
   "https://www.science.org/content/blog-post/what-s-happening-inside-nih": {
-    "title": "Just a moment...",
+    "title": "What’s Happening Inside NIH",
     "description": "",
     "image": "",
     "imageOrigin": "",
@@ -1829,7 +1829,7 @@
   "https://arxiv.org/abs/2501.19393": {
     "title": "[2501.19393] s1: Simple test-time scaling",
     "description": "Abstract page for arXiv paper 2501.19393: s1: Simple test-time scaling",
-    "image": "/linkcard-cache/images/12d01bd52f6047c4.png",
+    "image": "/linkcard-cache/images/12d01bd52f6047c4.webp",
     "imageOrigin": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
     "favicon": "/linkcard-cache/favicons/b603f0a2ba8d7e32.png",
     "faviconOrigin": "https://arxiv.org/static/browse/0.3.4/images/icons/favicon-32x32.png",
@@ -1838,7 +1838,7 @@
   "https://www.youtube.com/watch?v=uB0gr7Fh6lY": {
     "title": "We Hacked Flock Safety Cameras in under 30 Seconds. 🫥 - YouTube",
     "description": "Go to https://ground.news/benn for a better way to stay informed. Subscribe for 40% off unlimited access to world-wide coverage through my link. ⬇️ Epic amou...",
-    "image": "/linkcard-cache/images/f765ccee3669b807.jpg",
+    "image": "/linkcard-cache/images/f765ccee3669b807.webp",
     "imageOrigin": "https://i.ytimg.com/vi/uB0gr7Fh6lY/maxresdefault.jpg",
     "favicon": "/linkcard-cache/favicons/a20bdfd5effa7f04.png",
     "faviconOrigin": "https://www.youtube.com/s/desktop/6740ecb6/img/favicon_32x32.png",
@@ -1847,7 +1847,7 @@
   "https://github.com/minjunminji/minecraftCVcontroller": {
     "title": "GitHub - minjunminji/minecraftCVcontroller: gesture-controlled Minecraft using your webcam and OpenCV · GitHub",
     "description": "gesture-controlled Minecraft using your webcam and OpenCV - minjunminji/minecraftCVcontroller",
-    "image": "/linkcard-cache/images/ae044f3f9051c132.png",
+    "image": "/linkcard-cache/images/ae044f3f9051c132.webp",
     "imageOrigin": "https://opengraph.githubassets.com/a4de8db44fb1e3aff8f0d1ed9c715373435d29ac0476bdf812add8da5897604d/minjunminji/minecraftCVcontroller",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -1856,7 +1856,7 @@
   "https://blog.andymasley.com/p/contra-benn-jordan-data-center-and": {
     "title": "Contra Benn Jordan, data center (and all) sub-audible infrasound issues are fake",
     "description": "One of the most popular videos made about data centers ever is a complete moment-by-moment disaster",
-    "image": "/linkcard-cache/images/6ddd80143e146ea2.jpg",
+    "image": "/linkcard-cache/images/6ddd80143e146ea2.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!yVLq!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2786a35d-8f7e-46e7-9bcd-de8718fa7a7b_1816x862.png",
     "favicon": "/linkcard-cache/favicons/a66240e1da8616a1.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!TP1W!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F898d46aa-22b1-42a5-b125-5624138e3afa%2Ffavicon-16x16.png",
@@ -1865,7 +1865,7 @@
   "https://poiesic.com/posts/pattern-recognition/": {
     "title": "Pattern Recognition | Poiesic Systems",
     "description": "Technical writing on AI, software development, and creative computing",
-    "image": "/linkcard-cache/images/f65d5ab1dfb189d7.png",
+    "image": "/linkcard-cache/images/f65d5ab1dfb189d7.webp",
     "imageOrigin": "https://poiesic.com/images/default-og.png",
     "favicon": "",
     "faviconOrigin": "https://poiesic.com/favicon.ico",
@@ -1883,7 +1883,7 @@
   "https://aside.com/pricing": {
     "title": "Aside | Pricing",
     "description": "Start using Aside for free, then upgrade for longer research, more credits, and unlimited routines.",
-    "image": "/linkcard-cache/images/1066d9787d7d85f2.png",
+    "image": "/linkcard-cache/images/1066d9787d7d85f2.webp",
     "imageOrigin": "https://aside.com/opengraph-image.png?opengraph-image.22u2ka3hybz6_.png?dpl=dpl_EPdHhDRqS9G3zFEiqNm9KX7UUzxw",
     "favicon": "/linkcard-cache/favicons/96b519b998f37a39.ico",
     "faviconOrigin": "https://aside.com/favicon.ico?favicon.09i0cb8mnrb9p.ico?dpl=dpl_EPdHhDRqS9G3zFEiqNm9KX7UUzxw",
@@ -1892,7 +1892,7 @@
   "https://substack.magazinenongrata.com/p/how-i-learned-to-read-again": {
     "title": "How I Learned to Read Again",
     "description": "On the journey from books to screens and back",
-    "image": "/linkcard-cache/images/dff7389292b84cf2.jpg",
+    "image": "/linkcard-cache/images/dff7389292b84cf2.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!3AdV!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F23985988-01ea-4d7b-a4f5-446c2a4f0a0b_1600x900.jpeg",
     "favicon": "/linkcard-cache/favicons/e1bcc4ed0df9c0b4.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!v2HW!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcd00087a-c46d-433f-bbe4-2bb1dcbad7bf%2Ffavicon-16x16.png",
@@ -1901,7 +1901,7 @@
   "https://www.interconnects.ai/p/6-months-to-live-for-open-models": {
     "title": "6 months to live for open models - by Nathan Lambert",
     "description": "The most serious test to date of open source AI’s viability is happening right now.",
-    "image": "/linkcard-cache/images/ac3302f001d92cc1.jpg",
+    "image": "/linkcard-cache/images/ac3302f001d92cc1.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!UW3o!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2e40ce14-a532-4db6-a855-caee778250f7_3182x1790.png",
     "favicon": "/linkcard-cache/favicons/c4985c1a53773c84.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!SuGJ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6f0da424-dc5e-43bf-ae0d-56b947e43c23%2Ffavicon-16x16.png",
@@ -1910,7 +1910,7 @@
   "https://ai-2040.com/?choices=plan-a-root#playbook-public-pov": {
     "title": "AI 2040: Plan A",
     "description": "A detailed forecast and recommendation for how the US, China and the rest of the world should navigate superintelligence.",
-    "image": "/linkcard-cache/images/43e9214217cf57e8.png",
+    "image": "/linkcard-cache/images/43e9214217cf57e8.webp",
     "imageOrigin": "https://ai-2040.com/opengraph-choose-a-path.png",
     "favicon": "/linkcard-cache/favicons/5af3eb33a4bd1090.png",
     "faviconOrigin": "https://ai-2040.com/favicon.png",
@@ -1919,7 +1919,7 @@
   "https://stratechery.com/2026/anthropics-safety-superpower/": {
     "title": "Anthropic’s Safety Superpower – Stratechery by Ben Thompson",
     "description": "Anthropic’s belief in its own commitment to safety gives the company license to aggressively favor its business and even challenge the U.S. government.",
-    "image": "/linkcard-cache/images/f6a8729439346f3a.jpg",
+    "image": "/linkcard-cache/images/f6a8729439346f3a.webp",
     "imageOrigin": "http://img.youtube.com/vi/kXBvJRcPMkA/0.jpg",
     "favicon": "/linkcard-cache/favicons/763dfeabfb0becb3.png",
     "faviconOrigin": "https://i0.wp.com/stratechery.com/wp-content/uploads/2018/03/cropped-android-chrome-512x512-1.png?fit=32%2C32&#038;ssl=1",
@@ -1928,14 +1928,14 @@
   "https://harpers.org/archive/2008/02/staying-awake/": {
     "title": "Staying Awake, by Ursula K. Le Guin",
     "description": "Notes on the alleged decline of reading",
-    "image": "/linkcard-cache/images/5822e3183b9e78de.jpg",
+    "image": "/linkcard-cache/images/5822e3183b9e78de.webp",
     "imageOrigin": "https://wp.harpers.org/wp-content/uploads/2023/06/harpers-d-1500x500-1.jpeg",
     "favicon": "/linkcard-cache/favicons/be7604ff247dd35c.png",
     "faviconOrigin": "https://wp.harpers.org/wp-content/themes/timber/assets/img/favicon-192x192.png",
     "fetchedAt": "2026-08-13T09:56:09.309Z"
   },
   "https://www.science.org/content/article/exclusive-death-girl-chinese-gene-editing-trial-was-never-made-public": {
-    "title": "Just a moment...",
+    "title": "Death of a girl in a Chinese gene-editing trial was never made public",
     "description": "",
     "image": "",
     "imageOrigin": "",
@@ -1964,7 +1964,7 @@
   "https://www.emergingtrajectories.com/lh/commodification-and-circularity/": {
     "title": "Commodification of Intelligence: Good, Bad, and Ugly Circular AI Deals",
     "description": "Circular AI deals aren't just bubble behavior: they mirror how commodity industries finance capital-intensive infrastructure. When circular deals are healthy — and when they hide risk.",
-    "image": "/linkcard-cache/images/0c241490cb8d21ea.png",
+    "image": "/linkcard-cache/images/0c241490cb8d21ea.webp",
     "imageOrigin": "https://www.emergingtrajectories.com/assets/677d5ee3d185dd5dede0a75e/67a0d0ade0b78706efd6a5d8_heropink.png",
     "favicon": "/linkcard-cache/favicons/26ba866e16ed5f21.png",
     "faviconOrigin": "https://www.emergingtrajectories.com/favicon.ico",
@@ -1982,7 +1982,7 @@
   "https://www.nationalsecurity.ai/chapter/deterrence-with-mutual-assured-ai-malfunction-maim": {
     "title": "Deterrence with Mutual Assured AI Malfunction (MAIM) — Chapter 4 of Superintelligence Strategy",
     "description": "Chapter 4: Deterrence with Mutual Assured AI Malfunction (MAIM).  Rapid advances in AI are beginning to reshape national security. Destabilizing AI developments could rupture the balance of power and raise the odds of great-power conflict, while widespread proliferation of capable AI hackers and virologists would lower barriers for rogue actors to cause catastrophe.",
-    "image": "/linkcard-cache/images/1730ecb3a9ec8022.jpg",
+    "image": "/linkcard-cache/images/1730ecb3a9ec8022.webp",
     "imageOrigin": "https://cdn.prod.website-files.com/6747c60014d14fc1cba63bde/67c799d57c4077bbc6ac371c_Superintelligence%20Strategy%20Meta%20Card.jpg",
     "favicon": "/linkcard-cache/favicons/f7bee853ffca0ebe.png",
     "faviconOrigin": "https://www.nationalsecurity.ai/favicon.ico",
@@ -1991,7 +1991,7 @@
   "https://john.fun/elevators": {
     "title": "Elevators",
     "description": "How elevators push your buttons",
-    "image": "",
+    "image": "/linkcard-cache/images/eb716038fa9a9941.webp",
     "imageOrigin": "https://john.fun/metadata/elevator/twitter-card.png",
     "favicon": "/linkcard-cache/favicons/fe2ba742c9fd3554.ico",
     "faviconOrigin": "https://john.fun/favicon.ico?favicon.9d00b49f.ico",
@@ -2000,7 +2000,7 @@
   "https://huggingface.co/datasets/faitholopade/aiact-openrag": {
     "title": "faitholopade/aiact-openrag · Datasets at Hugging Face",
     "description": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-    "image": "/linkcard-cache/images/91c8903abda7605d.png",
+    "image": "/linkcard-cache/images/91c8903abda7605d.webp",
     "imageOrigin": "https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/faitholopade/aiact-openrag.png",
     "favicon": "/linkcard-cache/favicons/a1860f0dde435e73.ico",
     "faviconOrigin": "https://huggingface.co/favicon.ico",
@@ -2045,7 +2045,7 @@
   "https://github.com/settings/education/benefits?locale=en-US": {
     "title": "Sign in to GitHub · GitHub",
     "description": "GitHub is where people build software. More than 150 million people use GitHub to discover, fork, and contribute to over 420 million projects.",
-    "image": "/linkcard-cache/images/30253ca2718bd868.png",
+    "image": "/linkcard-cache/images/30253ca2718bd868.webp",
     "imageOrigin": "https://github.githubassets.com/assets/github-logo-55c5b9a1fe52.png",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -2063,16 +2063,16 @@
   "https://www.harborframework.com/docs/datasets": {
     "title": "Datasets",
     "description": "Running a dataset",
-    "image": "/linkcard-cache/images/f10df8ec5989eb51.png",
+    "image": "/linkcard-cache/images/f10df8ec5989eb51.webp",
     "imageOrigin": "https://harborframework.com/og/docs/datasets/image.png",
     "favicon": "/linkcard-cache/favicons/e286e9a902ae0b01.ico",
     "faviconOrigin": "https://www.harborframework.com/favicon.ico",
     "fetchedAt": "2026-08-13T09:56:12.506Z"
   },
   "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/distillation": {
-    "title": "404  |  পৃষ্ঠা খুঁজে পাওয়া যায়নি  |  Google Cloud Documentation",
+    "title": "Gemini distillation",
     "description": "",
-    "image": "/linkcard-cache/images/fc437ceca002d701.png",
+    "image": "/linkcard-cache/images/fc437ceca002d701.webp",
     "imageOrigin": "https://docs.cloud.google.com/_static/cloud/images/social-icon-google-cloud-1200-630.png",
     "favicon": "/linkcard-cache/favicons/f6f5817358c694d5.png",
     "faviconOrigin": "https://docs.cloud.google.com/favicon.ico",
@@ -2090,7 +2090,7 @@
   "https://poolside.ai/": {
     "title": "Poolside",
     "description": "Poolside is a foundation model company bringing intelligence to everywhere work gets done. Our mission is to drive abundance for humanity by creating artificial general intelligence.",
-    "image": "/linkcard-cache/images/536ad87a75e366d1.png",
+    "image": "/linkcard-cache/images/536ad87a75e366d1.webp",
     "imageOrigin": "https://poolside.ai/og/og-home.png",
     "favicon": "/linkcard-cache/favicons/19a52c4c269aa72a.ico",
     "faviconOrigin": "https://poolside.ai/favicon/favicon-dark.ico",
@@ -2099,7 +2099,7 @@
   "https://archive.ph/LQ3n3": {
     "title": "Long Live Mel Brooks - The Atlantic",
     "description": "",
-    "image": "/linkcard-cache/images/49c7aa7b47026ee3.png",
+    "image": "/linkcard-cache/images/49c7aa7b47026ee3.webp",
     "imageOrigin": "https://archive.ph/LQ3n3/aa68423cd9f613045897516d1700c573ea5f937e/scr.png",
     "favicon": "/linkcard-cache/favicons/a571ff0d74e4be84.ico",
     "faviconOrigin": "https://archive.ph/favicon.ico",
@@ -2126,7 +2126,7 @@
   "https://deepeval.com/docs/evaluation-introduction": {
     "title": "Introduction to LLM Evals | DeepEval - The LLM Evaluation Framework",
     "description": "Evaluation refers to the process of testing your LLM application outputs, and requires the following components:",
-    "image": "/linkcard-cache/images/8f1f37091c843493.png",
+    "image": "/linkcard-cache/images/8f1f37091c843493.webp",
     "imageOrigin": "https://deepeval.com/og/docs/evaluation-introduction/image.png",
     "favicon": "/linkcard-cache/favicons/cf930580076cb0ac.ico",
     "faviconOrigin": "https://deepeval.com/favicon.ico?favicon.17x~hbiw.96vr.ico?dpl=dpl_G56Jw9BL5unmeR8sLXvV6tJEZcJq",
@@ -2135,7 +2135,7 @@
   "https://openrouter.ai/inclusionai/ling-3.0-flash:free": {
     "title": "Ling-3.0-flash - API Pricing & Benchmarks | OpenRouter",
     "description": "*Ling-3.0-flash* is a *124B-parameter Mixture-of-Experts (MoE) model*, with approximately *5.1B parameters activated per token*. 262,144 token context window. Higher uptime with 2 providers. Includes independent benchmarks from Artificial Analysis.",
-    "image": "/linkcard-cache/images/0e2b006d1f45bd43.png",
+    "image": "/linkcard-cache/images/0e2b006d1f45bd43.webp",
     "imageOrigin": "https://openrouter.ai/inclusionai/ling-3.0-flash%3Afree/opengraph-image-1oizug?abd1ffaa6102aa5f",
     "favicon": "/linkcard-cache/favicons/2a9a0a4c0c6bb215.png",
     "faviconOrigin": "https://openrouter.ai/favicon/glyph.png",
@@ -2144,7 +2144,7 @@
   "https://resobscura.substack.com/p/quality-non-fiction-books-are-the": {
     "title": "Quality non-fiction books are the antithesis of AI slop",
     "description": "...so I vibe-coded a tool for finding more of them",
-    "image": "/linkcard-cache/images/49a1828c3c0664f5.jpg",
+    "image": "/linkcard-cache/images/49a1828c3c0664f5.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!EZXa!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc0fcdcaf-a0ad-4dd5-a383-47403c929ab7_1364x1212.png",
     "favicon": "/linkcard-cache/favicons/4ab1886f62377b34.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!sJoG!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd9583a0a-25ef-4908-8c18-900128cf7ea6%2Ffavicon-16x16.png",
@@ -2153,7 +2153,7 @@
   "https://hatchet.run/blog/postgres-survival-guide#the-simple-stuff-good-reads-writes-and-schemas": {
     "title": "Hatchet · The startup's Postgres survival guide",
     "description": "A guide to preventing Postgres from toppling over.",
-    "image": "/linkcard-cache/images/61a820732867b9df.png",
+    "image": "/linkcard-cache/images/61a820732867b9df.webp",
     "imageOrigin": "https://hatchet.run/assets/og-PqKfvZWg.png",
     "favicon": "/linkcard-cache/favicons/e74d783e896778cb.ico",
     "faviconOrigin": "https://hatchet.run/assets/favicon-BlPmj1FG.ico",
@@ -2180,7 +2180,7 @@
   "https://www.normaltech.ai/p/what-will-be-left-for-us-to-work": {
     "title": "What will be left for us to work on? - by Arvind Narayanan",
     "description": "My keynote at ICML 2026",
-    "image": "/linkcard-cache/images/706b53700834ee77.jpg",
+    "image": "/linkcard-cache/images/706b53700834ee77.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!Cea8!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F473d4546-aca2-4ff3-98e2-c7161e5e3536_3008x1734.png",
     "favicon": "/linkcard-cache/favicons/40a262394d709dea.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!3dNZ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F713f0145-87bd-4647-ade0-973e7a090a2a%2Ffavicon-16x16.png",
@@ -2207,7 +2207,7 @@
   "https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md": {
     "title": "tigerbeetle/docs/TIGER_STYLE.md at main · tigerbeetle/tigerbeetle · GitHub",
     "description": "The financial transactions database designed for mission critical safety and performance. - tigerbeetle/docs/TIGER_STYLE.md at main · tigerbeetle/tigerbeetle",
-    "image": "/linkcard-cache/images/9b43822ded674a4d.png",
+    "image": "/linkcard-cache/images/9b43822ded674a4d.webp",
     "imageOrigin": "https://opengraph.githubassets.com/f851d60847260a8599285f44ce107fb15ced6a7180e044ed7457161c592e8d31/tigerbeetle/tigerbeetle",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -2216,7 +2216,7 @@
   "https://archive.ph/PeQvj": {
     "title": "The Voice of Google | The New Yorker",
     "description": "",
-    "image": "/linkcard-cache/images/ec8260f53ea34e02.png",
+    "image": "/linkcard-cache/images/ec8260f53ea34e02.webp",
     "imageOrigin": "https://archive.ph/PeQvj/a0d7386147b5e936b8b7fc574749cf8fc4c492f3/scr.png",
     "favicon": "/linkcard-cache/favicons/bac1f2b7a8c6a98f.png",
     "faviconOrigin": "https://www.google.com/s2/favicons?domain=www.newyorker.com",
@@ -2225,7 +2225,7 @@
   "https://github.com/cloudflare/cloudflare-os": {
     "title": "GitHub - cloudflare/cloudflare-os: Agent workspace built on Cloudflare Workers for creating documents, building apps, and running agents with your company’s context and systems. · GitHub",
     "description": "Agent workspace built on Cloudflare Workers for creating documents, building apps, and running agents with your company’s context and systems. - cloudflare/cloudflare-os",
-    "image": "/linkcard-cache/images/ae91ef15334f4b4b.png",
+    "image": "/linkcard-cache/images/ae91ef15334f4b4b.webp",
     "imageOrigin": "https://opengraph.githubassets.com/15a7767e918204f3acd8a9afa4c6e7519000727bcff2be4944652ba05796cdf7/cloudflare/cloudflare-os",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -2234,7 +2234,7 @@
   "https://www.vittlesmagazine.com/p/the-golden-age-of-british-ice-cream": {
     "title": "The Golden Age of British Ice Cream - Vittles",
     "description": "Cornetto to Magnum: How fifteen influential years changed British culture. Words by Ruby Tandoh. Illustration by Sing Yun Lee.",
-    "image": "/linkcard-cache/images/4579617ac37da865.jpg",
+    "image": "/linkcard-cache/images/4579617ac37da865.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!FXMS!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff6bcd37f-05ee-4346-ab04-bb38b17597ab_2480x3508.jpeg",
     "favicon": "/linkcard-cache/favicons/827725c813ca77d8.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!DJFr!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9193155f-d838-4c63-9631-921249b84a09%2Ffavicon-16x16.png",
@@ -2270,7 +2270,7 @@
   "https://raymyers.org/post/zig-creator-calls-spade-a-spade/": {
     "title": "Zig Creator Calls Spade a Spade, Anthropic Blows Smoke",
     "description": "Programming language drama ensues as tech bros oversell the end of software engineering.",
-    "image": "/linkcard-cache/images/3246ba9b1275d72d.png",
+    "image": "/linkcard-cache/images/3246ba9b1275d72d.webp",
     "imageOrigin": "https://raymyers.org/weblog-card-2.png",
     "favicon": "/linkcard-cache/favicons/3d292cb23ab5bc6f.svg",
     "faviconOrigin": "https://raymyers.org/favicon.svg",
@@ -2279,7 +2279,7 @@
   "https://github.com/davebcn87/pi-autoresearch": {
     "title": "GitHub - davebcn87/pi-autoresearch: Autonomous experiment loop extension for pi · GitHub",
     "description": "Autonomous experiment loop extension for pi. Contribute to davebcn87/pi-autoresearch development by creating an account on GitHub.",
-    "image": "/linkcard-cache/images/0957bda2f62c2cc1.png",
+    "image": "/linkcard-cache/images/0957bda2f62c2cc1.webp",
     "imageOrigin": "https://opengraph.githubassets.com/5c36bf895230ebc0ab830a93d3c5d282787d91201fea0783d609ba5dba089d5a/davebcn87/pi-autoresearch",
     "favicon": "/linkcard-cache/favicons/1427ce21151a6cae.png",
     "faviconOrigin": "https://github.githubassets.com/favicons/favicon",
@@ -2288,7 +2288,7 @@
   "https://toneyalexander.github.io/inclusive-color-space/#picker-ui": {
     "title": "What Colors Are We? Constructing A Color Space For Skin Tones",
     "description": "Simple equations and a color picker to inclusively select simplified skin tones in a custom color space for digital art or game development.",
-    "image": "/linkcard-cache/images/d400f4e9ae11eb81.png",
+    "image": "/linkcard-cache/images/d400f4e9ae11eb81.webp",
     "imageOrigin": "https://toneyalexander.github.io/inclusive-color-space/img/preview.png",
     "favicon": "/linkcard-cache/favicons/61ec3015cefdec43.png",
     "faviconOrigin": "https://toneyalexander.github.io/inclusive-color-space/img/favicon.png",
@@ -2297,7 +2297,7 @@
   "https://www.youtube.com/watch?v=iPj9D9LgK2A": {
     "title": "A Universal Theory of Brain Function - YouTube",
     "description": "Head to https://squarespace.com/artem to save 10% off your first purchase of a website or domain using code ARTEM=====My name is Artem, I'm a neuroscience Ph...",
-    "image": "/linkcard-cache/images/5b986cfea0aa943e.jpg",
+    "image": "/linkcard-cache/images/5b986cfea0aa943e.webp",
     "imageOrigin": "https://i.ytimg.com/vi/iPj9D9LgK2A/maxresdefault.jpg",
     "favicon": "/linkcard-cache/favicons/e2f4f26d2acd8778.png",
     "faviconOrigin": "https://www.youtube.com/s/desktop/b012e6f1/img/favicon_32x32.png",
@@ -2306,7 +2306,7 @@
   "https://blog.rust-lang.org/inside-rust/2026/08/05/rust-langrust-is-adopting-an-llm-policy/": {
     "title": "rust-lang/rust is adopting an LLM policy | Inside Rust Blog",
     "description": "Empowering everyone to build reliable and efficient software.",
-    "image": "/linkcard-cache/images/81af212e4003e442.jpg",
+    "image": "/linkcard-cache/images/81af212e4003e442.webp",
     "imageOrigin": "https://www.rust-lang.org/static/images/rust-social-wide.jpg",
     "favicon": "/linkcard-cache/favicons/6c12b8319a099266.png",
     "faviconOrigin": "https://blog.rust-lang.org/images/favicon-16x16.png",
@@ -2315,7 +2315,7 @@
   "https://www.newyorker.com/culture/annals-of-gastronomy/how-a-cheese-goes-extinct": {
     "title": "How a Cheese Goes Extinct | The New Yorker",
     "description": "Ruby Tandoh writes about cheesemaking in England, the late Mary Holbrook of Sleight Farm, and what happens when particular kinds of cheese fall out of the living tradition.",
-    "image": "/linkcard-cache/images/3d08ef2302a45c7e.jpg",
+    "image": "/linkcard-cache/images/3d08ef2302a45c7e.webp",
     "imageOrigin": "https://media.newyorker.com/photos/5f245aa0698a316b79e7ce0c/16:9/w_1280,c_limit/Tandoh-cheese.jpg",
     "favicon": "/linkcard-cache/favicons/6d40cd07eaf82288.ico",
     "faviconOrigin": "https://www.newyorker.com/verso/static/thenewyorker-us/assets/favicon.ico",
@@ -2342,7 +2342,7 @@
   "https://asteriskmag.com/issues/15/rust-and-boll": {
     "title": "Rust and Boll—Asterisk",
     "description": "Anthropic should learn from those cotton-picking socialists.",
-    "image": "",
+    "image": "/linkcard-cache/images/6db06ebbb95b96c3.webp",
     "imageOrigin": "https://asteriskmag.com/media/pages/issues/15/rust-and-boll/afcee80ae4-1784737695/rust-and-boll-dylan-matthews-1600x900-crop-sharpen50.png",
     "favicon": "/linkcard-cache/favicons/cf1e3043a91fa415.svg",
     "faviconOrigin": "https://asteriskmag.com/media/pages/issues/15/2f3aa80476-1784389159/asterisk_marks_7.svg",
@@ -2360,7 +2360,7 @@
   "https://www.worksinprogress.news/p/a-cops-case-for-flock?publication_id=90387&post_id=213489708&triggerShare=true&isFreemail=true&r=z7e9j&triedRedirect=true": {
     "title": "A cop’s case for Flock",
     "description": "People are right to want less police intrusion in their lives",
-    "image": "/linkcard-cache/images/5e2c0e3af4ac9541.jpg",
+    "image": "/linkcard-cache/images/5e2c0e3af4ac9541.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!OUg8!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F011734de-dfe6-4b57-b4f3-d815249dd094_2560x1707.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -2369,7 +2369,7 @@
   "https://www.worksinprogress.news/p/daycare-barely-matters?publication_id=90387&post_id=211843701&triggerShare=true&isFreemail=true&r=z7e9j&triedRedirect=true": {
     "title": "Does daycare damage children's brains?",
     "description": "If it had a clear effect on children we would know by now.",
-    "image": "/linkcard-cache/images/7eb6005f12099d3a.jpg",
+    "image": "/linkcard-cache/images/7eb6005f12099d3a.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!1VOV!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5d146bba-ee76-498e-91d7-56ee2883e967_2560x1707.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -2378,7 +2378,7 @@
   "https://www.worksinprogress.news/p/switch-off-a-gene-of-your-choice?publication_id=90387&post_id=212683479&triggerShare=true&isFreemail=true&r=z7e9j&triedRedirect=true": {
     "title": "A future of programmable medicine",
     "description": "What if instead of editing a gene, or blocking the protein it produces, you could simply switch it off?",
-    "image": "/linkcard-cache/images/926875d8e13fea56.jpg",
+    "image": "/linkcard-cache/images/926875d8e13fea56.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!glzY!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc37c924c-87a4-4f45-a59c-67d68ebd2bff_2640x1760.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -2387,7 +2387,7 @@
   "https://www.worksinprogress.news/p/why-thailand-was-never-colonized?publication_id=90387&post_id=212132350&triggerShare=true&isFreemail=true&r=z7e9j&triedRedirect=true": {
     "title": "Why Thailand was never colonized",
     "description": "Diplomacy, reform, and a convenient stone",
-    "image": "/linkcard-cache/images/4e8f77491fa5d870.jpg",
+    "image": "/linkcard-cache/images/4e8f77491fa5d870.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!ADK4!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc3da1f5c-5907-436d-aba7-aa2beb40f9bb_2560x1707.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -2396,7 +2396,7 @@
   "https://www.worksinprogress.news/p/just-bury-your-trash?publication_id=90387&post_id=213688866&triggerShare=true&isFreemail=true&r=z7e9j&triedRedirect=true": {
     "title": "Just bury your trash",
     "description": "What if everything we know about recycling is wrong?",
-    "image": "/linkcard-cache/images/e4b95b32b97a77e3.jpg",
+    "image": "/linkcard-cache/images/e4b95b32b97a77e3.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!Q1xK!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F096008f1-3029-40f2-adf8-f619eb0587aa_2640x1760.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -2405,7 +2405,7 @@
   "https://www.worksinprogress.news/p/mission-creep-in-public-transportation?publication_id=90387&post_id=213087541&action=share&triggerShare=true&isFreemail=true&token=eyJ1c2VyX2lkIjo1OTEzMTYzOSwicG9zdF9pZCI6MjEzMDg3NTQxLCJpYXQiOjE3ODc5MzAzMTAsImV4cCI6MTc5MDUyMjMxMCwiaXNzIjoicHViLTkwMzg3Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.bKOU7bOoWjksjqDNcThICzYBQkmQ302AgFVZCiMiBgA&r=z7e9j&triedRedirect=true": {
     "title": "American transit is bad because of scope creep",
     "description": "Who benefits when we ask transit to pursue social goals?",
-    "image": "/linkcard-cache/images/a4cd1ad1e14e8f77.jpg",
+    "image": "/linkcard-cache/images/a4cd1ad1e14e8f77.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!pz_D!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F97ce5e94-67b9-42a8-ab1e-f80ae7bb7132_2560x1707.jpeg",
     "favicon": "/linkcard-cache/favicons/2caaf69313a0b378.png",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!fsY7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1928a761-c368-4a01-adef-68f8656aa6fe%2Ffavicon-16x16.png",
@@ -2414,7 +2414,7 @@
   "https://spock.is/writing/simulating-cosmic-rays-to-lobotomize-llms": {
     "title": "Simulating cosmic rays to lobotomize LLMs — Benedikt Holm",
     "description": "Forty-nine billion bits of our precious intelligence can't add two numbers after one cosmic ray.",
-    "image": "",
+    "image": "/linkcard-cache/images/692cc7d43c5fdec2.webp",
     "imageOrigin": "https://spock.is/writing/simulating-cosmic-rays-to-lobotomize-llms/asset-0ycu4d0.png",
     "favicon": "/linkcard-cache/favicons/1942da03468352a7.ico",
     "faviconOrigin": "https://spock.is/favicon.ico",
@@ -2423,7 +2423,7 @@
   "https://orzobimbo.substack.com/p/insouciance?publication_id=2000970&post_id=213797629&action=share&triggerShare=true&isFreemail=true&token=eyJ1c2VyX2lkIjo1OTEzMTYzOSwicG9zdF9pZCI6MjEzNzk3NjI5LCJpYXQiOjE3ODgzMTYzNTgsImV4cCI6MTc5MDkwODM1OCwiaXNzIjoicHViLTIwMDA5NzAiLCJzdWIiOiJwb3N0LXJlYWN0aW9uIn0.btdPpewM68dda5f2WcUdXJi07F_FOzdFHrcOk0WkVME&r=z7e9j": {
     "title": "insouciance - by Julia Harrison - orzo bimbo",
     "description": "What about shavasana",
-    "image": "/linkcard-cache/images/cc9cc2e10415451f.jpg",
+    "image": "/linkcard-cache/images/cc9cc2e10415451f.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!3MPP!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F97630076-5429-4545-9515-de8a2e8924cd_1801x1681.jpeg",
     "favicon": "/linkcard-cache/favicons/fbcb8229aa930cd6.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!U2Kf!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4b2b6f0f-07d1-4a68-adb9-9bb6441b0a55%2Ffavicon.ico",
@@ -2459,7 +2459,7 @@
   "https://www.astralcodexten.com/p/god-help-us-lets-try-to-learn-about": {
     "title": "God Help Us, Let’s Try To Learn About Mechanistic Interpretability Techniques",
     "description": "...",
-    "image": "/linkcard-cache/images/14e8410db717015d.jpg",
+    "image": "/linkcard-cache/images/14e8410db717015d.webp",
     "imageOrigin": "https://substackcdn.com/image/fetch/$s_!S-UV!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe6dfd520-f8be-4174-8bd3-428c052b53a7_400x418.png",
     "favicon": "/linkcard-cache/favicons/9cdbdd27e7c33930.jpg",
     "faviconOrigin": "https://substackcdn.com/image/fetch/$s_!CTe-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F8c00a032-defa-44b7-9ab7-b7cc6d88db75%2Ffavicon-16x16.png",
@@ -2477,7 +2477,7 @@
   "https://cognition.com/blog/factoring-rsa-260": {
     "title": "Factoring RSA-260 | Cognition",
     "description": "How Devin and a Cognition researcher built the world’s highest-performance GPU lattice siever, to make factoring numbers 10x cheaper than the previous…",
-    "image": "/linkcard-cache/images/ce1cec1d1fd93d35.jpg",
+    "image": "/linkcard-cache/images/ce1cec1d1fd93d35.webp",
     "imageOrigin": "https://cognition.com/opengraph-image.jpg",
     "favicon": "/linkcard-cache/favicons/6c301636d398ea49.ico",
     "faviconOrigin": "https://cognition.com/favicon.ico?favicon.06rahyoqwft.2.ico?dpl=dpl_BhVYJe7ZU7ZgLufCSCpnte9242sw",
@@ -2486,7 +2486,7 @@
   "https://lucumr.pocoo.org/2026/9/12/pdoom/": {
     "title": "P(doom) | Armin Ronacher's Thoughts and Writings",
     "description": "Are we all going to die?",
-    "image": "/linkcard-cache/images/9635bd76c942b856.png",
+    "image": "/linkcard-cache/images/9635bd76c942b856.webp",
     "imageOrigin": "https://lucumr.pocoo.org/social/2026-09-12-pdoom-social.png",
     "favicon": "/linkcard-cache/favicons/3aa26d4e9bd4ad3f.jpg",
     "faviconOrigin": "https://lucumr.pocoo.org/static/avatar-small.jpg",
@@ -2495,7 +2495,7 @@
   "https://spectrum.ieee.org/bloomberg-terminal": {
     "title": "The History of the Bloomberg Terminal - IEEE Spectrum",
     "description": "Trace the history of the Bloomberg Terminal and its powerful role in turning disparate streams of financial data into actionable insights for investors.",
-    "image": "/linkcard-cache/images/3653226e9dcf88cf.jpg",
+    "image": "/linkcard-cache/images/3653226e9dcf88cf.webp",
     "imageOrigin": "https://spectrum.ieee.org/media-library/image.jpg?id=67857174&width=1200&height=600&coordinates=0%2C50%2C0%2C50",
     "favicon": "/linkcard-cache/favicons/8d9a15f59f9def6b.png",
     "faviconOrigin": "https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy8yNjU5NjY0OS9vcmlnaW4ucG5nIiwiZXhwaXJlc19hdCI6MTg0ODgxODUwNn0.1LlzHtxZSVXyzapxWjeSrRIRu5qo3CeB8FaWpd2tl_o/img.png?width=48&height=48",
@@ -2504,7 +2504,7 @@
   "https://usa.yamaha.com/products/contents/proaudio/about/interview/kslab.html": {
     "title": "How the discovery of a 1977 thesis led to a breakthrough at the Yamaha K’s Lab research division 30 years ago",
     "description": "The K’s Lab research group has been researching physical modeling systems for more than 30 years. In this installment, we look back at how an unearthed thesis and a unique musical instrument led to the launch of K’s Lab.",
-    "image": "/linkcard-cache/images/60e1d5e21a12f29f.jpg",
+    "image": "/linkcard-cache/images/60e1d5e21a12f29f.webp",
     "imageOrigin": "https://usa.yamaha.com/files/about_interview_kslab_main_900x450_a7d2c72ad78c564b6e08d0225671ac02.png",
     "favicon": "/linkcard-cache/favicons/8878ce8951e3e6d8.png",
     "faviconOrigin": "https://usa.yamaha.com/favicon.ico",
@@ -2513,7 +2513,7 @@
   "https://www.propublica.org/article/draftkings-sports-gambling-problem-vip-fanduel": {
     "title": "I Posed as a Problem Gambler. DraftKings Made Me a VIP. — ProPublica",
     "description": "Amid growing public health concerns, operators like DraftKings have touted “responsible gaming” tools and prompts. But as I went off the deep end, I found they were no match for the incentives and product design pushing me to keep going.",
-    "image": "/linkcard-cache/images/700d1527d552c8e5.jpg",
+    "image": "/linkcard-cache/images/700d1527d552c8e5.webp",
     "imageOrigin": "https://www.propublica.org/wp-content/uploads/2026/09/Propublica_Sportsbetting_story1_SN_260917_Layered-social_preview_maxWidth_3000_maxHeight_3000_ppi_72_embedColorProfile_true_quality_95.jpg?resize=1200,630",
     "favicon": "/linkcard-cache/favicons/cf5f42a5b18faffc.png",
     "faviconOrigin": "https://www.propublica.org/wp-content/uploads/2026/07/Frame-2.png?w=32",
@@ -2522,7 +2522,7 @@
   "https://unsung.aresluna.org/before-pixels-modular-industrial-dashboards/": {
     "title": "Before pixels: Modular industrial dashboards – Unsung",
     "description": "A blog about software craft and quality",
-    "image": "/linkcard-cache/images/13ec0bf486ea6584.jpg",
+    "image": "/linkcard-cache/images/13ec0bf486ea6584.webp",
     "imageOrigin": "https://unsung.aresluna.org/_media/before-pixels-modular-industrial-dashboards/ogimage.jpg",
     "favicon": "/linkcard-cache/favicons/5b685d3d62e3797f.png",
     "faviconOrigin": "https://unsung.aresluna.org/before-pixels-modular-industrial-dashboards/_unsung/favicon-dark.png",
@@ -2531,7 +2531,7 @@
   "https://usa.yamaha.com/products/contents/proaudio/about/interview/kslab_02.html": {
     "title": "Rupert Neve Designs from the 60s and 70s Realistically Recreated by the Yamaha K’s Lab Research Team",
     "description": "What it takes to recreate equalizers and compressors originally developed by Rupert Neve in the 60s and 70s using physical modeling technology.",
-    "image": "/linkcard-cache/images/493a0dbd0ba84019.jpg",
+    "image": "/linkcard-cache/images/493a0dbd0ba84019.webp",
     "imageOrigin": "https://usa.yamaha.com/files/about_interview_kslab02_main_900x450_dcb6698932862aeb4d974cd8426daa95.png",
     "favicon": "/linkcard-cache/favicons/8878ce8951e3e6d8.png",
     "faviconOrigin": "https://usa.yamaha.com/favicon.ico",
@@ -2540,7 +2540,7 @@
   "https://www.eff.org/deeplinks/2026/09/draftkings-using-ai-supercharge-harms-online-behavioral-advertising": {
     "title": "DraftKings Is Using AI to Supercharge the Harms of Online Behavioral Advertising | Electronic Frontier Foundation",
     "description": "Online sports betting company DraftKings is using AI to target customers who are most likely to place losing bets and respond to gambling promotions. This kind of targeting is a form of online behavioral advertising, which is when companies personalize the ads they show you based on the data they’...",
-    "image": "/linkcard-cache/images/ece70b9622112f61.png",
+    "image": "/linkcard-cache/images/ece70b9622112f61.webp",
     "imageOrigin": "https://www.eff.org/files/banner_library/mobile-privacy.png",
     "favicon": "/linkcard-cache/favicons/6c131b33e4587be1.ico",
     "faviconOrigin": "https://www.eff.org/favicon.ico",

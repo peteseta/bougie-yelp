@@ -27,17 +27,3 @@ export function readCache(): CacheData {
 export function writeCache(data: CacheData): void {
   fs.writeFileSync(CACHE_PATH, JSON.stringify(data, null, 2) + "\n", "utf-8");
 }
-
-export function getCachedMetadata(url: string): LinkCardMetadata | null {
-  const cache = readCache();
-  return cache[url] ?? null;
-}
-
-export function setCachedMetadata(
-  url: string,
-  metadata: LinkCardMetadata,
-): void {
-  const cache = readCache();
-  cache[url] = metadata;
-  writeCache(cache);
-}

@@ -1,49 +1,29 @@
 ---
-import { getCachedMetadata, setCachedMetadata } from "@utils/linkcardCache";
-import { fetchLinkCardMetadata } from "@utils/fetchLinkCardMetadata";
-import { decodeHtmlEntities } from "@utils/decodeHtmlEntities";
+import { readCache } from "@utils/linkcardCache";
 
+/** A preview of a link. `pnpm linkcards` fetches what it shows. */
 interface Props {
   url: string;
 }
-
 const { url } = Astro.props;
-
 const { hostname } = new URL(url);
-
-async function getMetadata() {
-  const cached = getCachedMetadata(url);
-  if (cached) return cached;
-  const metadata = await fetchLinkCardMetadata(url);
-  setCachedMetadata(url, metadata);
-  return metadata;
-}
-
-const metadata = await getMetadata();
-const title = decodeHtmlEntities(metadata.title || "") || hostname;
-const description = decodeHtmlEntities(metadata.description || "");
+const { title, description, image, favicon } = readCache()[url] ?? {};
 ---
 
 <a class="link-card" href={url} target="_blank" rel="noopener noreferrer">
   {
-    metadata.image && (
-      <img
-        class="image"
-        src={metadata.image}
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
+    image && (
+      <img class="image" src={image} alt="" loading="lazy" decoding="async" />
     )
   }
   <span class="text">
-    <span class="title">{title}</span>
+    <span class="title">{title || hostname}</span>
     {description && <span class="description">{description}</span>}
     <span class="source">
       {
-        metadata.favicon && (
+        favicon && (
           <img
-            src={metadata.favicon}
+            src={favicon}
             alt=""
             width="16"
             height="16"
