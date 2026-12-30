@@ -161,8 +161,8 @@
 
   /* A pencil ring goes around the number: see SidebarFootnotes.astro. */
   .prose a[data-footnote-ref] {
+    /* Inline, so that it never starts a line without the word before it */
     position: relative;
-    display: inline-block;
     margin-inline: 0.45em 0.35em;
     font: 650 0.95em/1 var(--font-ui);
     text-decoration: none;

@@ -29,9 +29,18 @@
     color: var(--ink-muted);
     overflow-wrap: anywhere;
     pointer-events: auto;
-    transition: color 0.2s;
   }
-  aside :global(.footnote:is(:focus-within, .active)) {
+  /* Pointing at a note or its number brings back that one, with its arrow. */
+  aside > :global(*) {
+    opacity: var(--faded);
+    transition:
+      opacity 0.25s,
+      color 0.2s;
+  }
+  aside > :global(.active) {
+    opacity: 1;
+  }
+  aside :global(.footnote.active) {
     color: var(--ink);
   }
   aside :global(.footnote p + p) {
@@ -50,7 +59,7 @@
     color: var(--graphite-dark);
   }
   @media (prefers-reduced-motion: reduce) {
-    aside :global(.footnote) {
+    aside > :global(*) {
       transition: none;
     }
   }
@@ -134,9 +143,9 @@
         target.addEventListener("mouseleave", () => setActive(false), {
           signal,
         });
+        target.addEventListener("focusin", () => setActive(true), { signal });
+        target.addEventListener("focusout", () => setActive(false), { signal });
       }
-      link.addEventListener("focus", () => setActive(true), { signal });
-      link.addEventListener("blur", () => setActive(false), { signal });
       link.addEventListener(
         "click",
         (event) => {
@@ -155,7 +164,7 @@
 
     const place = () => {
       for (const { link, circle } of notes) {
-        const w = link.offsetWidth + 11;
+        const w = Math.max(20, link.offsetWidth + 11);
         const h = 21;
         circle.set(w, h, [ring(w, h)]);
       }

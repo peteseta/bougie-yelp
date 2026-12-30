@@ -4,6 +4,7 @@ import type { MarkdownHeading } from "astro";
 /**
  * The sections of a post. A pencil line runs down beside them as you read: it
  * points at the section you're in, and leaves a loop at each one you've passed.
+ * It starts when you reach the first one.
  */
 interface Props {
   headings: MarkdownHeading[];
@@ -20,12 +21,11 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
       <button type="button" aria-expanded="false" aria-controls="toc-sections">
         contents
       </button>
-      <p aria-hidden="true">contents</p>
+      <a class="title" href="#top" aria-label="contents: back to the top">
+        contents
+      </a>
       <nav id="toc-sections" aria-label="Contents">
         <ol>
-          <li>
-            <a href="#main-content">top</a>
-          </li>
           {items.map(({ depth, slug, text }) => (
             <li style={`--indent: ${depth - shallowest}`}>
               <a href={`#${slug}`}>{text}</a>
@@ -53,6 +53,9 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
   li[hidden] {
     display: none;
   }
+  .title {
+    width: fit-content;
+  }
   a {
     display: block;
     text-decoration: none;
@@ -79,13 +82,18 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
       max-height: calc(100dvh - 64px);
       overflow-y: auto;
       scrollbar-width: none;
+      opacity: var(--faded);
+      transition: opacity 0.25s;
+    }
+    .toc:is(:hover, :focus-within) {
+      opacity: 1;
     }
     button {
       display: none;
     }
   }
   @media (max-width: 760px) {
-    p,
+    .title,
     .toc:not(.open) nav {
       display: none;
     }
@@ -100,6 +108,7 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .toc,
     a {
       transition: none;
     }
@@ -114,6 +123,7 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
 
   /** Where the line runs, and how it turns, in pixels. */
   const STEM = 7;
+  const START = 2;
   const CORNER = 9;
   const LOOP = 3.6;
   const HEAD = 5.5;
@@ -132,7 +142,8 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
 
   /** Down past each section that's done, and across to the current one. */
   function route(tip: Place, passed: number[]): Point[][] {
-    const line: Point[] = [[STEM, 2]];
+    if (tip.y < START + 1) return [];
+    const line: Point[] = [[STEM, START]];
     const down = (to: number) => {
       const from = line[line.length - 1][1];
       const steps = Math.max(1, Math.round((to - from) / SPACING));
@@ -153,20 +164,23 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
       }
     }
     const last = line[line.length - 1][1];
-    const corner = Math.min(CORNER, Math.max(0, tip.y - last));
+    // Straight down until there's a section to turn to
+    const turn = CORNER * clamp((tip.x - STEM) / CORNER);
+    const corner = Math.min(turn, Math.max(0, tip.y - last));
     down(tip.y - corner);
     for (let i = 1; i <= 6; i++) {
       const angle = ((i / 6) * Math.PI) / 2;
       line.push([
-        STEM + CORNER * (1 - Math.cos(angle)),
+        STEM + turn * (1 - Math.cos(angle)),
         tip.y - corner + corner * Math.sin(angle),
       ]);
     }
-    const reach = tip.x - STEM - CORNER;
-    const steps = Math.max(1, Math.round(reach / SPACING));
+    const reach = Math.max(0, tip.x - STEM - CORNER);
+    const steps = Math.ceil(reach / SPACING);
     for (let i = 1; i <= steps; i++)
       line.push([STEM + CORNER + (reach * i) / steps, tip.y]);
-    return [line, arrowHead(tip.x, tip.y, HEAD)];
+    const head = Math.min(HEAD, reach);
+    return head > 1 ? [line, arrowHead(tip.x, tip.y, head)] : [line];
   }
 
   let dispose = () => {};
@@ -238,26 +252,27 @@ const shallowest = Math.min(...items.map(({ depth }) => depth));
       const line = readingLine();
       const top = (i: number) =>
         visible[i]?.target.getBoundingClientRect().top ?? box.bottom;
-      const current = Math.max(
-        0,
-        visible.findLastIndex((_, i) => top(i) <= line),
-      );
+      // -1 in the introduction
+      const current = visible.findLastIndex((_, i) => top(i) <= line);
       visible.forEach(({ link }, i) => {
         if (i === current) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
-      if (!nav.offsetHeight) return;
+      if (!nav.offsetHeight || !visible.length) return;
 
-      const { link } = visible[current];
+      const { link } = visible[Math.max(0, current)];
       const row = parseFloat(getComputedStyle(link).lineHeight);
       const middle = (el: HTMLElement) => el.offsetTop + row / 2;
-      // On a name with several lines, the arrow goes down them on the way.
       const length = Math.max(1, top(current + 1) - top(current));
       const read = clamp((line - top(current)) / length);
-      goal = {
-        x: link.offsetLeft - 8,
-        y: middle(link) + read * (link.offsetHeight - row),
-      };
+      goal =
+        current < 0
+          ? { x: STEM, y: START }
+          : {
+              x: link.offsetLeft - 8,
+              // Down the lines of a long name as you read its section
+              y: middle(link) + read * (link.offsetHeight - row),
+            };
       passed = visible.slice(0, current + 1).map(({ link }) => middle(link));
       if (toc.scrollHeight > toc.clientHeight + 1)
         toc.scrollTop = goal.y - toc.clientHeight / 2;

@@ -50,11 +50,20 @@
   --split-gap: 56px;
   --measure: 720px;
   --radius: 10px;
+  /* For what sits beside a post, until someone points at it */
+  --faded: 0.4;
 }
 
 @media (max-width: 760px) {
   :root {
     --split: minmax(0, 1fr);
+  }
+}
+
+/* Without a pointer there is no way to bring faded things back. */
+@media (hover: none), (prefers-contrast: more) {
+  :root {
+    --faded: 1;
   }
 }
 
