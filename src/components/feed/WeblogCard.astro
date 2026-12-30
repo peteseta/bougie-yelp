@@ -3,6 +3,7 @@ import MathStyles from "@components/post/MathStyles.astro";
 import { formatLongDate } from "@utils/formatDate";
 import { getLinkpostTarget, hasCommentary } from "@utils/linkposts";
 import { render, type CollectionEntry } from "astro:content";
+import LinkStack from "@components/section/LinkStack.astro";
 import FeedLinkPlaceholder from "./FeedLinkPlaceholder.astro";
 
 interface Props {
@@ -10,27 +11,21 @@ interface Props {
 }
 const { post } = Astro.props;
 const { title, pubDatetime } = post.data;
-const { href, host, more } = getLinkpostTarget(post);
+const { href, host, links } = getLinkpostTarget(post);
 const Commentary = hasCommentary(post) ? (await render(post)).Content : null;
 ---
 
 <article class="feed-entry">
   <h3><a {href}>{title}</a></h3>
   <p class="details">
-    {host && `${host} · `}
-    {
-      more.map(({ href, host }) => (
-        <>
-          <a {href}>{host}</a> ·{" "}
-        </>
-      ))
-    }
+    {host && <span>{host}</span>}
     <a href={`/posts/${post.id}/`} aria-label={`Permalink: ${title}`}
       ><time datetime={pubDatetime.toISOString()}
         >{formatLongDate(pubDatetime)}</time
       ></a
     >
   </p>
+  <LinkStack {links} showHosts={!host} />
   {
     Commentary && (
       <div class="commentary">
@@ -46,6 +41,9 @@ const Commentary = hasCommentary(post) ? (await render(post)).Content : null;
     font: 450 1.1875rem/1.4 var(--font-reading);
   }
   .details {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.1em;
     margin-top: 2px;
     font-size: 15px;
     color: var(--ink-muted);

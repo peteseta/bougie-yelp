@@ -16,7 +16,8 @@
 <template data-search-result>
   <li>
     <a></a>
-    <p></p>
+    <p data-description></p>
+    <p data-date></p>
   </li>
 </template>
 
@@ -78,8 +79,10 @@
   li a:hover {
     text-decoration-color: currentColor;
   }
-  li p {
+  li a + p {
     margin-top: 4px;
+  }
+  li p {
     font-size: 16px;
     color: var(--ink-muted);
   }
@@ -181,8 +184,9 @@
             const link = row.querySelector("a")!;
             link.href = `/posts/${item.id}/`;
             link.textContent = item.title;
-            row.querySelector("p")!.textContent =
-              `${item.date} · ${item.description}`;
+            row.querySelector("[data-description]")!.textContent =
+              item.description;
+            row.querySelector("[data-date]")!.textContent = item.date;
             return row;
           }),
         );

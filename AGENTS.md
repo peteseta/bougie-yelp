@@ -18,6 +18,7 @@ The site is a portfolio with a blog in it, built with Astro as static files.
 ### Styles
 
 - Colours and fonts are custom properties in `src/styles/tokens.css` (`menu-palette.css` for the section names, `chart-palette.css` for charts). Each colour has a light and a dark value through `light-dark()`. Don't write colours in components.
+- Never use a dot (`·` or `•`) to separate things. Use space, or put them on separate lines.
 - Styles for one component go in its own `<style>`. `global.css` and `prose.css` are in the `base` layer, so component styles win over them.
 
 ### Before finishing a change
@@ -60,7 +61,7 @@ description: via domain.com
 
 ### Required Components
 
-**LinkCard Component** - Must include a LinkCard. The first one is where the title leads:
+**LinkCard Component** - Must include a LinkCard. The title leads to it. With several, the title leads to the post, and the links are listed under it by title:
 
 ```astro
 <LinkCard url="https://example.com/article" />

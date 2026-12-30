@@ -3,6 +3,7 @@ import FeedLinkPlaceholder from "@components/feed/FeedLinkPlaceholder.astro";
 import { formatMonth } from "@utils/formatDate";
 import { getLinkpostTarget, hasCommentary } from "@utils/linkposts";
 import { render, type CollectionEntry } from "astro:content";
+import LinkStack from "./LinkStack.astro";
 
 /**
  * Linkposts grouped by month, with any note that goes with a link. Older
@@ -46,15 +47,11 @@ const older = months.slice(recent.length);
           <section>
             <h3>{month}</h3>
             <ul>
-              {links.map(({ title, href, host, more, Note }) => (
+              {links.map(({ title, href, host, links, Note }) => (
                 <li>
                   <a href={href}>{title}</a>
                   {host && <span>{host}</span>}
-                  {more.map(({ href, host }) => (
-                    <span>
-                      · <a {href}>{host}</a>
-                    </span>
-                  ))}
+                  <LinkStack {links} showHosts={!host} />
                   {Note && (
                     <div class="note">
                       <Note components={{ LinkCard: FeedLinkPlaceholder }} />
@@ -89,12 +86,7 @@ const older = months.slice(recent.length);
     font: 450 1.125rem/1.4 var(--font-reading);
     text-decoration-color: transparent;
   }
-  span a {
-    color: inherit;
-    text-decoration-color: transparent;
-  }
-  li > a:hover,
-  span a:hover {
+  li > a:hover {
     text-decoration-color: currentColor;
   }
   span {

@@ -1,0 +1,46 @@
+---
+/** The links in a post that has several, one under the other. */
+interface Props {
+  links: { href: string; title: string; host: string }[];
+  /** Say where each one goes, when they don't all go to the same site. */
+  showHosts: boolean;
+}
+const { links, showHosts } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <ul>
+      {links.map(({ href, title, host }) => (
+        <li>
+          <a {href}>{title}</a>
+          {showHosts && title !== host && <span>{host}</span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  ul {
+    margin-top: 12px;
+  }
+  li {
+    font: 400 1.0625rem/1.4 var(--font-reading);
+    overflow-wrap: anywhere;
+  }
+  li + li {
+    margin-top: 10px;
+  }
+  a {
+    margin-right: 0.4em;
+    color: var(--ink-soft);
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  span {
+    font: 400 15px var(--font-ui);
+    color: var(--ink-muted);
+  }
+</style>
