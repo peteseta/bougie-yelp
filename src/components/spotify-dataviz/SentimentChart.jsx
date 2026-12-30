@@ -1,9 +1,23 @@
 import { useState, useEffect } from "react";
 import {
-  AreaChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
-  CartesianGrid, ReferenceLine,
+  AreaChart,
+  Area,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+  ReferenceLine,
 } from "recharts";
-import { useTheme, useColors, FONT, UI_FONT, fm, ChartTooltip, Annotation } from "./spotify-utils.jsx";
+import {
+  COLORS as C,
+  FONT,
+  UI_FONT,
+  fm,
+  ChartTooltip,
+  Annotation,
+} from "./spotify-utils.jsx";
 
 const sentimentData = [
   { month: "2022-12", sentiment: 0.53, tracks: 34 },
@@ -55,26 +69,30 @@ const lifeEvents = [
   { month: "2025-09", label: "Moved out", icon: "🏠" },
 ];
 
-const lifeEventByMonth = Object.fromEntries(lifeEvents.map(ev => [ev.month, ev]));
+const lifeEventByMonth = Object.fromEntries(
+  lifeEvents.map((ev) => [ev.month, ev]),
+);
 
 export default function SentimentChart() {
   const [highlightedEvent, setHighlightedEvent] = useState(null);
   const [mounted, setMounted] = useState(false);
-  const dark = useTheme();
-  const C = useColors(dark);
 
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const renderTooltip = (props) => <ChartTooltip {...props} colors={C} />;
 
   return (
     <div style={{ opacity: mounted ? 1 : 0, transition: "opacity 0.6s ease" }}>
-      <div style={{
-        background: C.card,
-        border: `1px solid ${C.border}`,
-        borderRadius: 8,
-        padding: "24px 16px 16px",
-      }}>
+      <div
+        style={{
+          background: C.card,
+          border: `1px solid ${C.border}`,
+          borderRadius: 8,
+          padding: "24px 16px 16px",
+        }}
+      >
         <ResponsiveContainer width="100%" height={320}>
           <AreaChart
             data={sentimentData}
@@ -83,7 +101,9 @@ export default function SentimentChart() {
               if (state?.activeLabel && lifeEventByMonth[state.activeLabel]) {
                 setHighlightedEvent(state.activeLabel);
               } else {
-                setHighlightedEvent(prev => (prev && lifeEventByMonth[prev] ? null : prev));
+                setHighlightedEvent((prev) =>
+                  prev && lifeEventByMonth[prev] ? null : prev,
+                );
               }
             }}
             onMouseLeave={() => setHighlightedEvent(null)}
@@ -110,7 +130,12 @@ export default function SentimentChart() {
               axisLine={false}
               tickLine={false}
               domain={[0, 55]}
-              label={{ value: "tracks", angle: -90, position: "insideLeft", style: { fontSize: 10, fill: C.textFaint } }}
+              label={{
+                value: "tracks",
+                angle: -90,
+                position: "insideLeft",
+                style: { fontSize: 10, fill: C.textFaint },
+              }}
             />
             <YAxis
               yAxisId="s"
@@ -119,7 +144,12 @@ export default function SentimentChart() {
               axisLine={false}
               tickLine={false}
               domain={[-0.2, 1]}
-              label={{ value: "sentiment", angle: 90, position: "insideRight", style: { fontSize: 10, fill: C.textFaint } }}
+              label={{
+                value: "sentiment",
+                angle: 90,
+                position: "insideRight",
+                style: { fontSize: 10, fill: C.textFaint },
+              }}
             />
             <Tooltip content={renderTooltip} />
             <Area
@@ -148,7 +178,10 @@ export default function SentimentChart() {
                 strokeDasharray="4 3"
                 strokeWidth={1.5}
                 label={{
-                  value: lifeEventByMonth[highlightedEvent]?.icon + " " + lifeEventByMonth[highlightedEvent]?.label,
+                  value:
+                    lifeEventByMonth[highlightedEvent]?.icon +
+                    " " +
+                    lifeEventByMonth[highlightedEvent]?.label,
                   position: "top",
                   fill: C.accent,
                   fontSize: 10,
@@ -159,7 +192,8 @@ export default function SentimentChart() {
           </AreaChart>
         </ResponsiveContainer>
         <Annotation colors={C}>
-          In the back, monthly "favorites" count. In the front, average lyrical sentiment (VADER score, -1 to 1)
+          In the back, monthly "favorites" count. In the front, average lyrical
+          sentiment (VADER score, -1 to 1)
         </Annotation>
       </div>
 
@@ -187,7 +221,13 @@ export default function SentimentChart() {
               }}
             >
               {ev.icon} {ev.label}{" "}
-              <span style={{ color: isHighlighted ? C.accent : C.textFaint, fontFamily: FONT, fontSize: 10 }}>
+              <span
+                style={{
+                  color: isHighlighted ? C.accent : C.textFaint,
+                  fontFamily: FONT,
+                  fontSize: 10,
+                }}
+              >
                 {fm(ev.month)}
               </span>
             </span>

@@ -1,0 +1,60 @@
+---
+interface Props {
+  search?: boolean;
+}
+const { search = false } = Astro.props;
+---
+
+<div class="tools">
+  {
+    search && (
+      <a href="/search/" aria-label="Search">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.75" />
+          <path d="m13 13 4.5 4.5" />
+        </svg>
+      </a>
+    )
+  }
+  <button type="button" data-theme-toggle aria-label="Switch theme">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="7.25"></circle>
+      <path class="half" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"></path>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .tools {
+    display: flex;
+    gap: 4px;
+    margin-right: -12px;
+  }
+  a,
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--ink-idle);
+  }
+  a:hover,
+  button:hover {
+    color: var(--ink);
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+  .half {
+    fill: currentColor;
+  }
+</style>
+
+<script>
+  import "../../scripts/theme";
+</script>

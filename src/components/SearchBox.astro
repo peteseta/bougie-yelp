@@ -1,0 +1,135 @@
+<form role="search" data-search>
+  <label class="sr-only" for="search-input">Search posts</label>
+  <input
+    id="search-input"
+    type="search"
+    name="q"
+    placeholder="Search posts…"
+    autocomplete="off"
+    spellcheck="false"
+  />
+</form>
+<p class="meta" role="status" data-search-status></p>
+<ol data-search-results></ol>
+<template data-search-result>
+  <li>
+    <a></a>
+    <p class="meta"></p>
+  </li>
+</template>
+
+<style>
+  form,
+  ol {
+    max-width: var(--measure);
+  }
+  input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 1.125rem;
+  }
+  input::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+  [data-search-status] {
+    margin: 1.25rem 0;
+  }
+  li {
+    margin-bottom: 1.4rem;
+  }
+  li a {
+    font-size: 1.1875rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-decoration-color: transparent;
+  }
+  li a:hover {
+    text-decoration-color: currentColor;
+  }
+  li p {
+    margin-top: 0.15rem;
+  }
+</style>
+
+<script>
+  import type { SearchEntry } from "../pages/search.json";
+  import Fuse from "fuse.js";
+
+  const MIN_LENGTH = 2;
+  let index: Promise<Fuse<SearchEntry>> | undefined;
+
+  async function loadIndex() {
+    const response = await fetch("/search.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return new Fuse<SearchEntry>(await response.json(), {
+      keys: [
+        { name: "title", weight: 3 },
+        { name: "description", weight: 1 },
+        { name: "tags", weight: 1 },
+      ],
+      minMatchCharLength: MIN_LENGTH,
+      ignoreLocation: true,
+      threshold: 0.3,
+    });
+  }
+
+  function setup() {
+    const form = document.querySelector<HTMLFormElement>("[data-search]");
+    const input = form?.querySelector("input");
+    const status = document.querySelector("[data-search-status]");
+    const list = document.querySelector("[data-search-results]");
+    const template = document.querySelector<HTMLTemplateElement>(
+      "[data-search-result]",
+    );
+    if (!form || !input || !status || !list || !template) return;
+
+    const search = async () => {
+      const query = input.value.trim();
+      const url = new URL(location.href);
+      if (query) url.searchParams.set("q", query);
+      else url.searchParams.delete("q");
+      history.replaceState(history.state, "", url);
+
+      if (query.length < MIN_LENGTH) {
+        status.textContent = "";
+        list.replaceChildren();
+        return;
+      }
+      try {
+        index ??= loadIndex();
+        const results = (await index).search(query);
+        // Someone may have typed more while the index loaded.
+        if (query !== input.value.trim()) return;
+        status.textContent =
+          results.length === 1 ? "1 post" : `${results.length} posts`;
+        list.replaceChildren(
+          ...results.map(({ item }) => {
+            const row = template.content.cloneNode(true) as DocumentFragment;
+            const link = row.querySelector("a")!;
+            link.href = `/posts/${item.id}/`;
+            link.textContent = item.title;
+            row.querySelector("p")!.textContent =
+              `${item.date} · ${item.description}`;
+            return row;
+          }),
+        );
+      } catch (error) {
+        index = undefined;
+        status.textContent = "Search couldn’t load. Try again in a moment.";
+        console.error("Loading the search index failed:", error);
+      }
+    };
+
+    input.addEventListener("input", search);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    input.value = new URLSearchParams(location.search).get("q") ?? "";
+    input.focus();
+    void search();
+  }
+
+  document.addEventListener("astro:page-load", setup);
+</script>

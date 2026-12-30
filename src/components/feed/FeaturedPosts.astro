@@ -1,0 +1,115 @@
+---
+import { formatShortDate } from "@utils/formatDate";
+import { slugifyStr } from "@utils/slugify";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
+const { posts } = Astro.props;
+
+/** Tags that every featured post shares don't tell them apart. */
+const sharedTags =
+  posts.length > 1
+    ? posts[0].data.tags.filter((tag) =>
+        posts.every((post) => post.data.tags.includes(tag)),
+      )
+    : [];
+const getTags = (post: CollectionEntry<"blog">) =>
+  post.data.tags
+    .filter((tag) => tag !== "others" && !sharedTags.includes(tag))
+    .slice(0, 2);
+
+/** The start of a post as plain text. */
+function getExcerpt(body = "") {
+  return body
+    .replace(/^import[\s\S]*?;\s*$/gm, " ")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\[\^[^\]]*\]/g, "")
+    .replace(/^[\s>#*+-]+/gm, "")
+    .replace(/[`*_{}]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 240);
+}
+---
+
+<section aria-labelledby="featured-heading">
+  <h2 id="featured-heading">Selected writings</h2>
+  {
+    posts.map((post) => (
+      <article>
+        <time class="meta" datetime={post.data.pubDatetime.toISOString()}>
+          {formatShortDate(post.data.pubDatetime)}
+        </time>
+        <h3>
+          <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+        </h3>
+        <p class="description">{post.data.description}</p>
+        <p class="excerpt">{getExcerpt(post.body)}…</p>
+        {getTags(post).length > 0 && (
+          <ul class="meta" aria-label="Topics">
+            {getTags(post).map((tag) => (
+              <li>
+                <a href={`/tags/${slugifyStr(tag)}/`}>{tag}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  section {
+    margin-bottom: 3.5rem;
+  }
+  h2 {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line-strong);
+    font: 680 1.25rem/1.4 var(--font-ui);
+  }
+  article {
+    padding: 1.55rem 0 1.65rem;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    margin: 0.35rem 0 0.6rem;
+    font: 680 1.75rem/1.18 var(--font-ui);
+    text-wrap: balance;
+  }
+  .description,
+  .excerpt {
+    max-width: var(--measure);
+  }
+  h3 a {
+    text-decoration-color: transparent;
+  }
+  h3 a:hover {
+    text-decoration-color: currentColor;
+  }
+  .description {
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .excerpt {
+    display: -webkit-box;
+    margin-top: 0.7rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+// On screens too narrow for SidebarFootnotes, a footnote opens in a sheet.
+---
+
+<dialog data-footnote-sheet aria-label="Footnote">
+  <div class="sheet">
+    <span class="number"></span>
+    <div class="body"></div>
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    width: 100%;
+    max-width: none;
+    max-height: 60dvh;
+    margin: auto 0 0;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 16px 16px 0 0;
+    background: var(--paper);
+    color: var(--ink);
+    transform: translateY(100%);
+    transition:
+      transform 0.25s ease,
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+  dialog[open] {
+    transform: none;
+  }
+  @starting-style {
+    dialog[open] {
+      transform: translateY(100%);
+    }
+  }
+  dialog::backdrop {
+    background: var(--scrim);
+  }
+  .sheet {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    font: 400 1rem/1.55 var(--font-reading);
+  }
+  .number {
+    flex: none;
+    font: 650 0.875rem/1 var(--font-ui);
+    color: var(--accent);
+  }
+  .body {
+    overflow-wrap: anywhere;
+  }
+  .body :global([data-footnote-backref]) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const wide = matchMedia("(min-width: 1280px)");
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const dialog = document.querySelector<HTMLDialogElement>(
+      "[data-footnote-sheet]",
+    );
+    if (!dialog) return;
+
+    // The backdrop counts as the dialog itself.
+    if (dialog.open) {
+      if (event.target === dialog || event.target.closest("a")) dialog.close();
+      return;
+    }
+
+    const link = event.target.closest<HTMLAnchorElement>(
+      "a[data-footnote-ref]",
+    );
+    if (!link || wide.matches) return;
+    const note = document.getElementById(
+      decodeURIComponent(link.hash.slice(1)),
+    );
+    if (!note) return;
+    event.preventDefault();
+    dialog.querySelector(".number")!.textContent = link.textContent;
+    dialog
+      .querySelector(".body")!
+      .replaceChildren(...note.cloneNode(true).childNodes);
+    dialog.showModal();
+  });
+</script>

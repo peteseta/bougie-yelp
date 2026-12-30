@@ -1,15 +1,22 @@
 import { useState, useRef, useEffect } from "react";
 import { COUNTRIES } from "./hdimog-data";
-import { flagEmoji } from "./hdimog-utils";
-import type { HDIMogColors } from "./hdimog-utils";
+import {
+  COLORS as colors,
+  flagEmoji,
+  fade,
+  FONT_UI,
+  FONT_MONO,
+} from "./hdimog-utils";
 
 interface Props {
   passport: string;
   onPassportChange: (iso3: string) => void;
-  colors: HDIMogColors;
 }
 
-export default function PassportSelector({ passport, onPassportChange, colors }: Props) {
+export default function PassportSelector({
+  passport,
+  onPassportChange,
+}: Props) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -20,9 +27,10 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
   const filtered =
     query.length < 1
       ? COUNTRIES
-      : COUNTRIES.filter((c) =>
-          c.name.toLowerCase().includes(query.toLowerCase()) ||
-          c.iso3.toLowerCase().includes(query.toLowerCase())
+      : COUNTRIES.filter(
+          (c) =>
+            c.name.toLowerCase().includes(query.toLowerCase()) ||
+            c.iso3.toLowerCase().includes(query.toLowerCase()),
         );
 
   useEffect(() => {
@@ -34,7 +42,10 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         setOpen(false);
       }
     }
@@ -51,7 +62,15 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
   }
 
   return (
-    <div ref={containerRef} style={{ position: "relative", minWidth: "220px", maxWidth: "300px", flex: 1 }}>
+    <div
+      ref={containerRef}
+      style={{
+        position: "relative",
+        minWidth: "220px",
+        maxWidth: "300px",
+        flex: 1,
+      }}
+    >
       <button
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
@@ -67,7 +86,7 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
           borderRadius: "6px",
           color: colors.text,
           cursor: "pointer",
-          fontFamily: "'Source Serif 4', Georgia, serif",
+          fontFamily: FONT_UI,
           fontSize: "0.95rem",
           textAlign: "left",
           transition: "border-color 0.15s ease",
@@ -75,13 +94,23 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
       >
         {selected ? (
           <>
-            <span style={{ fontSize: "1.2rem", lineHeight: 1 }}>{flagEmoji(selected.iso2)}</span>
+            <span style={{ fontSize: "1.2rem", lineHeight: 1 }}>
+              {flagEmoji(selected.iso2)}
+            </span>
             <span style={{ flex: 1 }}>{selected.name}</span>
           </>
         ) : (
           <span style={{ color: colors.textFaint }}>Select passport…</span>
         )}
-        <span style={{ color: colors.textFaint, fontSize: "0.7rem", marginLeft: "auto" }}>▾</span>
+        <span
+          style={{
+            color: colors.textFaint,
+            fontSize: "0.7rem",
+            marginLeft: "auto",
+          }}
+        >
+          ▾
+        </span>
       </button>
 
       {open && (
@@ -95,7 +124,7 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
             background: colors.card,
             border: `1px solid ${colors.border}`,
             borderRadius: "6px",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
+            boxShadow: "0 4px 16px var(--scrim)",
             zIndex: 100,
             overflow: "hidden",
           }}
@@ -115,7 +144,7 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
                 borderRadius: "4px",
                 background: colors.bg,
                 color: colors.text,
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: FONT_MONO,
                 fontSize: "0.8rem",
                 outline: "none",
                 boxSizing: "border-box",
@@ -132,7 +161,13 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
             }}
           >
             {filtered.length === 0 ? (
-              <li style={{ padding: "10px 14px", color: colors.textFaint, fontSize: "0.85rem" }}>
+              <li
+                style={{
+                  padding: "10px 14px",
+                  color: colors.textFaint,
+                  fontSize: "0.85rem",
+                }}
+              >
                 No results
               </li>
             ) : (
@@ -153,16 +188,18 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
                     cursor: "pointer",
                     background:
                       c.iso3 === passport
-                        ? `${colors.accent}22`
+                        ? fade(colors.accent, 13)
                         : "transparent",
                     color: c.iso3 === passport ? colors.accent : colors.text,
                     fontSize: "0.88rem",
-                    fontFamily: "'Source Serif 4', Georgia, serif",
+                    fontFamily: FONT_UI,
                   }}
                   onMouseEnter={(e) => {
                     if (c.iso3 !== passport)
-                      (e.currentTarget as HTMLElement).style.background =
-                        `${colors.border}88`;
+                      (e.currentTarget as HTMLElement).style.background = fade(
+                        colors.border,
+                        53,
+                      );
                   }}
                   onMouseLeave={(e) => {
                     if (c.iso3 !== passport)
@@ -170,7 +207,9 @@ export default function PassportSelector({ passport, onPassportChange, colors }:
                         "transparent";
                   }}
                 >
-                  <span style={{ fontSize: "1.1rem", lineHeight: 1 }}>{flagEmoji(c.iso2)}</span>
+                  <span style={{ fontSize: "1.1rem", lineHeight: 1 }}>
+                    {flagEmoji(c.iso2)}
+                  </span>
                   <span>{c.name}</span>
                 </li>
               ))

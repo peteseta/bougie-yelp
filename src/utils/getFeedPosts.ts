@@ -1,30 +1,40 @@
-import type { CollectionEntry } from "astro:content";
-import getSortedPosts from "./getSortedPosts";
+import { getCollection, type CollectionEntry } from "astro:content";
 import getPostType from "./getPostType";
-export type FeedFilter = "all" | "writing" | "weblog" | "devlog";
+import getSortedPosts from "./getSortedPosts";
+
+type Post = CollectionEntry<"blog">;
+export type FeedName = "all" | ReturnType<typeof getPostType>;
+
+interface FilterInfo {
+  id: FeedName;
+  /** In the row of filters. */
+  label: string;
+  /** Above the list of posts. */
+  title: string;
+}
+
+export const FILTERS: FilterInfo[] = [
+  { id: "all", label: "all", title: "Recent posts" },
+  { id: "writing", label: "writings", title: "Writings" },
+  { id: "weblog", label: "weblogs", title: "Weblogs" },
+  { id: "devlog", label: "devlogs", title: "Devlogs" },
+];
 export const FEED_PAGE_SIZE = 25;
-export function getFeedPosts(
-  posts: CollectionEntry<"blog">[],
-  filter: FeedFilter,
-) {
-  const sorted = getSortedPosts(posts);
-  const selected =
-    filter === "all" || filter === "writing"
-      ? sorted.filter(
-          (post) => getPostType(post) === "writing" && post.data.featured,
-        )
-      : [];
-  const selectedIds = new Set(selected.map((post) => post.id));
+
+/** The posts in a feed, and the featured writing that sits above it. */
+export async function getFeedPosts(filter: FeedName) {
+  const posts = getSortedPosts(await getCollection("blog"));
+  const showsFeatured = filter === "all" || filter === "writing";
+  const isFeatured = (post: Post) =>
+    showsFeatured && !!post.data.featured && getPostType(post) === "writing";
   return {
-    selected,
-    posts: sorted.filter(
+    featured: posts.filter(isFeatured),
+    posts: posts.filter(
       (post) =>
-        (filter === "all" || getPostType(post) === filter) &&
-        !selectedIds.has(post.id),
+        (filter === "all" || getPostType(post) === filter) && !isFeatured(post),
     ),
   };
 }
-export function feedRoute(filter: FeedFilter, page: number) {
-  const base = filter === "all" ? "" : `/${filter}`;
-  return `${base}${page > 1 ? `/${page}` : ""}/`;
-}
+
+export const feedRoute = (filter: FeedName) =>
+  filter === "all" ? "/blog/" : `/blog/${filter}/`;

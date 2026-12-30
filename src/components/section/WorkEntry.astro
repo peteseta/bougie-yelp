@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import { getEntry, render, type CollectionEntry } from "astro:content";
+import Split from "./Split.astro";
+
+interface Props {
+  entry: CollectionEntry<"work">;
+}
+const { entry } = Astro.props;
+const { name, role, dates, link, image, devlog } = entry.data;
+const { Content } = await render(entry);
+const post = devlog && (await getEntry(devlog));
+---
+
+<Split title={name}>
+  <p slot="details">
+    {role}<br />{dates}
+    {
+      link && (
+        <>
+          <br />
+          <a href={link.href}>{link.label}</a>
+        </>
+      )
+    }
+  </p>
+  <div class="text">
+    <Content />
+    {
+      post && (
+        <p>
+          <a href={`/posts/${post.id}/`}>Read the whole devlog</a>
+        </p>
+      )
+    }
+  </div>
+  {
+    image && (
+      <Image
+        class="image"
+        src={image.src}
+        alt={image.alt}
+        layout="constrained"
+        width={1440}
+      />
+    )
+  }
+</Split>
+
+<style>
+  .text {
+    font: 400 1.125rem/1.6 var(--font-reading);
+  }
+  .text :global(p + p) {
+    margin-top: 14px;
+  }
+  .text :global(h3) {
+    margin: 32px 0 8px;
+    font: 700 1.0625rem/1.3 var(--font-ui);
+  }
+  .image {
+    margin-top: 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+</style>

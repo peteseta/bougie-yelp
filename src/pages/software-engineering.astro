@@ -1,0 +1,33 @@
+---
+import Lead from "@components/section/Lead.astro";
+import LinkList from "@components/section/LinkList.astro";
+import PostList from "@components/section/PostList.astro";
+import Split from "@components/section/Split.astro";
+import WorkEntry from "@components/section/WorkEntry.astro";
+import SectionLayout from "@layouts/SectionLayout.astro";
+import getSectionPosts from "@utils/getSectionPosts";
+import { getCollection } from "astro:content";
+
+const work = (await getCollection("work")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const { writing, links } = await getSectionPosts("software-engineering");
+---
+
+<SectionLayout section="software-engineering">
+  <Lead>
+    Here are some things that I’ve built, and some that I wish I had.
+  </Lead>
+  {work.map((entry) => <WorkEntry {entry} />)}
+  {
+    writing.length > 0 && (
+      <Split title="Things that I’ve written">
+        <PostList posts={writing} compact />
+      </Split>
+    )
+  }
+  <Split title="Things that I find cool">
+    <p slot="details">Made by other people</p>
+    <LinkList posts={links} />
+  </Split>
+</SectionLayout>

@@ -1,0 +1,29 @@
+---
+import { formatShortDate } from "@utils/formatDate";
+import getPostType from "@utils/getPostType";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+const { post } = Astro.props;
+const { title, pubDatetime, description } = post.data;
+---
+
+<article class="feed-entry">
+  <div class="meta">
+    <time datetime={pubDatetime.toISOString()}
+      >{formatShortDate(pubDatetime)}</time
+    > · {getPostType(post)}
+  </div>
+  <h3><a href={`/posts/${post.id}/`}>{title}</a></h3>
+  <p>{description}</p>
+</article>
+
+<style>
+  p {
+    margin-top: 0.4rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+</style>

@@ -1,0 +1,282 @@
+---
+import SongTable from "@components/music/SongTable.astro";
+import SectionLayout from "@layouts/SectionLayout.astro";
+import { formatCalendarDate } from "@utils/formatDate";
+import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+
+/* Written like an encyclopedia article, in structure and voice. */
+const SPOTIFY = "https://open.spotify.com";
+type Release = CollectionEntry<"releases">;
+
+const releases = (await getCollection("releases")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const groups = [
+  { heading: "Albums", kind: "Album" },
+  { heading: "EPs", kind: "EP" },
+  { heading: "Singles", kind: "Single" },
+].map(({ heading, kind }) => ({
+  heading,
+  releases: releases.filter(({ data }) => data.kind === kind),
+}));
+
+const albumHref = ({ id }: Release) => `${SPOTIFY}/album/${id}`;
+const references = await Promise.all(
+  [
+    "6gznvdZ8aSKdgp3OL2b4j8",
+    "01fLBUexjyLrN4DkX70tug",
+    "2UqHCOJaDunnFJimHjy3DF",
+    "1paAmpQsxChHLrB0qXzjvs",
+  ].map(async (id) => {
+    const release = await getEntry("releases", id);
+    if (!release) throw new Error(`No release with the id ${id}`);
+    return release;
+  }),
+);
+const contents = [
+  { id: "discography", label: "Discography" },
+  { id: "songs", label: "Songs and credits" },
+  { id: "references", label: "References" },
+  { id: "external-links", label: "External links" },
+];
+---
+
+<SectionLayout section="music" heading={false}>
+  <article>
+    <h1>Pete Seta production discography</h1>
+    <aside class="box">
+      <h2>Pete Seta</h2>
+      <dl>
+        <dt>Also known as</dt><dd>Pete Setabandhu</dd>
+        <dt>Occupations</dt>
+        <dd>Producer<br />Mixing engineer<br />Mastering engineer</dd>
+        <dt>Based in</dt><dd>Vancouver<br />Bangkok</dd>
+        <dt>Years active</dt><dd>2018 to present</dd>
+        <dt>Works with</dt>
+        <dd>Blanket Theory<br />Maud<br />WLLIS<br />BELT</dd>
+        <dt>Tools</dt><dd>Ableton Live<br />Logic Pro<br />Cubase</dd>
+      </dl>
+    </aside>
+    <p>
+      <b>Pete Seta</b> is a record producer based in Vancouver and Bangkok. He also
+      works as a mixing and mastering engineer. He has produced music since about
+      2018. In June 2022, he released his first song on Spotify, “Paradise”, with
+      Maud and WLLIS.&NoBreak;<sup
+        ><a href="#ref-1" aria-label="Reference 1">[1]</a></sup
+      > The three of them released an album called <cite>Virtues</cite> in September
+      2023.&NoBreak;<sup><a href="#ref-2" aria-label="Reference 2">[2]</a></sup>
+    </p>
+    <p>
+      He started working with professional clients in August 2024. Since then,
+      he has mixed and mastered an EP by BELT called <cite>The First Notch</cite
+      >.&NoBreak;<sup><a href="#ref-3" aria-label="Reference 3">[3]</a></sup> He has
+      also produced, mixed and mastered an EP by Blanket Theory called <cite
+        >Blanket Theory 1</cite
+      >.&NoBreak;<sup><a href="#ref-4" aria-label="Reference 4">[4]</a></sup>
+    </p>
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        {
+          contents.map(({ id, label }) => (
+            <li>
+              <a href={`#${id}`}>{label}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <h2 id="discography">Discography</h2>
+    {
+      groups.map(({ heading, releases }) => (
+        <Fragment>
+          <h3>{heading}</h3>
+          <ul>
+            {releases.map((release) => (
+              <li>
+                <cite>
+                  <a href={albumHref(release)}>{release.data.title}</a>
+                </cite>{" "}
+                {`by ${release.data.artists} (${formatCalendarDate(release.data.date)})`}
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      ))
+    }
+
+    <h2 id="songs">Songs and credits</h2>
+    <SongTable releases={releases.filter(({ data }) => data.inTable)} />
+    <p class="small">
+      This table leaves out two songs on <cite>Virtues</cite> because he isn’t credited
+      on them.
+    </p>
+
+    <h2 id="references">References</h2>
+    <ol class="references">
+      {
+        references.map((release, i) => (
+          <li id={`ref-${i + 1}`}>
+            “<a href={albumHref(release)}>{release.data.title}</a>”. Spotify.
+            Retrieved 30 December 2026.
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 id="external-links">External links</h2>
+    <ul class="external">
+      <li>
+        <a href={`${SPOTIFY}/artist/464E8SAE5JK6cdJkQufFJQ`}>Pete Seta</a> on Spotify
+      </li>
+      <li>
+        <a href={`${SPOTIFY}/playlist/7g3cxHkRpMEZfmA0No0CVr`}
+          >Selected discography</a
+        >, a playlist
+      </li>
+    </ul>
+  </article>
+</SectionLayout>
+
+<style>
+  article {
+    --font-heading: Georgia, "Times New Roman", serif;
+    --font-body: Arial, Helvetica, sans-serif;
+    font: 16px/26px var(--font-body);
+  }
+  article :global(a) {
+    color: var(--link-wiki);
+    text-decoration: none;
+  }
+  article :global(a:hover) {
+    text-decoration: underline;
+  }
+  .references a,
+  .external a {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  p {
+    margin-bottom: 13px;
+  }
+  h1 {
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line-strong);
+    font: 400 clamp(27px, 2.7vw, 34px) / 1.25 var(--font-heading);
+  }
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    scroll-margin-top: 20px;
+  }
+  h2 {
+    overflow: hidden;
+    margin: 39px 0 13px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 32px;
+  }
+  h3 {
+    margin: 20px 0 4px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+  h2 + h3 {
+    margin-top: 0;
+  }
+  ul,
+  ol {
+    padding-left: 22px;
+  }
+  ul {
+    list-style: disc;
+  }
+  .references {
+    list-style: decimal;
+  }
+  li {
+    padding-left: 2px;
+  }
+  sup {
+    margin-left: 1px;
+    font-size: 12px;
+    line-height: 0;
+  }
+
+  /* The boxes and the table share one border, one padding and one text size. */
+  .box,
+  .toc {
+    padding: 14px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .box h2,
+  .toc h2 {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: 700 15px/22px var(--font-body);
+  }
+  .box {
+    float: right;
+    width: 300px;
+    margin: 6px 0 26px 32px;
+  }
+  .box h2 {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 17px;
+    text-align: center;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  dt {
+    font-weight: 700;
+  }
+  .toc {
+    display: inline-block;
+    min-width: 190px;
+    margin-top: 7px;
+  }
+  .toc ol {
+    margin-top: 4px;
+    padding: 0;
+    counter-reset: contents;
+  }
+  .toc li {
+    padding: 0;
+    counter-increment: contents;
+  }
+  .toc li::before {
+    content: counter(contents);
+    display: inline-block;
+    width: 20px;
+    color: var(--ink-soft);
+  }
+  .small {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 760px) {
+    .box {
+      float: none;
+      width: auto;
+      margin: 0 0 20px;
+    }
+  }
+</style>

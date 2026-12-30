@@ -1,0 +1,98 @@
+---
+interface Props {
+  /** The next page of posts, if there is one. */
+  next?: string;
+}
+const { next } = Astro.props;
+---
+
+<div data-feed-list>
+  <slot />
+</div>
+<div class="more meta">
+  <p role="status" data-feed-status></p>
+  {
+    next && (
+      <a href={next} data-feed-next>
+        Older posts →
+      </a>
+    )
+  }
+</div>
+
+<style>
+  .more p:not(:empty) {
+    margin-bottom: 0.75rem;
+  }
+</style>
+
+<script>
+  /*
+   * Loads the next page as the end of the list gets close, and moves its posts
+   * into this one. Without a script, "Older posts" is an ordinary link.
+   */
+  let stop = () => {};
+
+  function start() {
+    stop();
+    const list = document.querySelector<HTMLElement>("[data-feed-list]");
+    const status = document.querySelector<HTMLElement>("[data-feed-status]");
+    const next = document.querySelector<HTMLAnchorElement>("[data-feed-next]");
+    if (!list || !status || !next) return;
+
+    const controller = new AbortController();
+    let loading = false;
+
+    const load = async () => {
+      if (loading) return;
+      loading = true;
+      list.setAttribute("aria-busy", "true");
+      status.textContent = "Loading older posts…";
+      try {
+        const response = await fetch(next.href, { signal: controller.signal });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const page = new DOMParser().parseFromString(
+          await response.text(),
+          "text/html",
+        );
+        const posts = page.querySelector("[data-feed-list]");
+        if (!posts) throw new Error("The next page has no feed");
+        if (controller.signal.aborted) return;
+        list.append(...posts.children);
+        status.textContent = "";
+
+        const following = page.querySelector("[data-feed-next]");
+        observer.unobserve(next);
+        if (following) {
+          next.href = following.getAttribute("href")!;
+          // Starts over, in case the end of the list is still in view.
+          observer.observe(next);
+        } else next.remove();
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        observer.disconnect();
+        status.textContent =
+          "Couldn’t load more posts. Use the link below to continue.";
+        console.error("Loading older posts failed:", error);
+      } finally {
+        loading = false;
+        list.removeAttribute("aria-busy");
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) void load();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(next);
+    stop = () => {
+      controller.abort();
+      observer.disconnect();
+    };
+  }
+
+  document.addEventListener("astro:before-swap", () => stop());
+  document.addEventListener("astro:page-load", start);
+</script>

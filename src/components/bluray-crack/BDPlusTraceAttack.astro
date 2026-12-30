@@ -1,5 +1,5 @@
 ---
-
+import "@styles/chart-palette.css";
 ---
 
 <div class="bdplus-trace">
@@ -169,22 +169,26 @@
 
 <style is:global>
   .bdplus-trace {
-    --bdpt-bg: rgb(var(--color-fill));
-    --bdpt-bg-card: rgba(var(--color-card), 0.2);
-    --bdpt-text: rgb(var(--color-text-base));
-    --bdpt-text-dim: rgba(var(--color-text-base), 0.7);
-    --bdpt-text-faint: rgba(var(--color-text-base), 0.45);
-    --bdpt-border: rgb(var(--color-border));
-    --bdpt-accent: rgb(var(--color-accent));
-    --bdpt-accent-bg: rgba(var(--color-accent), 0.12);
-    --bdpt-success: #1d9e75;
-    --bdpt-success-bg: rgba(29, 158, 117, 0.12);
-    --bdpt-warn: #c97b2b;
-    --bdpt-warn-bg: rgba(201, 123, 43, 0.12);
-    --bdpt-danger: #c94040;
-    --bdpt-danger-bg: rgba(201, 64, 64, 0.12);
-    --bdpt-danger-border: rgba(201, 64, 64, 0.4);
-    --bdpt-mono: "IBM Plex Mono", monospace;
+    --bdpt-bg: var(--paper);
+    --bdpt-bg-card: var(--surface);
+    --bdpt-text: var(--ink);
+    --bdpt-text-dim: var(--ink-soft);
+    --bdpt-text-faint: var(--ink-muted);
+    --bdpt-border: var(--line);
+    --bdpt-accent: var(--accent);
+    --bdpt-accent-bg: var(--accent-soft);
+    --bdpt-success: var(--status-good);
+    --bdpt-success-bg: color-mix(in srgb, var(--status-good) 12%, transparent);
+    --bdpt-warn: var(--status-warn);
+    --bdpt-warn-bg: color-mix(in srgb, var(--status-warn) 12%, transparent);
+    --bdpt-danger: var(--status-bad);
+    --bdpt-danger-bg: color-mix(in srgb, var(--status-bad) 12%, transparent);
+    --bdpt-danger-border: color-mix(
+      in srgb,
+      var(--status-bad) 40%,
+      transparent
+    );
+    --bdpt-mono: var(--font-code);
     --bdpt-radius: 6px;
     margin: 1.5em 0;
     font-size: 14px;
@@ -330,9 +334,9 @@
     font-weight: 500;
     padding: 1px 8px;
     border-radius: var(--bdpt-radius);
-    background: rgba(29, 158, 117, 0.08);
+    background: color-mix(in srgb, var(--status-good) 8%, transparent);
     color: var(--bdpt-success);
-    border: 0.5px solid rgba(29, 158, 117, 0.25);
+    border: 0.5px solid color-mix(in srgb, var(--status-good) 25%, transparent);
     margin: 3px 0 0;
     font-family: var(--bdpt-mono);
   }
@@ -445,22 +449,20 @@
 
 <script is:inline>
   (function () {
-    var msgs = document.getElementById("bdpt-msgs");
+    const msgs = document.getElementById("bdpt-msgs");
     if (!msgs) return;
 
-    var totalSteps = 7;
-    var step = -1;
+    const totalSteps = 7;
+    let step = -1;
 
-    var pillsEl = document.getElementById("bdpt-pills");
-    for (var i = 0; i < totalSteps; i++) {
-      var p = document.createElement("button");
+    const pillsEl = document.getElementById("bdpt-pills");
+    for (let i = 0; i < totalSteps; i++) {
+      const p = document.createElement("button");
       p.className = "bdpt-pill";
       p.setAttribute("aria-label", "Step " + (i + 1));
-      (function (idx) {
-        p.onclick = function () {
-          goTo(idx);
-        };
-      })(i);
+      p.onclick = function () {
+        goTo(i);
+      };
       pillsEl.appendChild(p);
     }
 

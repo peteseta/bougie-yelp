@@ -1,0 +1,227 @@
+---
+import { SECTIONS, sectionHref, type SectionId } from "@data/sections";
+import getFeaturedPost from "@utils/getFeaturedPost";
+import BackIcon from "./BackIcon.astro";
+
+interface Props {
+  /** The section this page belongs to. Leave it out on the home page. */
+  current?: SectionId;
+}
+
+/*
+ * The five big words. It's a plain list of links until the script loads and
+ * each word gets its own drawing: see scripts/menu. The element stays in place
+ * between pages, so a word can grow from the menu into a page heading.
+ */
+const { current } = Astro.props;
+const featured = await getFeaturedPost();
+---
+
+<nav
+  class="menu"
+  aria-label="Sections"
+  data-menu
+  data-open={current && ""}
+  transition:persist="menu"
+>
+  <a class="back" href="/" data-menu-back tabindex={current ? undefined : -1}>
+    <BackIcon />back
+  </a>
+  <ul>
+    {
+      SECTIONS.map(({ id, label, lines }) => (
+        <li data-section={id} data-lines={JSON.stringify(lines)}>
+          <a
+            href={sectionHref(id)}
+            aria-label={label}
+            aria-current={id === current ? "page" : undefined}
+          >
+            <span class="word" aria-hidden="true">
+              {label}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    featured && (
+      <p class="featured" data-menu-featured>
+        <canvas aria-hidden="true" />
+        featured: <a href={`/posts/${featured.id}/`}>{featured.data.title}</a>
+      </p>
+    )
+  }
+</nav>
+
+<style>
+  .menu {
+    /* menu.ts reads the largest size from here and works out the rest. */
+    --em: min(96px, var(--content-width) / 12.2);
+    --idle: max(20px, var(--em) / 2.2);
+    position: relative;
+    z-index: 3;
+    width: var(--content-width);
+    margin: max(28px, (100svh - 6.3 * var(--idle)) * 0.47) auto 0;
+    font-family: var(--font-ui);
+    font-size: var(--em);
+    line-height: 1.1;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
+  }
+  .menu[data-open] {
+    margin-top: max(64px, 8.5svh);
+  }
+  @media (max-width: 578px) {
+    .menu {
+      --em: min(96px, var(--content-width) / 6.8);
+    }
+  }
+
+  /* Before the script loads */
+  .menu:not([data-ready]) li {
+    padding-block: 0.08em;
+    font-size: var(--idle);
+    font-weight: 580;
+    color: var(--ink-idle);
+  }
+  .menu:not([data-ready]) a:hover {
+    color: var(--ink);
+  }
+  .menu[data-open]:not([data-ready]) li {
+    padding-block: 0.17em;
+    font-size: inherit;
+    font-weight: 760;
+    color: var(--ink);
+  }
+  .menu[data-open]:not([data-ready]) li:not(:has([aria-current])) {
+    display: none;
+  }
+
+  .menu[data-ready] li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+  }
+  .menu[data-ready] li a {
+    white-space: nowrap;
+  }
+  li a {
+    position: relative;
+    display: block;
+    text-decoration: none;
+  }
+  li a:focus-visible {
+    outline-width: 5px;
+    outline-offset: 0.08em;
+    border-radius: 0.14em;
+  }
+  .word {
+    display: block;
+  }
+
+  .back {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    padding-right: 16px;
+    font-size: 19px;
+    font-weight: 420;
+    line-height: 1;
+    color: var(--ink-muted);
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity 0.16s,
+      transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1),
+      visibility 0s 0.16s;
+  }
+  .back:hover {
+    color: var(--ink);
+  }
+  .menu[data-open] .back {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0.2s, 0.2s, 0s;
+  }
+
+  .featured {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    margin: 0;
+    font-size: max(15px, var(--idle) * 0.46);
+    font-weight: 450;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .featured canvas {
+    position: absolute;
+    left: 0;
+    max-width: none;
+  }
+  .featured a {
+    color: var(--ink);
+    text-underline-offset: 5px;
+  }
+  .featured[data-live] a {
+    pointer-events: auto;
+  }
+  .menu:not([data-ready]) .featured,
+  .menu[data-open] .featured {
+    visibility: hidden;
+  }
+
+  /* Added by the script */
+  .menu :global(li canvas) {
+    position: absolute;
+    max-width: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .menu :global(.cipher) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    font-family: var(--font-code);
+    font-weight: 700;
+    visibility: hidden;
+  }
+  .menu :global(.cipher i) {
+    display: inline-block;
+    font-style: normal;
+    text-align: center;
+  }
+  .menu :global(.cipher .scrambled) {
+    color: var(--letter);
+  }
+  .menu :global(.cipher .filled) {
+    background: var(--letter);
+    color: var(--cipher-on-fill);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import "../../scripts/menu";
+</script>

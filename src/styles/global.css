@@ -1,0 +1,124 @@
+@import "./tokens.css";
+@import "./menu-palette.css";
+
+/* In a layer, so that any component's own styles win over these. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    overflow-y: scroll;
+    overflow-anchor: none;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    /* Keeps the menu's top margin inside, so the home page doesn't scroll. */
+    display: flow-root;
+    min-height: 100svh;
+    overflow-x: clip;
+    background: var(--paper);
+    color: var(--ink);
+    font: 450 17px/1.5 var(--font-ui);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.2;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  video,
+  canvas,
+  svg,
+  iframe {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: var(--underline);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-code);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Small rounded text for dates, sources and other details. */
+  .meta {
+    font: 450 0.875rem/1.5 var(--font-ui);
+    color: var(--ink-muted);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

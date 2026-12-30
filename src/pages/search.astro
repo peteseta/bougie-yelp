@@ -1,40 +1,9 @@
 ---
-import { getCollection } from "astro:content";
+import SearchBox from "@components/SearchBox.astro";
 import { SITE } from "@config";
-import Layout from "@layouts/Layout.astro";
-import Header from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
-import Search from "@components/Search.astro";
-import getSortedPosts from "@utils/getSortedPosts";
-
-const posts = await getCollection("blog");
-const sortedPosts = getSortedPosts(posts);
+import PageLayout from "@layouts/PageLayout.astro";
 ---
 
-<Layout title={`Search | ${SITE.title}`}>
-  <Header />
-  <main id="main-content" class="search-page">
-    <h1>Search</h1>
-    <Search posts={sortedPosts} />
-  </main>
-  <Footer />
-</Layout>
-
-<style>
-  .search-page {
-    width: 100%;
-    max-width: 1020px;
-    margin-inline: auto;
-    padding: 0 3.875rem 3rem;
-  }
-  h1 {
-    margin-bottom: 1.5rem;
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
-  @media (max-width: 767px) {
-    .search-page {
-      padding-inline: 1.5rem;
-    }
-  }
-</style>
+<PageLayout title={`Search | ${SITE.title}`} heading="Search">
+  <SearchBox />
+</PageLayout>

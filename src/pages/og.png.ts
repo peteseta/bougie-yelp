@@ -1,7 +1,4 @@
 import type { APIRoute } from "astro";
-import { generateOgImageForSite } from "@utils/generateOgImages";
+import { renderMenuPreview } from "../og/menu";
 
-export const GET: APIRoute = async () =>
-  new Response(await generateOgImageForSite(), {
-    headers: { "Content-Type": "image/png" },
-  });
+export const GET: APIRoute = () => renderMenuPreview();

@@ -1,11 +1,9 @@
 import type { MetricKey } from "./hdimog-types";
-import { METRIC_META } from "./hdimog-utils";
-import type { HDIMogColors } from "./hdimog-utils";
+import { COLORS as colors, METRIC_META, FONT_MONO } from "./hdimog-utils";
 
 interface Props {
   metric: MetricKey;
   onMetricChange: (m: MetricKey) => void;
-  colors: HDIMogColors;
 }
 
 const METRICS: MetricKey[] = [
@@ -16,11 +14,7 @@ const METRICS: MetricKey[] = [
   "co2PerCapita",
 ];
 
-export default function MetricSelector({
-  metric,
-  onMetricChange,
-  colors,
-}: Props) {
+export default function MetricSelector({ metric, onMetricChange }: Props) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
       {METRICS.map((key) => {
@@ -32,7 +26,7 @@ export default function MetricSelector({
             onClick={() => onMetricChange(key)}
             title={meta.description}
             style={{
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: FONT_MONO,
               fontSize: "0.72rem",
               fontWeight: active ? 600 : 400,
               padding: "11px 10px",

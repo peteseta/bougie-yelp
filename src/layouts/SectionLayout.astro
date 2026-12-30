@@ -1,0 +1,61 @@
+---
+import SectionNav from "@components/layout/SectionNav.astro";
+import SiteTools from "@components/layout/SiteTools.astro";
+import { SITE } from "@config";
+import { getSection, type SectionId } from "@data/sections";
+import Layout from "./Layout.astro";
+
+interface Props {
+  /** Leave it out for the home page. */
+  section?: SectionId;
+  title?: string;
+  description?: string;
+  /** Turn off when the page has its own h1. */
+  heading?: boolean;
+}
+
+const { section, heading = true, ...props } = Astro.props;
+const info = section && getSection(section);
+const title =
+  props.title ?? (info ? `${info.label} | ${SITE.title}` : SITE.title);
+const description = props.description ?? info?.description ?? SITE.desc;
+const ogImage = section ? `/og/${section}.png` : undefined;
+---
+
+<Layout {title} {description} {ogImage}>
+  <SectionNav current={section} />
+  <div class:list={["tools", { open: section }]}>
+    <SiteTools search={section === "blog"} />
+  </div>
+  <main id="main-content" class:list={{ page: section }}>
+    {heading && <h1 class="sr-only">{info?.label ?? SITE.title}</h1>}
+    <slot />
+  </main>
+</Layout>
+
+<style>
+  .page {
+    width: var(--content-width);
+    margin: 0 auto;
+    padding: 40px 0 140px;
+  }
+  .tools {
+    position: absolute;
+    top: max(20px, 8.5svh - 44px);
+    right: calc((100vw - var(--content-width)) / 2);
+    z-index: 4;
+  }
+  .arriving {
+    animation: arrive 0.25s 0.3s backwards;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arriving {
+      animation: none;
+    }
+  }
+</style>

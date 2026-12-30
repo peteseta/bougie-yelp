@@ -1,0 +1,23 @@
+/* Colors for charts and diagrams inside posts. */
+:root {
+  --chart-green: light-dark(#4a8c5c, #6aae78);
+  --chart-blue: light-dark(#4a6e8c, #6a94ad);
+  --chart-purple: light-dark(#6e4a8c, #9a78ba);
+  --chart-amber: light-dark(#c49030, #d9a84a);
+  --chart-red: light-dark(#c44d2b, #d9654a);
+  --chart-rose: light-dark(#8c4a4a, #ad6a6a);
+  --chart-olive: light-dark(#8c7a4a, #ad9a6a);
+  --chart-pink: light-dark(#d94f7a, #e27396);
+  --chart-brown: light-dark(#c9884a, #d39c66);
+  --chart-periwinkle: light-dark(#7a8fbb, #92a5cc);
+  --chart-moss: light-dark(#6a9e5e, #82b376);
+  --chart-mauve: light-dark(#bb6e99, #cb89ad);
+  --chart-violet: light-dark(#8a7abb, #a294cd);
+  --chart-teal: light-dark(#5ea0a0, #78b5b5);
+  --chart-sand: light-dark(#a09070, #b5a688);
+  --chart-empty: light-dark(#d3d6da, #33363c);
+
+  --status-good: light-dark(#17805e, #45c199);
+  --status-warn: light-dark(#a8621c, #dd9a52);
+  --status-bad: light-dark(#c13838, #ea7a7a);
+}

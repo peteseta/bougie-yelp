@@ -1,0 +1,82 @@
+---
+import FeaturedPosts from "@components/feed/FeaturedPosts.astro";
+import FeedCard from "@components/feed/FeedCard.astro";
+import FeedFilter from "@components/feed/FeedFilter.astro";
+import InfiniteFeed from "@components/feed/InfiniteFeed.astro";
+import { SITE } from "@config";
+import { FILTERS, getFeedPosts, type FeedName } from "@utils/getFeedPosts";
+import type { Page } from "astro";
+import type { CollectionEntry } from "astro:content";
+import SectionLayout from "./SectionLayout.astro";
+
+interface Props {
+  filter: FeedName;
+  page: Page<CollectionEntry<"blog">>;
+}
+const { filter, page } = Astro.props;
+const info = FILTERS.find(({ id }) => id === filter)!;
+const featured =
+  page.currentPage === 1 ? (await getFeedPosts(filter)).featured : [];
+const title = filter === "all" ? undefined : `${info.title} | ${SITE.title}`;
+---
+
+<SectionLayout section="blog" {title}>
+  <div class="feed">
+    {featured.length > 0 && <FeaturedPosts posts={featured} />}
+    <section class="posts" aria-labelledby="posts-heading" data-posts>
+      <div class="heading">
+        <h2 id="posts-heading">{info.title}</h2>
+        <FeedFilter {filter} />
+      </div>
+      <InfiniteFeed next={page.url.next}>
+        {page.data.map((post) => <FeedCard {post} />)}
+      </InfiniteFeed>
+    </section>
+  </div>
+</SectionLayout>
+
+<style>
+  .feed {
+    font: 400 1.0625rem/1.45 var(--font-reading);
+  }
+  .posts {
+    min-height: calc(100svh - 2rem);
+  }
+  .heading {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 1.6rem;
+    padding: 1.1rem 0 0.5rem;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--paper);
+    font-family: var(--font-ui);
+  }
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 680;
+    line-height: 1.4;
+  }
+  .posts :global(.feed-entry) {
+    max-width: var(--measure);
+    margin-bottom: 2rem;
+  }
+  .posts :global(.feed-entry h3) {
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .posts :global(.feed-entry h3 a) {
+    text-decoration-color: transparent;
+  }
+  .posts :global(.feed-entry h3 a:hover) {
+    text-decoration-color: currentColor;
+  }
+</style>

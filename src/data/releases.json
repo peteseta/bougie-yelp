@@ -1,0 +1,184 @@
+[
+  {
+    "id": "1paAmpQsxChHLrB0qXzjvs",
+    "title": "Blanket Theory 1",
+    "kind": "EP",
+    "artists": "Blanket Theory",
+    "date": "2025-10-01",
+    "role": "Production, mixing, mastering",
+    "songs": [
+      {
+        "title": "Anything’s Better",
+        "length": "3:13",
+        "track": "7cdPI45ayg1TzpCsmVJQVm"
+      },
+      {
+        "title": "IWYB",
+        "length": "3:35",
+        "track": "3lNlKW0YmA9G6cb5ljF7x5"
+      },
+      {
+        "title": "Afraid",
+        "length": "2:48",
+        "track": "2XDsWa6n5m0FfRbUysAfBL"
+      },
+      {
+        "title": "Afraid (slowed)",
+        "length": "3:04",
+        "track": "4yDAyeRBnS0BNb7oPe0pot"
+      },
+      {
+        "title": "Candy (bonus track)",
+        "length": "1:32",
+        "track": "4NDpht7owWEmtj1oVYoEbZ"
+      }
+    ]
+  },
+  {
+    "id": "3Ts7xfslnaMy0m5lNRqP7F",
+    "title": "Anything’s Better",
+    "kind": "Single",
+    "artists": "Blanket Theory",
+    "date": "2025-07-18",
+    "role": "Production, mixing, mastering",
+    "inTable": false,
+    "songs": [
+      {
+        "title": "Anything’s Better",
+        "length": "3:13",
+        "track": "2zbkeyk1PRizlaUEkn3i5V"
+      }
+    ]
+  },
+  {
+    "id": "2UqHCOJaDunnFJimHjy3DF",
+    "title": "The First Notch",
+    "kind": "EP",
+    "artists": "BELT",
+    "date": "2025-02-03",
+    "role": "Mixing, mastering",
+    "songs": [
+      {
+        "title": "Mother",
+        "length": "4:42",
+        "track": "7tH4BXMSfIdwlUrT5ljPhL"
+      },
+      {
+        "title": "Forsaken Paradise",
+        "length": "4:01",
+        "track": "7rsPSvUOdnUFXoesc0nbhU"
+      },
+      {
+        "title": "Reverence of the Trees",
+        "length": "6:27",
+        "track": "3m0Xph4EuSAWcBlqtlWnOO"
+      }
+    ]
+  },
+  {
+    "id": "3ZuOO9rGDGIRwxoCm1NWz2",
+    "title": "who do you wanna be?",
+    "kind": "Single",
+    "artists": "Maud, Pete Seta and WLLIS",
+    "date": "2024-07-18",
+    "role": "Production, mixing, mastering",
+    "songs": [
+      {
+        "title": "on my mind",
+        "length": "2:32",
+        "track": "1Hc4VUnoeaCSjT3ZXA3kUX"
+      },
+      {
+        "title": "who do you wanna be?",
+        "length": "3:03",
+        "track": "3I8Aq5RAG5IZfp5wwPZ27u"
+      }
+    ]
+  },
+  {
+    "id": "01fLBUexjyLrN4DkX70tug",
+    "title": "Virtues",
+    "kind": "Album",
+    "artists": "Maud, Pete Seta and WLLIS",
+    "date": "2023-09-24",
+    "role": "Production, mixing, mastering",
+    "songs": [
+      {
+        "title": "Virtues",
+        "length": "3:54",
+        "track": "7mcxDDzlzEOmh0Ev6tM3tH"
+      },
+      {
+        "title": "Rose Tinted",
+        "length": "4:23",
+        "track": "0wzFWZp37uW9tL6ruybVQC"
+      },
+      {
+        "title": "Rose Tinted (Pete’s Version, demo)",
+        "length": "1:41",
+        "track": "4A7aCfV5DPzlu3VLiIkDuj"
+      },
+      {
+        "title": "Rose Tinted (WLLIS VIP Mix)",
+        "length": "2:42",
+        "track": "31hJQNByqPrbcIzMlPno2H"
+      },
+      {
+        "title": "Rose Tinted (Honeymoon Version, demo)",
+        "length": "3:11",
+        "track": "6m8s0mXs4uR4K2eTBJa8OC"
+      },
+      {
+        "title": "Interlude",
+        "length": "0:43",
+        "track": "1jvSHvBepFtu5jdyirME8y"
+      },
+      {
+        "title": "Angel (demo)",
+        "length": "2:49",
+        "track": "5GqrU9sjAbiIre5GCyMXFG"
+      },
+      {
+        "title": "Outro",
+        "length": "0:51",
+        "track": "7LHYUdMzUAbyEXGZe0STIm"
+      }
+    ]
+  },
+  {
+    "id": "293cbC6uNIFcYBB70lY1FL",
+    "title": "Rose Tinted",
+    "kind": "Single",
+    "artists": "Maud, Pete Seta and WLLIS",
+    "date": "2023-05-12",
+    "role": "Production, mixing, mastering",
+    "inTable": false,
+    "songs": [
+      {
+        "title": "Rose Tinted",
+        "length": "4:23",
+        "track": "0wzFWZp37uW9tL6ruybVQC"
+      }
+    ]
+  },
+  {
+    "id": "6gznvdZ8aSKdgp3OL2b4j8",
+    "title": "Paradise",
+    "kind": "Single",
+    "artists": "Maud, Pete Seta and WLLIS",
+    "date": "2022-06-03",
+    "role": "Production, mixing, mastering",
+    "songs": [
+      {
+        "title": "Paradise",
+        "length": "4:21",
+        "track": "0Sv9VL8P6jNrlx1MGzqEGy"
+      },
+      {
+        "title": "Paradise (WLLIS VIP Mix)",
+        "length": "4:00",
+        "track": "6YJWRJ3ncGBCevktdm2yYp"
+      }
+    ]
+  }
+]

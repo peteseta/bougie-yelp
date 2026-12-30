@@ -1,5 +1,13 @@
 import { useState, useEffect, useMemo } from "react";
-import { useTheme, useHDIMogColors, computeAccessMap, countAccess, METRIC_META } from "./hdimog-utils";
+import {
+  COLORS as colors,
+  computeAccessMap,
+  countAccess,
+  METRIC_META,
+  fade,
+  FONT_UI,
+  FONT_MONO,
+} from "./hdimog-utils";
 import { COUNTRIES_BY_ISO3 } from "./hdimog-data";
 import PassportSelector from "./PassportSelector";
 import MetricSelector from "./MetricSelector";
@@ -14,12 +22,9 @@ export default function HDIMog() {
 
   useEffect(() => setMounted(true), []);
 
-  const dark = useTheme();
-  const colors = useHDIMogColors(dark);
-
   const accessMap = useMemo(
     () => computeAccessMap(passport, metric),
-    [passport, metric]
+    [passport, metric],
   );
 
   const stats = useMemo(() => countAccess(accessMap), [accessMap]);
@@ -28,13 +33,11 @@ export default function HDIMog() {
   const meta = METRIC_META[metric];
 
   if (!mounted) {
-    return (
-      <div style={{ minHeight: "600px", opacity: 0 }} />
-    );
+    return <div style={{ minHeight: "600px", opacity: 0 }} />;
   }
 
   return (
-    <div style={{ color: colors.text, fontFamily: "'Source Serif 4', Georgia, serif" }}>
+    <div style={{ color: colors.text, fontFamily: FONT_UI }}>
       {/* Controls row */}
       <div
         style={{
@@ -45,16 +48,8 @@ export default function HDIMog() {
           marginBottom: "16px",
         }}
       >
-        <PassportSelector
-          passport={passport}
-          onPassportChange={setPassport}
-          colors={colors}
-        />
-        <MetricSelector
-          metric={metric}
-          onMetricChange={setMetric}
-          colors={colors}
-        />
+        <PassportSelector passport={passport} onPassportChange={setPassport} />
+        <MetricSelector metric={metric} onMetricChange={setMetric} />
       </div>
 
       {/* Stat bar */}
@@ -69,7 +64,7 @@ export default function HDIMog() {
             background: colors.card,
             border: `1px solid ${colors.border}`,
             borderRadius: "8px",
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: FONT_MONO,
             fontSize: "0.78rem",
           }}
         >
@@ -104,7 +99,6 @@ export default function HDIMog() {
         <WorldMap
           accessMap={accessMap}
           metric={metric}
-          colors={colors}
           onCountryClick={setPassport}
         />
       </div>
@@ -116,18 +110,21 @@ export default function HDIMog() {
           flexWrap: "wrap",
           gap: "16px",
           marginBottom: "20px",
-          fontFamily: "'IBM Plex Mono', monospace",
+          fontFamily: FONT_MONO,
           fontSize: "0.72rem",
           color: colors.textLight,
         }}
       >
         {[
-          { color: colors.accessible,   label: "accessible" },
+          { color: colors.accessible, label: "accessible" },
           { color: colors.inaccessible, label: "not accessible" },
-          { color: colors.selected,     label: "your passport" },
-          { color: colors.noData,       label: "no data" },
+          { color: colors.selected, label: "your passport" },
+          { color: colors.noData, label: "no data" },
         ].map(({ color, label }) => (
-          <span key={label} style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <span
+            key={label}
+            style={{ display: "flex", alignItems: "center", gap: "5px" }}
+          >
             <span
               style={{
                 display: "inline-block",
@@ -151,7 +148,7 @@ export default function HDIMog() {
         style={{
           marginBottom: "20px",
           padding: "8px 12px",
-          borderLeft: `3px solid ${colors.accent}44`,
+          borderLeft: `3px solid ${fade(colors.accent, 27)}`,
           color: colors.textLight,
           fontSize: "0.82rem",
           fontStyle: "italic",
@@ -164,11 +161,7 @@ export default function HDIMog() {
       </div>
 
       {/* Country list */}
-      <CountryList
-        accessMap={accessMap}
-        metric={metric}
-        colors={colors}
-      />
+      <CountryList accessMap={accessMap} metric={metric} />
     </div>
   );
 }

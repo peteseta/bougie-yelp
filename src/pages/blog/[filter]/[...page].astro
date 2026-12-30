@@ -1,0 +1,22 @@
+---
+import BlogLayout from "@layouts/BlogLayout.astro";
+import { FEED_PAGE_SIZE, FILTERS, getFeedPosts } from "@utils/getFeedPosts";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const feeds = await Promise.all(
+    FILTERS.filter(({ id }) => id !== "all").map(async ({ id }) =>
+      paginate((await getFeedPosts(id)).posts, {
+        params: { filter: id },
+        props: { filter: id },
+        pageSize: FEED_PAGE_SIZE,
+      }),
+    ),
+  );
+  return feeds.flat();
+}) satisfies GetStaticPaths;
+
+const { page, filter } = Astro.props;
+---
+
+<BlogLayout {filter} {page} />

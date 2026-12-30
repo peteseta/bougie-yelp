@@ -53,9 +53,20 @@ async function getAccessToken(): Promise<string> {
   return data.access_token;
 }
 
-export async function getPlaylistTracks(
+const playlists = new Map<string, Promise<SpotifyTrack[]>>();
+
+/** A few random tracks from a playlist: the same ones on every page. */
+export function getPlaylistTracks(playlistId: string, count = 5) {
+  const cached = playlists.get(playlistId);
+  if (cached) return cached;
+  const tracks = fetchPlaylistTracks(playlistId, count);
+  playlists.set(playlistId, tracks);
+  return tracks;
+}
+
+async function fetchPlaylistTracks(
   playlistId: string,
-  count = 5,
+  count: number,
 ): Promise<SpotifyTrack[]> {
   try {
     const token = await getAccessToken();

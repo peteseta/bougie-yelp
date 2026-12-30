@@ -1,5 +1,5 @@
 ---
-
+import "@styles/chart-palette.css";
 ---
 
 <div class="bdplus-xor">
@@ -90,18 +90,18 @@
 
 <style is:global>
   .bdplus-xor {
-    --bdpx-bg-card: rgba(var(--color-card), 0.2);
-    --bdpx-text: rgb(var(--color-text-base));
-    --bdpx-text-dim: rgba(var(--color-text-base), 0.7);
-    --bdpx-text-faint: rgba(var(--color-text-base), 0.45);
-    --bdpx-border: rgb(var(--color-border));
-    --bdpx-accent: rgb(var(--color-accent));
-    --bdpx-accent-bg: rgba(var(--color-accent), 0.12);
-    --bdpx-warn: #c97b2b;
-    --bdpx-warn-bg: rgba(201, 123, 43, 0.12);
-    --bdpx-success: #1d9e75;
-    --bdpx-success-bg: rgba(29, 158, 117, 0.12);
-    --bdpx-mono: "IBM Plex Mono", monospace;
+    --bdpx-bg-card: var(--surface);
+    --bdpx-text: var(--ink);
+    --bdpx-text-dim: var(--ink-soft);
+    --bdpx-text-faint: var(--ink-muted);
+    --bdpx-border: var(--line);
+    --bdpx-accent: var(--accent);
+    --bdpx-accent-bg: var(--accent-soft);
+    --bdpx-warn: var(--status-warn);
+    --bdpx-warn-bg: color-mix(in srgb, var(--status-warn) 12%, transparent);
+    --bdpx-success: var(--status-good);
+    --bdpx-success-bg: color-mix(in srgb, var(--status-good) 12%, transparent);
+    --bdpx-mono: var(--font-code);
     --bdpx-radius: 6px;
     margin: 1.5em 0;
     font-size: 14px;
@@ -201,7 +201,7 @@
     padding: 10px 12px;
     width: 100%;
     text-align: center;
-    background: rgb(var(--color-fill));
+    background: var(--paper);
     flex: 1;
     display: flex;
     align-items: center;
@@ -340,10 +340,10 @@
 
 <script is:inline>
   (function () {
-    var btnContainer = document.getElementById("bdpx-btns");
+    const btnContainer = document.getElementById("bdpx-btns");
     if (!btnContainer) return;
 
-    var states = [
+    const states = [
       {
         label: "No filter",
         filterHex: "0x00000000",
@@ -388,7 +388,7 @@
       },
     ];
 
-    var storedBytes = [
+    const storedBytes = [
       0x4f, 0x12, 0x03, 0xa8, 0x23, 0x91, 0x5c, 0xbe, 0x70, 0x44, 0xd1, 0x07,
       0x8a, 0x40, 0x00, 0x47,
     ];
@@ -402,19 +402,19 @@
     }
 
     function renderXorDetail(stored, filter) {
-      var fb = [
+      const fb = [
         (filter >>> 24) & 0xff,
         (filter >>> 16) & 0xff,
         (filter >>> 8) & 0xff,
         filter & 0xff,
       ];
-      var first4 = stored.slice(0, 4);
-      var html =
+      const first4 = stored.slice(0, 4);
+      let html =
         '<span class="hdr">stored</span><span class="hdr">filter</span><span class="hdr">result</span><span class="hdr">changed?</span>';
       first4.forEach(function (b, i) {
-        var f = fb[i];
-        var r = b ^ f;
-        var changed = f !== 0;
+        const f = fb[i];
+        const r = b ^ f;
+        const changed = f !== 0;
         html +=
           "<span>" + b.toString(16).toUpperCase().padStart(2, "0") + "</span>";
         html +=
@@ -435,10 +435,10 @@
       return html;
     }
 
-    var active = 0;
+    let active = 0;
 
     function render() {
-      var s = states[active];
+      const s = states[active];
       document.getElementById("bdpx-filter-val").textContent = s.filterHex;
       document.getElementById("bdpx-stored-hex").textContent =
         hexStr(storedBytes);
@@ -466,7 +466,7 @@
     }
 
     states.forEach(function (s, i) {
-      var btn = document.createElement("button");
+      const btn = document.createElement("button");
       btn.className = "bdpx-state-btn";
       btn.innerHTML =
         '<div class="bdpx-state-lbl">' +

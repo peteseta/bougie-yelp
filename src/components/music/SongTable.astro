@@ -1,0 +1,112 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PreviewButton from "./PreviewButton.astro";
+
+interface Props {
+  releases: CollectionEntry<"releases">[];
+}
+const { releases } = Astro.props;
+const KIND = { Album: "an album", EP: "an EP", Single: "a single" };
+---
+
+<div class="scroll" tabindex="0" role="region" aria-label="Songs and credits">
+  <table data-previews>
+    <thead>
+      <tr>
+        <th scope="col">Song</th>
+        <th scope="col">Length</th>
+        <th scope="col">Role</th>
+      </tr>
+    </thead>
+    {
+      releases.map(({ data }) => (
+        <tbody>
+          <tr class="release">
+            <th colspan="3" scope="rowgroup">
+              <cite>{data.title}</cite>{" "}
+              <span>
+                is {KIND[data.kind]} by {data.artists} from{" "}
+                {data.date.getUTCFullYear()}
+              </span>
+            </th>
+          </tr>
+          {data.songs.map((song) => (
+            <tr data-preview={song.preview}>
+              <td>
+                <span class="song">
+                  {song.preview && <PreviewButton title={song.title} />}
+                  <a href={`https://open.spotify.com/track/${song.track}`}>
+                    {song.title}
+                  </a>
+                </span>
+              </td>
+              <td data-length>{song.length}</td>
+              <td>{data.role}</td>
+            </tr>
+          ))}
+        </tbody>
+      ))
+    }
+  </table>
+</div>
+
+<style>
+  .scroll {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  th,
+  td {
+    padding: 7px 14px;
+    border: 1px solid var(--line-strong);
+    text-align: left;
+    vertical-align: middle;
+  }
+  thead th {
+    background: var(--surface-strong);
+  }
+  thead th:nth-child(2),
+  td:nth-child(2) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .release th {
+    background: var(--surface);
+  }
+  .release span {
+    font-weight: 400;
+  }
+  .song {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  /* The row that is playing is its own progress bar. */
+  [data-playing] td {
+    background: linear-gradient(var(--playing-soft), var(--playing-soft))
+      no-repeat 0 0 / calc(var(--played, 0px) - var(--left, 0px)) 100%;
+  }
+  @media (max-width: 760px) {
+    table {
+      font-size: 13.5px;
+      line-height: 19px;
+    }
+    th,
+    td {
+      padding: 6px 7px;
+    }
+    td:nth-child(3) {
+      min-width: 86px;
+    }
+  }
+</style>
+
+<script>
+  import "../../scripts/previews";
+</script>

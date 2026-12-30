@@ -6,12 +6,24 @@ import {
   ZoomableGroup,
 } from "react-simple-maps";
 import { COUNTRIES_BY_NUMERIC } from "./hdimog-data";
-import { flagEmoji, METRIC_META } from "./hdimog-utils";
+import {
+  COLORS as colors,
+  flagEmoji,
+  METRIC_META,
+  FONT_UI,
+  FONT_MONO,
+} from "./hdimog-utils";
 import type { AccessStatus, MetricKey } from "./hdimog-types";
-import type { HDIMogColors } from "./hdimog-utils";
 
 const GEO_URL =
   "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+
+/** react-simple-maps has no types of its own. */
+interface Country {
+  id: string;
+  rsmKey: string;
+  properties?: { name?: string };
+}
 
 interface TooltipState {
   x: number;
@@ -25,47 +37,65 @@ interface TooltipState {
 interface Props {
   accessMap: Record<string, AccessStatus>;
   metric: MetricKey;
-  colors: HDIMogColors;
   onCountryClick?: (iso3: string) => void;
 }
 
-function geoFill(status: AccessStatus, C: HDIMogColors): string {
+function geoFill(status: AccessStatus): string {
   switch (status) {
-    case "accessible":   return C.accessible;
-    case "inaccessible": return C.inaccessible;
-    case "selected":     return C.selected;
-    case "no-data":      return C.noData;
+    case "accessible":
+      return colors.accessible;
+    case "inaccessible":
+      return colors.inaccessible;
+    case "selected":
+      return colors.selected;
+    case "no-data":
+      return colors.noData;
   }
 }
 
 function statusLabel(status: AccessStatus): string {
   switch (status) {
-    case "accessible":   return "Accessible";
-    case "inaccessible": return "Not accessible";
-    case "selected":     return "Your passport";
-    case "no-data":      return "No data";
+    case "accessible":
+      return "Accessible";
+    case "inaccessible":
+      return "Not accessible";
+    case "selected":
+      return "Your passport";
+    case "no-data":
+      return "No data";
   }
 }
 
-export default function WorldMap({ accessMap, metric, colors, onCountryClick }: Props) {
+export default function WorldMap({ accessMap, metric, onCountryClick }: Props) {
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const meta = METRIC_META[metric];
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    if (tooltip) {
-      setTooltip((t) =>
-        t ? { ...t, x: e.clientX - rect.left, y: e.clientY - rect.top } : null
-      );
-    }
-  }, [tooltip]);
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent) => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      if (tooltip) {
+        setTooltip((t) =>
+          t
+            ? { ...t, x: e.clientX - rect.left, y: e.clientY - rect.top }
+            : null,
+        );
+      }
+    },
+    [tooltip],
+  );
 
   return (
     <div
       ref={containerRef}
-      style={{ position: "relative", width: "100%", borderRadius: "8px", overflow: "hidden", background: colors.bg }}
+      style={{
+        position: "relative",
+        width: "100%",
+        borderRadius: "8px",
+        overflow: "hidden",
+        background: colors.bg,
+      }}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setTooltip(null)}
     >
@@ -75,14 +105,14 @@ export default function WorldMap({ accessMap, metric, colors, onCountryClick }: 
       >
         <ZoomableGroup zoom={1}>
           <Geographies geography={GEO_URL}>
-            {({ geographies }: { geographies: any[] }) =>
-              geographies.map((geo: any) => {
+            {({ geographies }: { geographies: Country[] }) =>
+              geographies.map((geo) => {
                 const numericId = Number(geo.id);
                 const country = COUNTRIES_BY_NUMERIC.get(numericId);
                 const status: AccessStatus = country
                   ? (accessMap[country.iso3] ?? "no-data")
                   : "no-data";
-                const fill = geoFill(status, colors);
+                const fill = geoFill(status);
                 const val = country?.[metric];
 
                 return (
@@ -94,7 +124,14 @@ export default function WorldMap({ accessMap, metric, colors, onCountryClick }: 
                     strokeWidth={0.5}
                     style={{
                       default: { outline: "none" },
-                      hover: { outline: "none", fill: status === "selected" ? colors.selected : colors.hover, cursor: "pointer" },
+                      hover: {
+                        outline: "none",
+                        fill:
+                          status === "selected"
+                            ? colors.selected
+                            : colors.hover,
+                        cursor: "pointer",
+                      },
                       pressed: { outline: "none" },
                     }}
                     onMouseEnter={(e: React.MouseEvent) => {
@@ -103,7 +140,8 @@ export default function WorldMap({ accessMap, metric, colors, onCountryClick }: 
                       setTooltip({
                         x: e.clientX - rect.left,
                         y: e.clientY - rect.top,
-                        name: country?.name ?? geo.properties?.name ?? "Unknown",
+                        name:
+                          country?.name ?? geo.properties?.name ?? "Unknown",
                         flag: country ? flagEmoji(country.iso2) : "",
                         value: val != null ? meta.format(val) : null,
                         status,
@@ -133,14 +171,27 @@ export default function WorldMap({ accessMap, metric, colors, onCountryClick }: 
             padding: "6px 10px",
             pointerEvents: "none",
             whiteSpace: "nowrap",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
+            boxShadow: "0 2px 8px var(--scrim)",
             zIndex: 10,
-            fontFamily: "'Source Serif 4', Georgia, serif",
+            fontFamily: FONT_UI,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "2px" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+              marginBottom: "2px",
+            }}
+          >
             <span style={{ fontSize: "1rem" }}>{tooltip.flag}</span>
-            <span style={{ fontWeight: 600, fontSize: "0.85rem", color: colors.text }}>
+            <span
+              style={{
+                fontWeight: 600,
+                fontSize: "0.85rem",
+                color: colors.text,
+              }}
+            >
               {tooltip.name}
             </span>
           </div>
@@ -157,11 +208,11 @@ export default function WorldMap({ accessMap, metric, colors, onCountryClick }: 
                 tooltip.status === "accessible"
                   ? colors.accessible
                   : tooltip.status === "inaccessible"
-                  ? colors.inaccessible
-                  : tooltip.status === "selected"
-                  ? colors.selected
-                  : colors.textFaint,
-              fontFamily: "'IBM Plex Mono', monospace",
+                    ? colors.inaccessible
+                    : tooltip.status === "selected"
+                      ? colors.selected
+                      : colors.textFaint,
+              fontFamily: FONT_MONO,
             }}
           >
             {statusLabel(tooltip.status)}

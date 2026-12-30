@@ -1,0 +1,51 @@
+/*
+ * Colors for the drawings behind the menu words. The canvases read these
+ * through scripts/menu/palette.ts, so a change here is all that's needed.
+ */
+:root {
+  /* blog: graphite on white paper, a white pencil on black paper */
+  --graphite-light: light-dark(#4d4f55, #85888f);
+  --graphite-dark: light-dark(#161619, #d3d5da);
+  --graphite-sheen: light-dark(#a8b0bf, #5d626d);
+
+  /* AI safety fieldbuilding */
+  --contour: light-dark(#2b262b, #cdc7d3);
+  --block-1: light-dark(#4c5ce6, #6476ff);
+  --block-2: light-dark(#6877f2, #7f8eff);
+  --block-3: light-dark(#8593f7, #a0abff);
+  --block-4: light-dark(#8d78cc, #a78fe4);
+  --block-5: light-dark(#5a50c4, #7a6ee0);
+  --skyline-1: light-dark(#d3d8fe, #2a3063);
+  --skyline-2: light-dark(#c3c9fd, #333b7c);
+  --skyline-3: light-dark(#ddd3f1, #3d3463);
+
+  /* music & audio engineering */
+  --roll-white-row: light-dark(#f4f4f2, #202123);
+  --roll-black-row: light-dark(#ececeb, #1a1b1c);
+  --roll-grid: light-dark(#dcdbd8, #35373b);
+  --roll-key-white: light-dark(#ffffff, #dad9d6);
+  --roll-key-black: light-dark(#1b1a19, #0b0b0c);
+  --roll-key-edge: light-dark(#cfcecb, #5b5d62);
+  --roll-playhead: light-dark(#1b1a19, #f5f3f0);
+  --roll-lit: light-dark(#f2621f, #ff7a3a);
+  --note-soft: light-dark(#ffb078, #96431b);
+  --note-mid: light-dark(#f2621f, #f2621f);
+  --note-hard: light-dark(#b0320a, #ffb98a);
+  --note-velocity: light-dark(#ffffff, #ffffff);
+
+  /* about */
+  --face-line: light-dark(#24131d, #f1dff0);
+  --face-fill: light-dark(#d8b4d8, #70487a);
+  --face-stripe: light-dark(#ecdaec, #855a90);
+  --face-eye: light-dark(#ffffff, #ffffff);
+  --face-pupil: light-dark(#24131d, #24131d);
+
+  /* software engineering: Rosé Pine, Dawn and Moon */
+  --cipher-1: light-dark(#b4637a, #eb6f92);
+  --cipher-2: light-dark(#ea9d34, #f6c177);
+  --cipher-3: light-dark(#d7827e, #ea9a97);
+  --cipher-4: light-dark(#286983, #3e8fb0);
+  --cipher-5: light-dark(#56949f, #9ccfd8);
+  --cipher-6: light-dark(#907aa9, #c4a7e7);
+  --cipher-on-fill: light-dark(#faf4ed, #191724);
+}

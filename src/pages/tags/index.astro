@@ -1,24 +1,33 @@
 ---
-import { getCollection } from "astro:content";
-import Header from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
-import Layout from "@layouts/Layout.astro";
-import Main from "@layouts/Main.astro";
-import Tag from "@components/Tag.astro";
-import getUniqueTags from "@utils/getUniqueTags";
 import { SITE } from "@config";
+import PageLayout from "@layouts/PageLayout.astro";
+import getUniqueTags from "@utils/getUniqueTags";
+import { getCollection } from "astro:content";
 
-const posts = await getCollection("blog");
-
-let tags = getUniqueTags(posts);
+const tags = getUniqueTags(await getCollection("blog"));
 ---
 
-<Layout title={`Tags | ${SITE.title}`}>
-  <Header />
-  <Main pageTitle="Tags" pageDesc="All the tags I've used.">
-    <ul>
-      {tags.map(({ tag }) => <Tag {tag} size="lg" />)}
-    </ul>
-  </Main>
-  <Footer />
-</Layout>
+<PageLayout
+  title={`Tags | ${SITE.title}`}
+  heading="Tags"
+  intro="All the tags I’ve used."
+>
+  <ul>
+    {
+      tags.map(({ tag, tagName }) => (
+        <li>
+          <a href={`/tags/${tag}/`}>{tagName}</a>
+        </li>
+      ))
+    }
+  </ul>
+</PageLayout>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    font-size: 1.125rem;
+  }
+</style>

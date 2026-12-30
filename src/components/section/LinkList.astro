@@ -1,0 +1,122 @@
+---
+import FeedLinkPlaceholder from "@components/feed/FeedLinkPlaceholder.astro";
+import getPostsByMonth from "@utils/getPostsByMonth";
+import { getLinkpostTarget, hasCommentary } from "@utils/linkposts";
+import { render, type CollectionEntry } from "astro:content";
+
+/**
+ * Linkposts grouped by month, with any note that goes with a link. Older
+ * months stay folded away until someone asks for them.
+ */
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  /** Roughly how many links to show first. The last month is never cut. */
+  limit?: number;
+}
+const { posts, limit = 10 } = Astro.props;
+
+const months = await Promise.all(
+  getPostsByMonth(posts).map(async ({ month, posts }) => ({
+    month,
+    links: await Promise.all(
+      posts.map(async (post) => ({
+        title: post.data.title,
+        ...getLinkpostTarget(post),
+        Note: hasCommentary(post) ? (await render(post)).Content : null,
+      })),
+    ),
+  })),
+);
+let count = 0;
+const cut = months.findIndex(({ links }) => (count += links.length) >= limit);
+const recent = cut < 0 ? months : months.slice(0, cut + 1);
+const older = months.slice(recent.length);
+---
+
+{
+  [recent, older].map((months, i) => {
+    if (!months.length) return;
+    const Wrapper = i ? "details" : "div";
+    return (
+      <Wrapper>
+        {i > 0 && <summary>Show all {posts.length} links</summary>}
+        {months.map(({ month, links }) => (
+          <section>
+            <h3>{month}</h3>
+            <ul>
+              {links.map(({ title, href, host, Note }) => (
+                <li>
+                  <a href={href}>{title}</a>
+                  {host && <span>{host}</span>}
+                  {Note && (
+                    <div class="note">
+                      <Note components={{ LinkCard: FeedLinkPlaceholder }} />
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </Wrapper>
+    );
+  })
+}
+
+<style>
+  h3 {
+    margin: 34px 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  div > section:first-child h3 {
+    margin-top: 3px;
+  }
+  li {
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  li > a {
+    margin-right: 0.3em;
+    font: 450 1.125rem/1.4 var(--font-reading);
+    text-decoration-color: transparent;
+  }
+  li > a:hover {
+    text-decoration-color: currentColor;
+  }
+  span {
+    font-size: 15px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .note {
+    margin: 6px 0 18px;
+    padding-left: 16px;
+    border-left: 3px solid var(--line);
+    font: 400 1.0625rem/1.55 var(--font-reading);
+    color: var(--ink-soft);
+  }
+  .note :global(* + *) {
+    margin-top: 0.6em;
+  }
+  summary {
+    width: fit-content;
+    margin-top: 14px;
+    padding-block: 10px;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: var(--underline);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker,
+  [open] > summary {
+    display: none;
+  }
+  summary:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

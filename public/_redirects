@@ -1,4 +1,49 @@
-# Cloudflare Pages redirects for Tina CMS admin
-
-# Redirect /admin to /admin/index.html (with trailing slash support)
-/admin    /admin/index.html    200
+# Addresses from before the blog moved to /blog/
+/weblog /blog/weblog/ 301
+/weblog/* /blog/weblog/:splat 301
+/devlog /blog/devlog/ 301
+/devlog/* /blog/devlog/:splat 301
+/writing /blog/writing/ 301
+/writing/* /blog/writing/:splat 301
+/2 /blog/2/ 301
+/2/ /blog/2/ 301
+/3 /blog/3/ 301
+/3/ /blog/3/ 301
+/4 /blog/4/ 301
+/4/ /blog/4/ 301
+/5 /blog/5/ 301
+/5/ /blog/5/ 301
+/6 /blog/6/ 301
+/6/ /blog/6/ 301
+/7 /blog/7/ 301
+/7/ /blog/7/ 301
+/8 /blog/8/ 301
+/8/ /blog/8/ 301
+/9 /blog/9/ 301
+/9/ /blog/9/ 301
+/10 /blog/10/ 301
+/10/ /blog/10/ 301
+/11 /blog/11/ 301
+/11/ /blog/11/ 301
+/12 /blog/12/ 301
+/12/ /blog/12/ 301
+/13 /blog/13/ 301
+/13/ /blog/13/ 301
+/14 /blog/14/ 301
+/14/ /blog/14/ 301
+/15 /blog/15/ 301
+/15/ /blog/15/ 301
+/16 /blog/16/ 301
+/16/ /blog/16/ 301
+/17 /blog/17/ 301
+/17/ /blog/17/ 301
+/18 /blog/18/ 301
+/18/ /blog/18/ 301
+/19 /blog/19/ 301
+/19/ /blog/19/ 301
+/20 /blog/20/ 301
+/20/ /blog/20/ 301
+/posts /blog/ 301
+/posts/ /blog/ 301
+/archives /blog/ 301
+/archives/ /blog/ 301

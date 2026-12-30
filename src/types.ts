@@ -4,8 +4,9 @@ export type Site = {
   profile: string;
   desc: string;
   title: string;
+  /** Social preview for pages without their own. Defaults to /og.png. */
   ogImage?: string;
-  lightAndDarkMode: boolean;
+  /** Posts on each page of a tag. */
   postPerPage: number;
   editPost?: {
     url?: URL["href"];

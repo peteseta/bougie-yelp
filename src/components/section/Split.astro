@@ -1,0 +1,52 @@
+---
+/** A heading and details on the left, and the content on the right. */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<section>
+  <header>
+    <h2>{title}</h2>
+    <slot name="details" />
+  </header>
+  <div class="content"><slot /></div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    gap: 16px 56px;
+  }
+  section + :global(section) {
+    margin-top: 104px;
+  }
+  h2 {
+    margin: 1px 0 8px;
+    font-size: 23px;
+    font-weight: 700;
+  }
+  header {
+    font-size: 16px;
+    color: var(--ink-muted);
+  }
+  h2 {
+    color: var(--ink);
+  }
+  header :global(a) {
+    color: var(--ink);
+  }
+  .content {
+    max-width: var(--measure);
+  }
+  @media (max-width: 760px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    section + :global(section) {
+      margin-top: 76px;
+    }
+  }
+</style>

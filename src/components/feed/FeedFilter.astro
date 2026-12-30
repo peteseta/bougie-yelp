@@ -1,0 +1,69 @@
+---
+import { feedRoute, FILTERS, type FeedName } from "@utils/getFeedPosts";
+
+interface Props {
+  filter: FeedName;
+}
+const { filter } = Astro.props;
+---
+
+<nav aria-label="Filter posts" data-feed-filter>
+  <ul>
+    {
+      FILTERS.map(({ id, label }) => (
+        <li>
+          <a
+            href={feedRoute(id)}
+            aria-current={id === filter ? "page" : undefined}
+          >
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.95rem;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+  a {
+    text-decoration-color: transparent;
+  }
+  a:hover {
+    color: var(--ink);
+  }
+  a[aria-current] {
+    color: var(--ink);
+    font-weight: 620;
+    text-decoration-color: currentColor;
+  }
+</style>
+
+<script>
+  /*
+   * Filters are ordinary links. When one is chosen from partway down the feed,
+   * the new page opens at the top of its posts rather than the top of the page.
+   */
+  let toPosts = false;
+
+  document.addEventListener("astro:before-preparation", (event) => {
+    const posts = document.querySelector("[data-posts]");
+    toPosts =
+      !!event.sourceElement?.closest("[data-feed-filter]") &&
+      !!posts &&
+      posts.getBoundingClientRect().top < 0;
+  });
+  document.addEventListener("astro:after-swap", () => {
+    if (toPosts)
+      document
+        .querySelector("[data-posts]")
+        ?.scrollIntoView({ behavior: "instant" });
+    toPosts = false;
+  });
+</script>

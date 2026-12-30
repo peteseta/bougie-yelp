@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from "astro:content";
+import katexStyles from "katex/dist/katex.min.css?url";
+
+/** The styles for typeset maths, only where a post has some. */
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+const hasMath = /\$[^$]+\$/.test(Astro.props.post.body ?? "");
+---
+
+{hasMath && <link rel="stylesheet" href={katexStyles} />}

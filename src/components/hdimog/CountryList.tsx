@@ -1,13 +1,18 @@
 import { useState, useMemo } from "react";
 import { COUNTRIES } from "./hdimog-data";
-import { flagEmoji, METRIC_META } from "./hdimog-utils";
+import {
+  COLORS as colors,
+  flagEmoji,
+  METRIC_META,
+  fade,
+  FONT_UI,
+  FONT_MONO,
+} from "./hdimog-utils";
 import type { AccessStatus, MetricKey, SortKey } from "./hdimog-types";
-import type { HDIMogColors } from "./hdimog-utils";
 
 interface Props {
   accessMap: Record<string, AccessStatus>;
   metric: MetricKey;
-  colors: HDIMogColors;
 }
 
 const ACCESS_ORDER: Record<AccessStatus, number> = {
@@ -17,7 +22,7 @@ const ACCESS_ORDER: Record<AccessStatus, number> = {
   "no-data": 3,
 };
 
-export default function CountryList({ accessMap, metric, colors }: Props) {
+export default function CountryList({ accessMap, metric }: Props) {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<SortKey>("access");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
@@ -26,7 +31,10 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
   const rows = useMemo(() => {
     const q = search.toLowerCase().trim();
     let list = COUNTRIES.filter(
-      (c) => !q || c.name.toLowerCase().includes(q) || c.iso3.toLowerCase().includes(q)
+      (c) =>
+        !q ||
+        c.name.toLowerCase().includes(q) ||
+        c.iso3.toLowerCase().includes(q),
     );
 
     list = [...list].sort((a, b) => {
@@ -58,7 +66,8 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
   }
 
   function SortIndicator({ col }: { col: SortKey }) {
-    if (sortBy !== col) return <span style={{ color: colors.textFaint }}> ⇅</span>;
+    if (sortBy !== col)
+      return <span style={{ color: colors.textFaint }}> ⇅</span>;
     return (
       <span style={{ color: colors.accent }}>
         {sortDir === "asc" ? " ↑" : " ↓"}
@@ -71,12 +80,12 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
       return (
         <span
           style={{
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: FONT_MONO,
             fontSize: "0.68rem",
             padding: "2px 7px",
             borderRadius: "3px",
-            border: `1px solid ${colors.selected}66`,
-            background: `${colors.selected}14`,
+            border: `1px solid ${fade(colors.selected, 40)}`,
+            background: fade(colors.selected, 8),
             color: colors.selected,
           }}
         >
@@ -88,12 +97,12 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
       return (
         <span
           style={{
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: FONT_MONO,
             fontSize: "0.68rem",
             padding: "2px 7px",
             borderRadius: "3px",
-            border: `1px solid ${colors.accessible}66`,
-            background: `${colors.accessible}14`,
+            border: `1px solid ${fade(colors.accessible, 40)}`,
+            background: fade(colors.accessible, 8),
             color: colors.accessible,
           }}
         >
@@ -105,12 +114,12 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
       return (
         <span
           style={{
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: FONT_MONO,
             fontSize: "0.68rem",
             padding: "2px 7px",
             borderRadius: "3px",
-            border: `1px solid ${colors.inaccessible}66`,
-            background: `${colors.inaccessible}14`,
+            border: `1px solid ${fade(colors.inaccessible, 40)}`,
+            background: fade(colors.inaccessible, 8),
             color: colors.inaccessible,
           }}
         >
@@ -121,11 +130,11 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
     return (
       <span
         style={{
-          fontFamily: "'IBM Plex Mono', monospace",
+          fontFamily: FONT_MONO,
           fontSize: "0.68rem",
           padding: "2px 7px",
           borderRadius: "3px",
-          border: `1px solid ${colors.textFaint}44`,
+          border: `1px solid ${fade(colors.textFaint, 27)}`,
           background: "transparent",
           color: colors.textFaint,
         }}
@@ -138,7 +147,7 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
   const thStyle: React.CSSProperties = {
     padding: "8px 12px",
     textAlign: "left",
-    fontFamily: "'IBM Plex Mono', monospace",
+    fontFamily: FONT_MONO,
     fontSize: "0.72rem",
     fontWeight: 600,
     color: colors.textLight,
@@ -165,7 +174,7 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
             borderRadius: "6px",
             background: colors.card,
             color: colors.text,
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: FONT_MONO,
             fontSize: "0.82rem",
             outline: "none",
             boxSizing: "border-box",
@@ -186,7 +195,7 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
               width: "100%",
               borderCollapse: "collapse",
               fontSize: "0.88rem",
-              fontFamily: "'Source Serif 4', Georgia, serif",
+              fontFamily: FONT_UI,
             }}
           >
             <thead>
@@ -195,10 +204,16 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
                 <th style={thStyle} onClick={() => handleSort("name")}>
                   Country <SortIndicator col="name" />
                 </th>
-                <th style={{ ...thStyle, textAlign: "right" }} onClick={() => handleSort("metric")}>
+                <th
+                  style={{ ...thStyle, textAlign: "right" }}
+                  onClick={() => handleSort("metric")}
+                >
                   {meta.label} <SortIndicator col="metric" />
                 </th>
-                <th style={{ ...thStyle, textAlign: "center" }} onClick={() => handleSort("access")}>
+                <th
+                  style={{ ...thStyle, textAlign: "center" }}
+                  onClick={() => handleSort("access")}
+                >
                   Access <SortIndicator col="access" />
                 </th>
               </tr>
@@ -212,10 +227,19 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
                   <tr
                     key={c.iso3}
                     style={{
-                      background: isEven ? "transparent" : `${colors.border}44`,
+                      background: isEven
+                        ? "transparent"
+                        : fade(colors.border, 27),
                     }}
                   >
-                    <td style={{ padding: "7px 8px 7px 12px", textAlign: "center", fontSize: "1.1rem", lineHeight: 1 }}>
+                    <td
+                      style={{
+                        padding: "7px 8px 7px 12px",
+                        textAlign: "center",
+                        fontSize: "1.1rem",
+                        lineHeight: 1,
+                      }}
+                    >
                       {flagEmoji(c.iso2)}
                     </td>
                     <td style={{ padding: "7px 12px", color: colors.text }}>
@@ -225,7 +249,7 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
                       style={{
                         padding: "7px 12px",
                         textAlign: "right",
-                        fontFamily: "'IBM Plex Mono', monospace",
+                        fontFamily: FONT_MONO,
                         fontSize: "0.8rem",
                         color: val != null ? colors.text : colors.textFaint,
                       }}
@@ -248,7 +272,7 @@ export default function CountryList({ accessMap, metric, colors }: Props) {
           marginTop: "8px",
           fontSize: "0.75rem",
           color: colors.textFaint,
-          fontFamily: "'IBM Plex Mono', monospace",
+          fontFamily: FONT_MONO,
         }}
       >
         {rows.length} countries

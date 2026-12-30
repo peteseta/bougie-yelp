@@ -1,0 +1,20 @@
+---
+name: Mango
+role: Lead Developer
+dates: October 2025
+link:
+  label: Watch the demo
+  href: https://www.youtube.com/watch?v=pdja2_o8bpY
+order: 3
+devlog: mango-showcase
+---
+
+Mango lets you play PC games by moving your body in front of a webcam. Four of us built it in 24 hours at a hackathon called HelloHacks, and we won first place.
+
+### From the devlog
+
+I used to have a VR headset, but I could never use it in my room—it needed too much space. Moving around with joysticks made me sick, and the cost didn’t feel worth it. I eventually sold it, but the idea stuck with me: why can’t we have immersive, full-body gaming without all the barriers?
+
+The hardest challenge was managing state—keeping track of what the player is doing at any moment without false triggers. Normalizing motion data for different users was also complex; all our calculations were based on unitless, relative measurements.
+
+We also ran into motion jitter. Our initial plan used one vertical motion for both attacking and mining, but it caused double-triggers due to noise. We pivoted—attacking became a horizontal “slash,” while mining used a vertical oscillation. It felt more natural and fixed the problem.

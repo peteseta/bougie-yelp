@@ -1,0 +1,52 @@
+/*
+ * Design tokens. Every color on the site comes from here or from
+ * menu-palette.css. Each one holds its light and dark value side by side, and
+ * `color-scheme` picks between them.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --paper: light-dark(#fafafa, #141517);
+  --surface: light-dark(#f4f5f6, #1c1e21);
+  --surface-strong: light-dark(#e9ebee, #282a2f);
+  --line: light-dark(#dcdee1, #303339);
+  --line-strong: light-dark(#b9bdc4, #4a4e56);
+
+  /* Text */
+  --ink: light-dark(#17181b, #ecedef);
+  --ink-soft: light-dark(#4c5058, #bdc1c8);
+  --ink-muted: light-dark(#5d626b, #a0a5ae);
+  --ink-idle: light-dark(#878c94, #7e838c);
+  --underline: light-dark(#a9adb5, #5f646d);
+
+  /* Accents */
+  --accent: light-dark(#2347d9, #93a5ff);
+  --accent-soft: light-dark(#e6eafb, #22284a);
+  --link-wiki: light-dark(#1f4fa8, #8fb4f5);
+  --playing: light-dark(#f2621f, #ff7a3a);
+  --playing-soft: light-dark(#ffe0cd, #43261a);
+  --scrim: light-dark(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.6));
+
+  /*
+   * Type. The rounded face is for the menu, headings and labels. To set the
+   * whole site in one face, point --font-reading at --font-rounded.
+   */
+  --font-ui: var(--font-rounded);
+  --font-reading: var(--font-serif);
+  --font-code: var(--font-monospace);
+
+  /* Layout: the same measurements the menu is built on */
+  --gutter: max(20px, 8.5vw);
+  --content-width: min(1180px, 100vw - 2 * var(--gutter));
+  --measure: 720px;
+  --radius: 10px;
+}
+
+/* A choice made with the toggle wins over the system setting. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

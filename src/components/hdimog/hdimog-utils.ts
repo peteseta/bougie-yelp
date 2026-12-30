@@ -1,78 +1,41 @@
-import { useState, useEffect } from "react";
+import "@styles/chart-palette.css";
 import type { MetricKey, MetricMeta, AccessStatus } from "./hdimog-types";
 import { COUNTRIES, COUNTRIES_BY_ISO3 } from "./hdimog-data";
 
-export function useTheme(): boolean {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    const html = document.documentElement;
-    const update = () => setDark(html.getAttribute("data-theme") === "dark");
-    update();
-    const observer = new MutationObserver(update);
-    observer.observe(html, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => observer.disconnect();
-  }, []);
-  return dark;
-}
+export const COLORS = {
+  accessible: "var(--chart-green)",
+  inaccessible: "var(--chart-red)",
+  selected: "var(--chart-amber)",
+  noData: "var(--chart-empty)",
+  hover: "var(--accent)",
+  card: "var(--surface)",
+  border: "var(--line)",
+  text: "var(--ink)",
+  textLight: "var(--ink-soft)",
+  textFaint: "var(--ink-muted)",
+  accent: "var(--accent)",
+  bg: "var(--paper)",
+} as const;
 
-export interface HDIMogColors {
-  accessible: string;
-  inaccessible: string;
-  selected: string;
-  noData: string;
-  hover: string;
-  card: string;
-  border: string;
-  text: string;
-  textLight: string;
-  textFaint: string;
-  accent: string;
-  bg: string;
-}
+export const FONT_UI = "var(--font-ui)";
+export const FONT_MONO = "var(--font-code)";
 
-export function useHDIMogColors(dark: boolean): HDIMogColors {
-  if (dark) {
-    return {
-      accessible: "#6AAE78",
-      inaccessible: "#8C4A4A",
-      selected: "#D9A84A",
-      noData: "#3D3832",
-      hover: "#D9654A",
-      card: "#2A2622",
-      border: "#3D3832",
-      text: "#E8E4DF",
-      textLight: "#B0A99E",
-      textFaint: "#7A7368",
-      accent: "#D9654A",
-      bg: "#212121",
-    };
-  }
-  return {
-    accessible: "#4A8C5C",
-    inaccessible: "#C44D2B",
-    selected: "#C49030",
-    noData: "#D4D4CE",
-    hover: "#006CAC",
-    card: "#F5F5F5",
-    border: "#E0E0DC",
-    text: "#282728",
-    textLight: "#6B6B68",
-    textFaint: "#9A9A96",
-    accent: "#006CAC",
-    bg: "#FBFEFB",
-  };
-}
+/** A color with `percent` opacity. */
+export const fade = (color: string, percent: number) =>
+  `color-mix(in srgb, ${color} ${percent}%, transparent)`;
 
 export const METRIC_META: Record<MetricKey, MetricMeta> = {
   hdi: {
     label: "HDI",
-    description: "Human Development Index — composite of health, education, income (0–1, higher = better)",
+    description:
+      "Human Development Index — composite of health, education, income (0–1, higher = better)",
     higherIsBetter: true,
     format: (v) => v.toFixed(3),
   },
   gini: {
     label: "Gini",
-    description: "Gini coefficient — income inequality (0–100, lower = more equal)",
+    description:
+      "Gini coefficient — income inequality (0–100, lower = more equal)",
     higherIsBetter: false,
     format: (v) => v.toFixed(1),
   },
@@ -107,7 +70,7 @@ export function flagEmoji(iso2: string): string {
 
 export function computeAccessMap(
   passportIso3: string,
-  metric: MetricKey
+  metric: MetricKey,
 ): Record<string, AccessStatus> {
   const passport = COUNTRIES_BY_ISO3.get(passportIso3);
   const passportValue = passport?.[metric] ?? null;

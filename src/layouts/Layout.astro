@@ -1,9 +1,9 @@
 ---
+import "@styles/global.css";
+import ThemeScript from "@components/layout/ThemeScript.astro";
 import { LOCALE, SITE } from "@config";
-import "@styles/base.css";
-import { ViewTransitions } from "astro:transitions";
-
-const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
 
 export interface Props {
   title?: string;
@@ -14,7 +14,6 @@ export interface Props {
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
-  scrollSmooth?: boolean;
 }
 
 const {
@@ -26,57 +25,41 @@ const {
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   pubDatetime,
   modDatetime,
-  scrollSmooth = false,
 } = Astro.props;
 
-const socialImageURL = new URL(
-  ogImage ?? SITE.ogImage ?? "og.png",
-  Astro.url.origin,
-).href;
+const socialImageURL = new URL(ogImage ?? "/og.png", Astro.site).href;
+const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
-const structuredData = {
+const structuredData = pubDatetime && {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  headline: `${title}`,
-  image: `${socialImageURL}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
+  headline: title,
+  image: socialImageURL,
+  datePublished: pubDatetime.toISOString(),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      url: `${profile}`,
-    },
-  ],
+  author: [{ "@type": "Person", name: author, url: profile }],
 };
 ---
 
 <!doctype html>
-<html
-  lang=`${LOCALE.lang ?? "en"}`
-  class={scrollSmooth ? "scroll-smooth" : ""}
->
+<html lang={LOCALE.lang} transition:animate="none">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href={canonicalURL} />
-    <meta name="generator" content={Astro.generator} />
-
-    <!-- General Meta Tags -->
     <title>{title}</title>
-    <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={author} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={socialImageURL} />
-
-    <!-- Article Published/Modified time -->
+    <meta property="og:type" content={pubDatetime ? "article" : "website"} />
     {
       pubDatetime && (
         <meta
@@ -93,37 +76,21 @@ const structuredData = {
         />
       )
     }
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={socialImageURL} />
-
-    <!-- Google JSON-LD Structured data (post pages only) -->
-    {pubDatetime && (
-      <script
-        type="application/ld+json"
-        set:html={JSON.stringify(structuredData)}
-      />
-    )}
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
-      rel="stylesheet"
-      crossorigin
-    />
-
-    <meta name="theme-color" content="" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
 
     {
-      // If PUBLIC_GOOGLE_SITE_VERIFICATION is set in the environment variable,
-      // include google-site-verification tag in the heading
-      // Learn more: https://support.google.com/webmasters/answer/9008080#meta_tag_verification&zippy=%2Chtml-tag
+      structuredData && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData)}
+        />
+      )
+    }
+    {
       googleSiteVerification && (
         <meta
           name="google-site-verification"
@@ -132,76 +99,29 @@ const structuredData = {
       )
     }
 
-    <ViewTransitions />
-
-    <script is:inline src="/toggle-theme.js"></script>
-    <script>
-      import { navigate } from "astro:transitions/client";
-
-      const getPageKey = (url: URL) => `${url.pathname}${url.search}`;
-
-      const getBackTarget = () => {
-        const currentUrl = new URL(window.location.href);
-
-        const getCandidate = (value: string | null) => {
-          if (!value) return null;
-
-          try {
-            const url = new URL(value, window.location.origin);
-            if (
-              url.origin === currentUrl.origin &&
-              getPageKey(url) !== getPageKey(currentUrl)
-            ) {
-              return url.href;
-            }
-          } catch {
-            return null;
-          }
-
-          return null;
-        };
-
-        return (
-          getCandidate(sessionStorage.getItem("prevPageUrl")) ??
-          getCandidate(document.referrer) ??
-          "/"
-        );
-      };
-
-      // Save current URL before each view-transition navigation.
-      // Hash-only changes don't fire this, which keeps in-page anchors from
-      // becoming the "previous page" for the post back button.
-      document.addEventListener("astro:before-preparation", () => {
-        sessionStorage.setItem("prevPageUrl", window.location.href);
-      });
-
-      document.addEventListener("click", event => {
-        const target = event.target;
-        if (!(target instanceof Element)) return;
-
-        const backButton = target.closest("[data-go-back]");
-        if (!(backButton instanceof HTMLElement)) return;
-
-        event.preventDefault();
-        navigate(getBackTarget(), { history: "replace" });
-      });
-    </script>
-    <script is:inline>
-      function loadKatexIfNeeded() {
-        if (document.querySelector(".katex") && !document.querySelector("link[data-katex]")) {
-          const link = document.createElement("link");
-          link.rel = "stylesheet";
-          link.href = "https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css";
-          link.setAttribute("data-katex", "");
-          document.head.appendChild(link);
-        }
-      }
-      document.addEventListener("DOMContentLoaded", loadKatexIfNeeded);
-      document.addEventListener("astro:after-swap", loadKatexIfNeeded);
-    </script>
+    <Font cssVariable="--font-rounded" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-serif" />
+    <Font cssVariable="--font-monospace" />
+    <ThemeScript />
+    <ClientRouter />
+    <slot name="head" />
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    z-index: 100;
+    padding: 0.75rem;
+    background: var(--paper);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+</style>

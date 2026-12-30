@@ -1,0 +1,10 @@
+dist/
+.astro/
+.wrangler/
+.claude/
+.idea/
+.worktrees/
+public/
+pnpm-lock.yaml
+src/content/blog/
+src/data/linkcard-cache.json

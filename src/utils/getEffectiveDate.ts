@@ -3,7 +3,7 @@
  */
 export default function getEffectiveDate(
   pubDatetime: string | Date,
-  modDatetime: string | Date | undefined | null
+  modDatetime: string | Date | undefined | null,
 ): Date {
   if (modDatetime && new Date(modDatetime) > new Date(pubDatetime)) {
     return new Date(modDatetime);

@@ -1,0 +1,85 @@
+---
+import BackIcon from "@components/layout/BackIcon.astro";
+import SiteTools from "@components/layout/SiteTools.astro";
+import Layout, { type Props as LayoutProps } from "./Layout.astro";
+
+/** Every page that isn't a section: posts, tags, search and so on. */
+interface Props extends LayoutProps {
+  /** A visible title and description above the content. */
+  heading?: string;
+  intro?: string;
+  /** Where "back" leads for someone who arrived straight on this page. */
+  back?: string;
+}
+
+const { heading, intro, back = "/blog/", ...props } = Astro.props;
+---
+
+<Layout {...props}>
+  <slot name="head" slot="head" />
+  <header>
+    <a class="back" href={back} data-go-back><BackIcon />back</a>
+    <SiteTools search />
+  </header>
+  <main id="main-content">
+    {
+      heading && (
+        <div class="heading">
+          <h1>{heading}</h1>
+          {intro && <p>{intro}</p>}
+        </div>
+      )
+    }
+    <slot />
+  </main>
+</Layout>
+
+<style>
+  header,
+  main {
+    width: var(--content-width);
+    margin-inline: auto;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: max(20px, 8.5svh - 44px);
+  }
+  main {
+    padding-bottom: 120px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    padding-right: 16px;
+    font-size: 19px;
+    font-weight: 420;
+    line-height: 1;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--ink);
+  }
+  .heading {
+    margin: 28px 0 40px;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 720;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .heading p {
+    margin-top: 12px;
+    max-width: var(--measure);
+    color: var(--ink-muted);
+  }
+</style>
+
+<script>
+  import "../scripts/go-back";
+</script>

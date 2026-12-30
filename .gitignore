@@ -22,8 +22,8 @@ pnpm-debug.log*
 # ignore .astro directory
 .astro
 
-# Tina CMS
-tina/__generated__
+# wrangler
+.wrangler/
 
 # yarn
 .yarn/*

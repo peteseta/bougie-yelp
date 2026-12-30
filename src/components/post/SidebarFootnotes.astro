@@ -1,0 +1,122 @@
+---
+// With room beside the text, each footnote sits next to where it's mentioned.
+---
+
+<aside data-footnote-rail aria-label="Footnotes"></aside>
+
+<style>
+  aside {
+    display: none;
+  }
+  @media (min-width: 1280px) {
+    aside {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(100% + 1.75rem);
+      display: block;
+      width: min(17rem, calc(50vw - var(--measure) / 2 - 3rem));
+      pointer-events: none;
+    }
+  }
+  aside :global(.footnote) {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    font: 400 0.875rem/1.5 var(--font-reading);
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+    pointer-events: auto;
+  }
+  aside :global(.footnote:is(:hover, :focus-within, .active)) {
+    color: var(--ink);
+  }
+  aside :global(.number) {
+    margin-right: 0.4rem;
+    font: 650 0.75rem/1 var(--font-ui);
+    color: var(--accent);
+  }
+  aside :global(p) {
+    display: inline;
+  }
+  aside :global([data-footnote-backref]) {
+    display: none;
+  }
+  :global(a[data-footnote-ref].active) {
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  const GAP = 16;
+  let dispose = () => {};
+
+  function setup() {
+    dispose();
+    const rail = document.querySelector<HTMLElement>("[data-footnote-rail]");
+    const article = document.getElementById("article");
+    if (!rail || !article) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const notes = Array.from(
+      article.querySelectorAll<HTMLElement>("section[data-footnotes] li[id]"),
+    ).flatMap((source, i) => {
+      const link = article.querySelector<HTMLAnchorElement>(
+        `a[data-footnote-ref][href="#${CSS.escape(source.id)}"]`,
+      );
+      if (!link) return [];
+      const el = document.createElement("div");
+      el.className = "footnote";
+      const number = document.createElement("span");
+      number.className = "number";
+      number.textContent = `${i + 1}`;
+      el.append(number, ...source.cloneNode(true).childNodes);
+
+      const setActive = (active: boolean) => {
+        el.classList.toggle("active", active);
+        link.classList.toggle("active", active);
+      };
+      for (const target of [el, link]) {
+        target.addEventListener("mouseenter", () => setActive(true), {
+          signal,
+        });
+        target.addEventListener("mouseleave", () => setActive(false), {
+          signal,
+        });
+      }
+      link.addEventListener(
+        "click",
+        (event) => {
+          // The note is already in view, unless the screen is narrow.
+          if (rail.offsetParent) event.preventDefault();
+        },
+        { signal },
+      );
+      return [{ el, link }];
+    });
+    if (!notes.length) return;
+    rail.replaceChildren(...notes.map(({ el }) => el));
+
+    const place = () => {
+      const top = rail.getBoundingClientRect().top;
+      let free = 0;
+      for (const { el, link } of notes) {
+        const y = Math.max(link.getBoundingClientRect().top - top - 2, free);
+        el.style.top = `${y}px`;
+        free = y + el.offsetHeight + GAP;
+      }
+    };
+    const observer = new ResizeObserver(place);
+    observer.observe(article);
+    observer.observe(rail);
+    dispose = () => {
+      controller.abort();
+      observer.disconnect();
+    };
+  }
+
+  document.addEventListener("astro:before-swap", () => dispose());
+  document.addEventListener("astro:page-load", setup);
+</script>

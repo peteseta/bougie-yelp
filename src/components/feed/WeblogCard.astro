@@ -1,0 +1,98 @@
+---
+import MathStyles from "@components/post/MathStyles.astro";
+import { extractLinkCardUrls } from "@utils/extractLinkCardUrl";
+import { formatShortDate } from "@utils/formatDate";
+import { getHost, getLinkpostTarget, hasCommentary } from "@utils/linkposts";
+import { render, type CollectionEntry } from "astro:content";
+import FeedLinkPlaceholder from "./FeedLinkPlaceholder.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+const { post } = Astro.props;
+const { title, pubDatetime } = post.data;
+const { href, host } = getLinkpostTarget(post);
+const moreLinks = extractLinkCardUrls(post.body ?? "").slice(1);
+const Commentary = hasCommentary(post) ? (await render(post)).Content : null;
+---
+
+<article class="feed-entry">
+  <div class="meta">
+    <a href={`/posts/${post.id}/`} aria-label={`Permalink: ${title}`}
+      ><time datetime={pubDatetime.toISOString()}
+        >{formatShortDate(pubDatetime)}</time
+      ></a
+    >
+  </div>
+  <h3>
+    <a {href}
+      >{title}{
+        host && (
+          <span class="arrow" aria-hidden="true">
+            {" "}
+            ↗
+          </span>
+        )
+      }</a
+    >
+  </h3>
+  {host && <p class="meta">{host}</p>}
+  {
+    moreLinks.length > 0 && (
+      <ul class="meta">
+        {moreLinks.map((url) => (
+          <li>
+            <a href={url}>{getHost(url)} ↗</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    Commentary && (
+      <div class="commentary">
+        <MathStyles {post} />
+        <Commentary components={{ LinkCard: FeedLinkPlaceholder }} />
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .meta a {
+    text-decoration-color: transparent;
+  }
+  .meta a:hover {
+    text-decoration-color: currentColor;
+  }
+  .arrow {
+    font-size: 0.8em;
+    white-space: nowrap;
+  }
+  .meta:not(:first-child) {
+    margin-top: 0.2rem;
+  }
+  .commentary {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .commentary :global(:is(p, blockquote, ul, ol, pre)) {
+    margin-top: 0.75rem;
+  }
+  .commentary :global(ul) {
+    padding-left: 1.3rem;
+    list-style: disc;
+  }
+  .commentary :global(ol) {
+    padding-left: 1.3rem;
+    list-style: decimal;
+  }
+  .commentary :global(blockquote) {
+    padding-left: 1rem;
+    border-left: 3px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .commentary :global(pre) {
+    overflow: auto;
+  }
+</style>

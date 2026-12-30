@@ -1,29 +1,33 @@
 ---
-import { getCollection } from "astro:content";
-import TagPosts from "@layouts/TagPosts.astro";
-import getUniqueTags from "@utils/getUniqueTags";
-import getPostsByTag from "@utils/getPostsByTag";
-import type { GetStaticPathsOptions } from "astro";
+import Pagination from "@components/Pagination.astro";
+import PostList from "@components/section/PostList.astro";
 import { SITE } from "@config";
+import PageLayout from "@layouts/PageLayout.astro";
+import getPostsByTag from "@utils/getPostsByTag";
+import getUniqueTags from "@utils/getUniqueTags";
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
 
-export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+export const getStaticPaths = (async ({ paginate }) => {
   const posts = await getCollection("blog");
-  const tags = getUniqueTags(posts);
-
-  return tags.flatMap(({ tag, tagName }) => {
-    const tagPosts = getPostsByTag(posts, tag);
-
-    return paginate(tagPosts, {
+  return getUniqueTags(posts).flatMap(({ tag, tagName }) =>
+    paginate(getPostsByTag(posts, tag), {
       params: { tag },
       props: { tagName },
       pageSize: SITE.postPerPage,
-    });
-  });
-}
+    }),
+  );
+}) satisfies GetStaticPaths;
 
-const params = Astro.params;
-const { tag } = params;
 const { page, tagName } = Astro.props;
 ---
 
-<TagPosts {page} {tag} {tagName} />
+<PageLayout
+  title={`${tagName} | ${SITE.title}`}
+  description={`Posts tagged “${tagName}”.`}
+  heading={tagName}
+  back="/tags/"
+>
+  <PostList posts={page.data} compact />
+  <Pagination {page} />
+</PageLayout>

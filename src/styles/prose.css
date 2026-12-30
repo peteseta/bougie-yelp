@@ -1,0 +1,175 @@
+/* Articles written in Markdown. */
+@layer base {
+  .prose {
+    font: 400 1.125rem/1.65 var(--font-reading);
+    overflow-wrap: break-word;
+  }
+
+  .prose > :first-child {
+    margin-top: 0;
+  }
+
+  .prose :where(p, ul, ol, dl, blockquote, details) {
+    margin-block: 1.25em;
+  }
+
+  .prose :where(h1, h2, h3, h4) {
+    font-weight: 650;
+    line-height: 1.2;
+    text-wrap: balance;
+    scroll-margin-top: 2rem;
+  }
+
+  .prose h1 {
+    margin: 2.2em 0 0.7em;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.75em;
+  }
+
+  .prose h2 {
+    margin: 2em 0 0.6em;
+    font-size: 1.45em;
+  }
+
+  .prose h3 {
+    margin: 1.8em 0 0.5em;
+    font-size: 1.2em;
+    font-style: italic;
+  }
+
+  .prose h4 {
+    margin: 1.5em 0 0.5em;
+  }
+
+  .prose :where(ul, ol) {
+    padding-left: 1.6em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li {
+    margin-block: 0.5em;
+  }
+
+  .prose li > :where(ul, ol) {
+    margin-block: 0.5em;
+  }
+
+  .prose li::marker {
+    color: var(--ink-muted);
+  }
+
+  .prose blockquote {
+    padding-left: 1.1em;
+    border-left: 3px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .prose hr {
+    margin-block: 3em;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .prose :where(img, video, iframe, embed, object) {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .prose :where(img, video) {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .prose figure {
+    margin-block: 2em;
+  }
+
+  .prose figcaption {
+    margin-top: 0.7em;
+    font: 450 0.875rem/1.5 var(--font-ui);
+    color: var(--ink-muted);
+  }
+
+  .prose table {
+    display: block;
+    max-width: 100%;
+    margin-block: 2em;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+
+  .prose :where(th, td) {
+    padding: 0.5em 0.75em;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  .prose th {
+    background: var(--surface);
+    font-weight: 650;
+  }
+
+  .prose :not(pre) > code {
+    padding: 0.15em 0.35em;
+    border-radius: 5px;
+    background: var(--surface-strong);
+    font-size: 0.85em;
+  }
+
+  .prose pre {
+    max-width: 100%;
+    margin-block: 1.7em;
+    padding: 1em 1.15em;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .prose pre > code {
+    display: block;
+    white-space: pre;
+  }
+
+  .prose summary {
+    width: fit-content;
+    cursor: pointer;
+  }
+
+  .prose sup {
+    font-size: 0.75em;
+    line-height: 0;
+  }
+
+  .prose sup a[data-footnote-ref] {
+    text-underline-offset: 1px;
+  }
+
+  /* Footnotes show beside the text, or in a sheet on small screens. */
+  .prose section[data-footnotes] {
+    display: none;
+  }
+
+  /* Shiki writes both themes into the markup. */
+  .prose pre.astro-code,
+  .prose pre.astro-code span {
+    color: light-dark(var(--shiki-light, currentColor), var(--shiki-dark));
+    background-color: transparent !important;
+  }
+
+  .prose pre.astro-code {
+    background-color: var(--surface) !important;
+  }
+}

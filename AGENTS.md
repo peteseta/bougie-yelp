@@ -2,6 +2,28 @@
 
 This file contains observations about the codebase structure and conventions for future AI agents working on this project.
 
+## Site Structure
+
+The site is a portfolio with a blog in it, built with Astro as static files.
+
+- `src/data/sections.ts` lists the sections: the words on the home page, their addresses and descriptions. Blog posts can belong to the ones in `POST_SECTIONS`.
+- `src/pages/` has a page per section. The feed is at `/blog/`, with `/blog/writing/`, `/blog/weblog/` and `/blog/devlog/` as filters. Posts are at `/posts/<slug>/`.
+- `src/content/work/` holds the jobs and projects on the software engineering page, and `src/data/releases.json` the music.
+- `src/data/currently.json` holds the reading list and the playlist on the about page.
+- `src/scripts/menu/` draws the animated section names. `src/og/` draws the social previews at build time.
+- `public/_redirects` keeps old addresses working. Add to it when a page moves.
+
+### Styles
+
+- Colours and fonts are custom properties in `src/styles/tokens.css` (`menu-palette.css` for the section names, `chart-palette.css` for charts). Each colour has a light and a dark value through `light-dark()`. Don't write colours in components.
+- Styles for one component go in its own `<style>`. `global.css` and `prose.css` are in the `base` layer, so component styles win over them.
+
+### Before finishing a change
+
+Run `pnpm check`, `pnpm lint`, `pnpm format:check` and `pnpm build`.
+
+---
+
 ## Blog Post Types
 
 The blog supports three distinct post types, each with different purposes and formatting:
@@ -22,7 +44,7 @@ The post type is determined by:
 
 ## Weblogs
 
-Weblogs are short posts that link to external articles, typically with minimal commentary. They appear in the feed with a LinkCard preview.
+Weblogs are short posts that link to external articles, typically with minimal commentary. In the feed, the title links straight to the article and the date links to the post.
 
 ### Frontmatter Format
 
@@ -51,10 +73,10 @@ description: via domain.com
 
 The LinkCard:
 
-- Is located in `src/components/LinkCard.astro`
+- Is located in `src/components/post/LinkCard.astro`
 - Takes a single `url` prop
 - Automatically fetches metadata (title, description, image, favicon)
-- Displays a preview card in the feed
+- Displays a preview card on the post page. The feed shows the address instead
 - Is extracted by `extractLinkCardUrl()` for feed display
 
 ### Optional Commentary
@@ -67,7 +89,7 @@ Weblogs can include commentary below the LinkCard using normal markdown text:
 This is an interesting article about... I particularly liked the part where...
 ```
 
-The commentary appears on the individual post page but does not appear in the feed preview (which only shows the LinkCard).
+The commentary appears on the post page, in the feed and in the section's list of links.
 
 ### Description Pattern
 
@@ -89,7 +111,7 @@ Where `domain.com` is extracted from the URL (without `www.` prefix). Examples:
 
 ## Devlogs
 
-Devlogs are technical posts about development work, projects, and implementation details. They appear in the feed with a "devlog" badge.
+Devlogs are technical posts about development work, projects, and implementation details. They appear in the feed labelled "devlog", with their description.
 
 ### Frontmatter Format
 
@@ -128,7 +150,7 @@ description: Brief description of the devlog content
 
 ## Writings
 
-Writings are long-form original essays, research, and in-depth articles. They are the default post type and appear with a "writing" badge.
+Writings are long-form original essays, research, and in-depth articles. They are the default post type.
 
 ### Frontmatter Format
 
@@ -167,6 +189,20 @@ description: A compelling summary of the essay that appears in the feed
 
 ---
 
+## Sections
+
+A post can also belong to one section of the site, whatever its type:
+
+```yaml
+section: software-engineering # or ai-safety-fieldbuilding
+```
+
+- Leave it out for posts that are only for the blog (the default is `blog`).
+- Every post appears in the blog. A post with a section also appears on that section's page: writings and devlogs by title, weblogs in the list of links by month.
+- The blog has no filter for sections. They are only found through their own pages.
+
+---
+
 ## Common Frontmatter Fields
 
 ### Required Fields
@@ -183,7 +219,8 @@ description: A compelling summary of the essay that appears in the feed
 ### Optional Fields
 
 - **type**: `weblog`, `devlog`, or `writing` (auto-detected if omitted)
-- **featured**: Boolean, `true` for highlighted posts
+- **section**: `software-engineering` or `ai-safety-fieldbuilding` (see Sections)
+- **featured**: Boolean, `true` for highlighted posts. The newest one is also linked from the home page
 - **draft**: Boolean, `true` to hide from production
 - **modDatetime**: For updated articles (ISO 8601 format)
 - **tags**: Array of lowercase strings, 1-3 tags recommended
@@ -231,22 +268,6 @@ Tags are lowercase and descriptive. Common patterns:
 - **Post Types**: `cool-stuff`, `humor`, `tech-criticism`, `debugging`
 
 Keep tags relevant and limit to 1-3 per post.
-
----
-
-## Visual Indicators
-
-Each post type has distinct styling in the feed:
-
-- **Weblog**: Orange badge, includes LinkCard preview
-- **Devlog**: Green badge, shows description and tags
-- **Writing**: Blue badge, shows description and tags
-
-Colors defined in `src/components/TypeBadge.astro`:
-
-- `--color-badge-weblog`: Orange theme
-- `--color-badge-devlog`: Green theme
-- `--color-badge-writing`: Blue theme
 
 ---
 

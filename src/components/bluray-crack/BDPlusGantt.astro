@@ -1,5 +1,5 @@
 ---
-
+import "@styles/chart-palette.css";
 ---
 
 <div class="bdplus-gantt">
@@ -14,7 +14,10 @@
       Undefeated
     </span>
     <span class="bdpg-legend-item">
-      <span class="bdpg-swatch" style="background:rgba(29,158,117,0.4)"></span>
+      <span
+        class="bdpg-swatch"
+        style="background:color-mix(in srgb, var(--status-good) 40%, transparent)"
+      ></span>
       Cracked and still in use
     </span>
     <span class="bdpg-legend-item">
@@ -34,12 +37,12 @@
 
 <style is:global>
   .bdplus-gantt {
-    --bdpg-bg-card: rgba(var(--color-card), 0.2);
-    --bdpg-text: rgb(var(--color-text-base));
-    --bdpg-text-dim: rgba(var(--color-text-base), 0.7);
-    --bdpg-text-faint: rgba(var(--color-text-base), 0.45);
-    --bdpg-border: rgb(var(--color-border));
-    --bdpg-mono: "IBM Plex Mono", monospace;
+    --bdpg-bg-card: var(--surface);
+    --bdpg-text: var(--ink);
+    --bdpg-text-dim: var(--ink-soft);
+    --bdpg-text-faint: var(--ink-muted);
+    --bdpg-border: var(--line);
+    --bdpg-mono: var(--font-code);
     --bdpg-radius: 6px;
     margin: 1.5em 0;
     font-size: 14px;
@@ -69,10 +72,10 @@
   .bdplus-gantt .bdpg-swatch-stripe {
     background: repeating-linear-gradient(
       -45deg,
-      rgba(216, 90, 48, 0.8),
-      rgba(216, 90, 48, 0.8) 2px,
-      rgba(216, 90, 48, 0.15) 2px,
-      rgba(216, 90, 48, 0.15) 6px
+      color-mix(in srgb, var(--chart-red) 80%, transparent),
+      color-mix(in srgb, var(--chart-red) 80%, transparent) 2px,
+      color-mix(in srgb, var(--chart-red) 15%, transparent) 2px,
+      color-mix(in srgb, var(--chart-red) 15%, transparent) 6px
     );
   }
   .bdplus-gantt .bdpg-crack-line {
@@ -80,7 +83,7 @@
     width: 3px;
     height: 14px;
     border-radius: 2px;
-    background: #c94040;
+    background: var(--status-bad);
     flex-shrink: 0;
   }
   .bdplus-gantt .gantt-row {
@@ -124,10 +127,10 @@
     border-radius: 4px 0 0 4px;
     background: repeating-linear-gradient(
       -45deg,
-      rgba(216, 90, 48, 0.75),
-      rgba(216, 90, 48, 0.75) 3px,
-      rgba(216, 90, 48, 0.12) 3px,
-      rgba(216, 90, 48, 0.12) 9px
+      color-mix(in srgb, var(--chart-red) 75%, transparent),
+      color-mix(in srgb, var(--chart-red) 75%, transparent) 3px,
+      color-mix(in srgb, var(--chart-red) 12%, transparent) 3px,
+      color-mix(in srgb, var(--chart-red) 12%, transparent) 9px
     );
   }
   .bdplus-gantt .bar-cracked {
@@ -135,7 +138,7 @@
     top: 0;
     height: 100%;
     border-radius: 0 4px 4px 0;
-    background: rgba(29, 158, 117, 0.4);
+    background: color-mix(in srgb, var(--status-good) 40%, transparent);
   }
   .bdplus-gantt .bar-crack {
     position: absolute;
@@ -143,7 +146,7 @@
     width: 3px;
     height: 28px;
     border-radius: 2px;
-    background: #c94040;
+    background: var(--status-bad);
     z-index: 1;
   }
   .bdplus-gantt .bdpg-tick-row {
@@ -220,18 +223,18 @@
 
 <script is:inline>
   (function () {
-    var container = document.getElementById("bdpg-gantt");
+    const container = document.getElementById("bdpg-gantt");
     if (!container) return;
 
-    var START = new Date(2007, 6, 1);
-    var END = new Date(2010, 5, 1);
-    var SPAN = END - START;
+    const START = new Date(2007, 6, 1);
+    const END = new Date(2010, 5, 1);
+    const SPAN = END - START;
 
     function pct(d) {
       return (((d - START) / SPAN) * 100).toFixed(2) + "%";
     }
 
-    var gens = [
+    const gens = [
       {
         id: "Gen 1",
         start: new Date(2007, 6, 1),
@@ -341,21 +344,22 @@
       },
     ];
 
-    var activeIdx = -1;
+    let activeIdx = -1;
 
     gens.forEach(function (g, i) {
-      var row = document.createElement("div");
+      const row = document.createElement("div");
       row.className = "gantt-row";
       row.onclick = function () {
         toggle(i);
       };
 
-      var uncrackedLeft = pct(g.start);
-      var uncrackedWidth =
+      const uncrackedLeft = pct(g.start);
+      const uncrackedWidth =
         (((g.crack - g.start) / SPAN) * 100).toFixed(2) + "%";
-      var crackedLeft = pct(g.crack);
-      var crackedWidth = (((g.retire - g.crack) / SPAN) * 100).toFixed(2) + "%";
-      var crackPos = pct(g.crack);
+      const crackedLeft = pct(g.crack);
+      const crackedWidth =
+        (((g.retire - g.crack) / SPAN) * 100).toFixed(2) + "%";
+      const crackPos = pct(g.crack);
 
       row.innerHTML =
         '<div class="gen-label">' +
@@ -381,7 +385,7 @@
         "</div>";
       container.appendChild(row);
 
-      var detail = document.createElement("div");
+      const detail = document.createElement("div");
       detail.className = "detail-panel";
       detail.id = "bdpg-detail-" + i;
       detail.innerHTML =
@@ -402,7 +406,7 @@
     });
 
     function toggle(i) {
-      var rows = container.querySelectorAll(".gantt-row");
+      const rows = container.querySelectorAll(".gantt-row");
       if (activeIdx === i) {
         rows[i].classList.remove("active");
         document.getElementById("bdpg-detail-" + i).classList.remove("open");
@@ -420,7 +424,7 @@
       activeIdx = i;
     }
 
-    var tickDates = [
+    const tickDates = [
       new Date(2007, 6, 1),
       new Date(2008, 0, 1),
       new Date(2008, 6, 1),
@@ -429,7 +433,7 @@
       new Date(2010, 0, 1),
       new Date(2010, 5, 1),
     ];
-    var tickLabels = [
+    const tickLabels = [
       "Jul '07",
       "Jan '08",
       "Jul '08",
@@ -438,9 +442,9 @@
       "Jan '10",
       "Jun '10",
     ];
-    var tickEl = document.getElementById("bdpg-ticks");
+    const tickEl = document.getElementById("bdpg-ticks");
     tickDates.forEach(function (d, i) {
-      var t = document.createElement("span");
+      const t = document.createElement("span");
       t.className = "tick";
       t.style.left = pct(d);
       t.textContent = tickLabels[i];

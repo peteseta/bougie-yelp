@@ -1,0 +1,83 @@
+---
+import currently from "@data/currently.json";
+import SectionLayout from "@layouts/SectionLayout.astro";
+import { getPlaylistTracks } from "@utils/spotify";
+
+const { reading, listening } = currently;
+const tracks = listening?.spotifyPlaylistId
+  ? await getPlaylistTracks(listening.spotifyPlaylistId)
+  : [];
+const lists = [
+  {
+    label: "Reading",
+    items: reading.map(({ title, author }) => ({ title, by: author })),
+  },
+  {
+    label: "Listening to",
+    items: tracks.map(({ title, artist }) => ({ title, by: artist })),
+  },
+].filter(({ items }) => items.length > 0);
+---
+
+<SectionLayout section="about">
+  <dl>
+    <dt>Contact</dt>
+    <dd>
+      <a href="mailto:petesetabandhu@gmail.com">petesetabandhu@gmail.com</a><br
+      />
+      <a href="https://github.com/peteseta">github.com/peteseta</a><br />
+      <a href="https://linkedin.com/in/peteseta">linkedin.com/in/peteseta</a>
+    </dd>
+    <dt>Education</dt>
+    <dd>
+      University of British Columbia, Vancouver<br />
+      BSc, Cognitive Systems: Computational Intelligence &amp; Design<br />
+      <span>August 2024 to May 2029</span>
+    </dd>
+    {
+      lists.map(({ label, items }) => (
+        <>
+          <dt>{label}</dt>
+          <dd>
+            <ul>
+              {items.map(({ title, by }) => (
+                <li>
+                  {title} <span>{by}</span>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </>
+      ))
+    }
+  </dl>
+</SectionLayout>
+
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    gap: 52px 56px;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  dt,
+  span {
+    color: var(--ink-muted);
+  }
+  dd {
+    overflow-wrap: anywhere;
+  }
+  li span {
+    margin-left: 0.35em;
+  }
+  @media (max-width: 760px) {
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+    dd {
+      margin-bottom: 32px;
+    }
+  }
+</style>

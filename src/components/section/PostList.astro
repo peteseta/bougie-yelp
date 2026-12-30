@@ -1,0 +1,63 @@
+---
+import { formatLongDate } from "@utils/formatDate";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  /** Smaller titles, for a list that isn't the main part of the page. */
+  compact?: boolean;
+}
+const { posts, compact = false } = Astro.props;
+---
+
+<ul class:list={{ compact }}>
+  {
+    posts.map(({ id, data }) => (
+      <li>
+        <a href={`/posts/${id}/`}>{data.title}</a>
+        <p>
+          {data.description && (
+            <>
+              {data.description}
+              <br />
+            </>
+          )}
+          <time datetime={data.pubDatetime.toISOString()}>
+            {formatLongDate(data.pubDatetime)}
+          </time>
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  li + li {
+    margin-top: 38px;
+  }
+  a {
+    font-size: clamp(23px, 2.5vw, 30px);
+    font-weight: 660;
+    line-height: 1.2;
+    text-decoration-color: transparent;
+    text-wrap: balance;
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  p {
+    max-width: var(--measure);
+    margin-top: 8px;
+    font-size: 16px;
+    color: var(--ink-muted);
+  }
+  .compact li + li {
+    margin-top: 26px;
+  }
+  .compact a {
+    font-size: 19px;
+  }
+  .compact p {
+    margin-top: 4px;
+  }
+</style>
