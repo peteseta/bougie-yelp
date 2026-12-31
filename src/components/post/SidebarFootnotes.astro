@@ -186,13 +186,28 @@ import "@styles/footnotes.css";
         const box = refs[0].link.getBoundingClientRect();
         return box.top - top + box.height / 2 + 3;
       });
-      const tops = spaceOut(
-        notes.map(({ el }, i) => ({
-          y: lines[i] - row / 2,
-          height: el.offsetHeight,
-        })),
-        GAP,
+      const heights = notes.map(({ el }) => el.offsetHeight);
+      const paragraphs = notes.map(({ refs }) =>
+        refs[0].link.closest("p, li, td, th, figcaption, blockquote"),
       );
+      // Level with its line, or higher if it would end below its paragraph, but
+      // never above it. Notes on the same paragraph leave room for each other.
+      const boxes = heights.map((height, i) => {
+        const level = lines[i] - row / 2;
+        const box = paragraphs[i]?.getBoundingClientRect();
+        if (!box) return { y: level, min: 0, height };
+        const min = box.top - top;
+        let highest = min;
+        let lowest = box.bottom - top - height;
+        paragraphs.forEach((other, j) => {
+          if (other !== paragraphs[i]) return;
+          if (j < i) highest += heights[j] + GAP;
+          if (j > i) lowest -= heights[j] + GAP;
+        });
+        const y = Math.min(level, Math.max(highest, lowest));
+        return { y, min, height };
+      });
+      const tops = spaceOut(boxes, GAP);
       notes.forEach(({ el, pointer }, i) => {
         const from = lines[i];
         const to = tops[i] + row / 2;
