@@ -11,7 +11,8 @@ import type { Geometry, Material } from "./menu/types";
  * [data-sketch-word], and drawings that point at the [data-sketch-mark]s inside
  * them, in the padding above each one. Each one
  * draws itself in when it scrolls into view and then slows to a stop, so that
- * nothing moves beside the text. Pointing at it gets it going again.
+ * nothing moves beside the text. Pointing at it gets it going again. A mark
+ * gets [data-reached] once the drawing has finished pointing at it.
  */
 const MATERIALS: Record<string, (palette: Palette) => Material> = {
   graphite: (palette) => new Graphite(palette),
@@ -24,6 +25,7 @@ const ENTRANCE = 1500;
 
 class Sketch {
   private readonly word: HTMLElement | null;
+  private readonly marks: HTMLElement[];
   private readonly material: Material;
   private readonly motion = new Motion();
   private readonly controller = new AbortController();
@@ -42,16 +44,23 @@ class Sketch {
     create: (palette: Palette) => Material,
   ) {
     this.word = el.querySelector("[data-sketch-word]");
+    this.marks = [...el.querySelectorAll<HTMLElement>("[data-sketch-mark]")];
     this.material = create(readPalette(el));
     this.observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        // A tall drawing may never fit on the screen, so filling half is enough.
+        const { intersectionRatio, intersectionRect } = entry;
+        if (
+          intersectionRatio < 0.6 &&
+          intersectionRect.height < innerHeight / 2
+        )
+          return;
         this.observer.disconnect();
         this.seen = true;
         this.playUntil = performance.now() + ENTRANCE;
         this.wake();
       },
-      { threshold: 0.6 },
+      { threshold: [0.1, 0.2, 0.4, 0.6] },
     );
     void this.start();
   }
@@ -83,14 +92,11 @@ class Sketch {
   private createGeometry(): Geometry | null {
     const { el, word } = this;
     if (!word) {
-      const marks = Array.from(
-        el.querySelectorAll<HTMLElement>("[data-sketch-mark]"),
-        (mark) => ({
-          x: mark.offsetLeft,
-          y: mark.offsetTop,
-          h: parseFloat(getComputedStyle(mark).paddingTop),
-        }),
-      );
+      const marks = this.marks.map((mark) => ({
+        x: mark.offsetLeft,
+        y: mark.offsetTop,
+        h: parseFloat(getComputedStyle(mark).paddingTop),
+      }));
       const w = el.clientWidth;
       const h = Math.max(0, ...marks.map((mark) => mark.y + mark.h));
       if (!w || !h) return null;
@@ -225,6 +231,8 @@ class Sketch {
       boil: still ? 0 : Math.floor(t * 2.5),
     });
     this.el.setAttribute("data-drawn", "");
+    for (const mark of this.marks.slice(0, material.marksReached ?? 0))
+      mark.setAttribute("data-reached", "");
   }
 
   dispose() {

@@ -72,6 +72,8 @@ export interface Material {
   isBusy?(t: number): boolean;
   /** True while something still swings in real time. */
   isMoving?(): boolean;
+  /** How many of the marks it has finished pointing at, in order. */
+  readonly marksReached?: number;
   setPalette(palette: Palette): void;
   dispose(): void;
 }

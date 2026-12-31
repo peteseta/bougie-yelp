@@ -26,7 +26,12 @@ interface Motif {
 const range = (count: number, point: (k: number) => Point) =>
   Array.from({ length: count + 1 }, (_, i) => point(i / count));
 
+const count = (strokes: Point[][]) =>
+  strokes.reduce((sum, stroke) => sum + stroke.length, 0);
+
 export class Doodle extends CanvasMaterial {
+  marksReached = 0;
+
   protected prepare() {}
 
   private along(from: number, to: number, y: number): Point[] {
@@ -137,18 +142,18 @@ export class Doodle extends CanvasMaterial {
     });
   }
 
-  /** Every stroke, in the order it is drawn. */
-  private strokes(s: FrameState): Point[][] {
+  /** Every stroke, in the order it is drawn: the lines, then each mark's arrows. */
+  private strokes(s: FrameState) {
     const { w, marks = [] } = this.g;
     const lines: Point[][] = [];
-    const arrows: Point[][] = [];
+    const arrows: Point[][][] = [];
     const placed = marks.map((mark, i) => {
       const h = mark.h * LINE_ZONE;
       const y = mark.y + h * 0.68;
       // Leaves some line before a motif at the edge of the page.
       const left = Math.max(mark.x, h * 0.3);
       const motif = i ? this.wave(left, y, h, s) : this.book(left, y, h);
-      arrows.push(...this.arrows(motif, mark, s));
+      arrows.push(this.arrows(motif, mark, s));
       return { motif, y, h };
     });
 
@@ -170,17 +175,21 @@ export class Doodle extends CanvasMaterial {
       }
       lines.push(this.along(x, w, y));
     }
-    return [...lines, ...arrows];
+    return { lines, arrows };
   }
 
   draw(s: FrameState) {
     const x = this.clear();
     const { w, h, marks = [] } = this.g;
     if (!marks.length) return;
-    const strokes = this.strokes(s);
+    const { lines, arrows } = this.strokes(s);
+    const strokes = [...lines, ...arrows.flat()];
     const size = marks[0].h * LINE_ZONE;
-    const total = strokes.reduce((sum, stroke) => sum + stroke.length, 0);
-    let left = total * (s.still ? 1 : clamp(s.t / DRAWN_IN));
+    let left = count(strokes) * (s.still ? 1 : clamp(s.t / DRAWN_IN));
+    let end = count(lines);
+    this.marksReached = arrows.filter(
+      (strokes) => (end += count(strokes)) <= left,
+    ).length;
     const boil = s.boil % 4;
     x.strokeStyle = css(this.palette.graphiteDark);
     strokes.forEach((stroke, seed) => {

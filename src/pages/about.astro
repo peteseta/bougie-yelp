@@ -44,8 +44,8 @@ const lists = [
         <section data-sketch-mark>
           <h2 class="sr-only">{title}</h2>
           <ul>
-            {items.map(({ title, by }) => (
-              <li>
+            {items.map(({ title, by }, i) => (
+              <li style={`--i: ${i}`}>
                 {title} <span>{by}</span>
               </li>
             ))}
@@ -107,6 +107,16 @@ const lists = [
   li span {
     display: block;
     margin-top: 0.1em;
+  }
+  /* Each list waits for the drawing's arrows to reach it: see sketch.ts. */
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    li {
+      opacity: 0;
+    }
+    [data-reached] li {
+      opacity: 1;
+      transition: opacity 0.35s calc(var(--i) * 80ms);
+    }
   }
   @media (max-width: 760px) {
     dl {
