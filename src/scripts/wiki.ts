@@ -4,6 +4,7 @@
  * - Article / Talk / Read / View source / View history view switching
  * - In-page search dropdown for sections and songs
  * - Language and Tools popovers
+ * - On desktop, widening to fill the window as it's scrolled to
  */
 type WikiView = "read" | "talk" | "source" | "history";
 
@@ -13,53 +14,93 @@ interface SearchItem {
   targetId: string;
 }
 
+/** Touch screens have their own width: see music.astro. */
+const canExpand = matchMedia(
+  "(hover: hover) and (prefers-reduced-motion: no-preference)",
+);
+
 let cleanup: (() => void) | null = null;
+/** Whether someone has just arrived at the site, and isn't reloading or going back. */
+let isFirstPage = performance
+  .getEntriesByType("navigation")
+  .some((entry) => (entry as PerformanceNavigationTiming).type === "navigate");
 
 function mountWiki() {
   cleanup?.();
   cleanup = null;
 
-  const shell = document.querySelector<HTMLElement>("[data-wiki-shell]");
   const root = document.querySelector<HTMLElement>("[data-wiki-root]");
   if (!root) return;
 
   const ac = new AbortController();
   const { signal } = ac;
 
-  const fullscreenBtn = shell?.querySelector<HTMLButtonElement>(
-    "[data-wiki-fullscreen]",
-  );
-  const fullscreenLabel = shell?.querySelector<HTMLElement>(
-    "[data-wiki-fullscreen-label]",
-  );
-  let prevBodyOverflow = "";
-
-  function setFullscreen(enabled: boolean) {
-    if (!shell || !fullscreenBtn) return;
-    if (enabled) {
-      prevBodyOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      shell.dataset.fullscreen = "";
-      fullscreenBtn.setAttribute("aria-pressed", "true");
-      fullscreenBtn.setAttribute("aria-label", "Exit fullscreen");
-      if (fullscreenLabel) fullscreenLabel.textContent = "exit fullscreen";
-    } else if ("fullscreen" in shell.dataset) {
-      delete shell.dataset.fullscreen;
-      document.body.style.overflow = prevBodyOverflow;
-      fullscreenBtn.setAttribute("aria-pressed", "false");
-      fullscreenBtn.setAttribute("aria-label", "Enter fullscreen");
-      if (fullscreenLabel) fullscreenLabel.textContent = "fullscreen";
-    }
-    updateActiveFromScroll();
+  /*
+   * The intro takes up fewer lines when the page is wider. Its height eases
+   * from one to the other, or everything below would jump when a line goes.
+   */
+  const lead = root.querySelector<HTMLElement>("[data-wiki-lead]");
+  const leadText = lead?.firstElementChild;
+  if (lead && leadText) {
+    const observer = new ResizeObserver(() => {
+      const { height } = leadText.getBoundingClientRect();
+      // It has none while another view is open.
+      if (height) lead.style.height = `${height}px`;
+    });
+    observer.observe(leadText);
+    signal.addEventListener("abort", () => observer.disconnect());
   }
 
-  fullscreenBtn?.addEventListener(
+  /** Widens the page as it gets closer to the top of the window. */
+  function updateExpansion() {
+    const start = root!.getBoundingClientRect().top + scrollY;
+    const expand = canExpand.matches
+      ? Math.min(1, Math.max(0, scrollY / start))
+      : 0;
+    root!.style.setProperty("--expand", String(expand));
+  }
+
+  /**
+   * Sections move up while the page widens, so a link to one has to stop that
+   * much earlier. Their scroll-margin-top adds --settle.
+   */
+  function allowForWidening(target: HTMLElement) {
+    const expand = root!.style.getPropertyValue("--expand");
+    lead?.style.removeProperty("height");
+    const now = target.getBoundingClientRect().top;
+    if (canExpand.matches) root!.style.setProperty("--expand", "1");
+    const settled = target.getBoundingClientRect().top;
+    root!.style.setProperty("--expand", expand);
+    if (lead && leadText)
+      lead.style.height = `${leadText.getBoundingClientRect().height}px`;
+    target.style.setProperty("--settle", `${now - settled}px`);
+  }
+  root.addEventListener(
     "click",
-    () => {
-      setFullscreen(!shell || !("fullscreen" in shell.dataset));
+    (event) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      const target = link && document.getElementById(link.hash.slice(1));
+      if (target) allowForWidening(target);
     },
-    { signal },
+    { capture: true, signal },
   );
+
+  updateExpansion();
+  // The browser went to the section in the address before the section's name at
+  // the top had its font, and with it its height.
+  const linked = isFirstPage && document.getElementById(location.hash.slice(1));
+  if (linked)
+    void document.fonts.ready.then(() =>
+      requestAnimationFrame(() => {
+        allowForWidening(linked);
+        linked.scrollIntoView({ behavior: "instant" });
+      }),
+    );
+  isFirstPage = false;
+  window.addEventListener("scroll", updateExpansion, { passive: true, signal });
+  window.addEventListener("resize", updateExpansion, { signal });
+  canExpand.addEventListener("change", updateExpansion, { signal });
 
   const heading = root.querySelector<HTMLElement>("#firstHeading");
   const baseTitle =
@@ -328,20 +369,8 @@ function mountWiki() {
     "keydown",
     (event) => {
       if (event.key === "Escape") {
-        const hadPopover = Array.from(
-          root.querySelectorAll<HTMLElement>("[data-wiki-popover]"),
-        ).some((el) => !el.hidden);
-        const hadSearch = searchResults ? !searchResults.hidden : false;
         closePopovers();
         if (searchResults) searchResults.hidden = true;
-        if (
-          !hadPopover &&
-          !hadSearch &&
-          shell &&
-          "fullscreen" in shell.dataset
-        ) {
-          setFullscreen(false);
-        }
       }
     },
     { signal },
@@ -386,10 +415,6 @@ function mountWiki() {
   }
 
   window.addEventListener("scroll", updateActiveFromScroll, {
-    passive: true,
-    signal,
-  });
-  shell?.addEventListener("scroll", updateActiveFromScroll, {
     passive: true,
     signal,
   });
@@ -516,10 +541,7 @@ function mountWiki() {
   // Suppress unused variable warning for tocSidebar if needed
   void tocSidebar;
 
-  cleanup = () => {
-    setFullscreen(false);
-    ac.abort();
-  };
+  cleanup = () => ac.abort();
 }
 
 document.addEventListener("astro:page-load", mountWiki);
