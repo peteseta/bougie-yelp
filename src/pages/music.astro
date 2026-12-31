@@ -1878,4 +1878,16 @@ const categories = [
       margin: 0.5em 0 1.2em;
     }
   }
+  /* On phones it always reaches both edges, so there's no fullscreen button. */
+  @media (hover: none) and (max-width: 960px) {
+    .wiki-shell {
+      margin-inline: calc(50% - 50vw);
+    }
+    .wiki-frame-bar {
+      display: none;
+    }
+    .wiki-page {
+      border-inline: 0;
+    }
+  }
 </style>
