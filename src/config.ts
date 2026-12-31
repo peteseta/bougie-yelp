@@ -3,7 +3,7 @@ export const SITE = {
   author: "Pete Setabandhu",
   profile: "https://github.com/peteseta/",
   desc: "My little corner of the internet",
-  title: "BougieYelp",
+  title: "Pete Setabandhu",
 } as const;
 
 export const LOCALE = {
