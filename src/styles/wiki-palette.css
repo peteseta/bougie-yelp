@@ -25,6 +25,11 @@
   /* Infobox musical artist: non_performing_personnel (producers/engineers) */
   --wiki-infobox-accent: light-dark(#bfe0bf, #274029);
   --wiki-notice-border: light-dark(#3366cc, #88a3e8);
+  /* Maintenance notices about what an article says */
+  --wiki-ambox-content: light-dark(#f28500, #d97a0a);
+  /* Yes and no in tables */
+  --wiki-table-yes: light-dark(#9eff9e, #1e4a28);
+  --wiki-table-no: light-dark(#ffc7c7, #5b2629);
   --wiki-diff-pos: light-dark(#006400, #5fd35f);
   --wiki-shadow: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.45));
 }

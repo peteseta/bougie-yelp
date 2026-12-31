@@ -1,18 +1,25 @@
 ---
 import "@styles/wiki-palette.css";
+import QuotedLink from "@components/music/QuotedLink.astro";
 import SongTable from "@components/music/SongTable.astro";
 import SectionLayout from "@layouts/SectionLayout.astro";
-import { formatCalendarDate } from "@utils/formatDate";
+import { formatCalendarDate, formatCalendarMonth } from "@utils/formatDate";
 import {
   albumHref,
+  buildNotes,
   buildRevisions,
   buildWikitext,
+  type Reference,
   type ReleaseGroup,
 } from "@utils/wikiData";
+import { Image } from "astro:assets";
 import { getCollection, getEntry } from "astro:content";
+import portrait from "../assets/music/setabandhu-2017.jpg";
 
 /* Written like an encyclopedia article, in structure and voice. */
 const SPOTIFY = "https://open.spotify.com";
+const PLAYLIST = `${SPOTIFY}/playlist/7g3cxHkRpMEZfmA0No0CVr`;
+const EMAIL = "petesetabandhu@gmail.com";
 
 const releases = (await getCollection("releases")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -30,8 +37,8 @@ const groups: ReleaseGroup[] = (
   releases: releases.filter(({ data }) => data.kind === kind),
 }));
 
-const tableReleases = releases.filter(({ data }) => data.inTable);
-const references = await Promise.all(
+const tableReleases = releases.filter(({ data }) => !data.from);
+const cited = await Promise.all(
   [
     "6gznvdZ8aSKdgp3OL2b4j8",
     "01fLBUexjyLrN4DkX70tug",
@@ -43,8 +50,18 @@ const references = await Promise.all(
     return release;
   }),
 );
+const references: Reference[] = [
+  ...cited.map((release) => ({
+    title: release.data.title,
+    href: albumHref(release),
+    credit: `${release.data.artists}, ${formatCalendarMonth(release.data.date)}`,
+  })),
+  { title: "Selected discography", href: PLAYLIST },
+];
 
-const wikitext = buildWikitext(groups, tableReleases, references);
+const notes = buildNotes(tableReleases);
+
+const wikitext = buildWikitext(groups, tableReleases, references, notes);
 const revisions = buildRevisions(releases);
 
 const categories = [
@@ -218,6 +235,24 @@ const categories = [
               </li>
               <li>
                 <a
+                  href="#commercial-availability"
+                  class="wiki-toc-link"
+                  data-wiki-toc-link="commercial-availability"
+                >
+                  Commercial availability
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#notes"
+                  class="wiki-toc-link"
+                  data-wiki-toc-link="notes"
+                >
+                  Notes
+                </a>
+              </li>
+              <li>
+                <a
                   href="#references"
                   class="wiki-toc-link"
                   data-wiki-toc-link="references"
@@ -289,6 +324,14 @@ const categories = [
                       <a href="#songs" class="wiki-toc-link"
                         >Songs and credits</a
                       >
+                    </li>
+                    <li>
+                      <a href="#commercial-availability" class="wiki-toc-link">
+                        Commercial availability
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#notes" class="wiki-toc-link">Notes</a>
                     </li>
                     <li>
                       <a href="#references" class="wiki-toc-link">References</a>
@@ -461,6 +504,18 @@ const categories = [
                   <th colspan="2" class="infobox-above">Pete Seta</th>
                 </tr>
                 <tr>
+                  <td colspan="2" class="infobox-image">
+                    <Image
+                      src={portrait}
+                      alt="Setabandhu as a boy, playing a dark green acoustic guitar next to a drum kit"
+                      width={220}
+                      densities={[1, 2, 3]}
+                      loading="eager"
+                    />
+                    <div class="infobox-caption">Setabandhu in 2017</div>
+                  </td>
+                </tr>
+                <tr>
                   <th colspan="2" class="infobox-header">
                     Background information
                   </th>
@@ -532,33 +587,36 @@ const categories = [
             <div class="wiki-lead" data-wiki-lead>
               <div>
                 <p>
-                  <b>Pete Seta</b> is a record producer based in Vancouver and Bangkok.
-                  He also works as a mixing and mastering engineer. He has produced
-                  music since about 2018. In June 2022, he released his first song
-                  on Spotify, “Paradise”, with Maud and WLLIS.&NoBreak;<sup
-                    id="cite-ref-1"
-                    class="reference"
+                  <b>Pete Setabandhu</b>, also known professionally as <b
+                    >Pete Seta</b
+                  >, is a record producer, mixing engineer, and mastering
+                  engineer based in Vancouver and Bangkok. Active in music
+                  production since around 2018, he released his first track on
+                  Spotify, "Paradise", in June 2022 in collaboration with Maud
+                  and WLLIS.&NoBreak;<sup id="cite-ref-1" class="reference"
                     ><a href="#ref-1" aria-label="Reference 1">[1]</a></sup
-                  > The three of them released an album called <cite
-                    >Virtues</cite
-                  > in September 2023.&NoBreak;<sup
-                    id="cite-ref-2"
-                    class="reference"
+                  > The trio followed with the album <cite>Virtues</cite> in September
+                  2023.&NoBreak;<sup id="cite-ref-2" class="reference"
                     ><a href="#ref-2" aria-label="Reference 2">[2]</a></sup
                   >
                 </p>
                 <p>
-                  He started working with professional clients in August 2024.
-                  Since then, he has mixed and mastered an EP by BELT called <cite
-                    >The First Notch</cite
-                  >.&NoBreak;<sup id="cite-ref-3" class="reference"
+                  Setabandhu began working with professional clients in August
+                  2024. Since then, his credits have included mixing and
+                  mastering the extended play (EP) <cite>The First Notch</cite> by
+                  BELT,&NoBreak;<sup id="cite-ref-3" class="reference"
                     ><a href="#ref-3" aria-label="Reference 3">[3]</a></sup
-                  > He has also produced, mixed and mastered an EP by Blanket Theory
-                  called
-                  <cite>Blanket Theory 1</cite>.&NoBreak;<sup
+                  > and producing, mixing, and mastering <cite
+                    >Blanket Theory 1</cite
+                  > by Blanket Theory.&NoBreak;<sup
                     id="cite-ref-4"
                     class="reference"
                     ><a href="#ref-4" aria-label="Reference 4">[4]</a></sup
+                  > As of late 2026, releases featuring his work have accumulated
+                  over 60,000 streams on Spotify.&NoBreak;<sup
+                    id="cite-ref-5"
+                    class="reference"
+                    ><a href="#ref-5" aria-label="Reference 5">[5]</a></sup
                   >
                 </p>
               </div>
@@ -591,13 +649,10 @@ const categories = [
                     {groupReleases.map((release) => (
                       <li>
                         {kind === "Single" ? (
-                          <span class="wiki-quoted">
-                            <a
-                              class="external"
-                              href={albumHref(release)}
-                              set:text={release.data.title}
-                            />
-                          </span>
+                          <QuotedLink
+                            href={albumHref(release)}
+                            title={release.data.title}
+                          />
                         ) : (
                           <cite>
                             <a
@@ -607,7 +662,12 @@ const categories = [
                             />
                           </cite>
                         )}{" "}
-                        {`by ${release.data.artists} (${formatCalendarDate(release.data.date)})`}
+                        {`by ${release.data.artists} (${formatCalendarDate(release.data.date)})${release.data.from ? ", from " : ""}`}
+                        {release.data.from && (
+                          <Fragment>
+                            <cite>{release.data.from}</cite>
+                          </Fragment>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -624,11 +684,88 @@ const categories = [
                 ><span class="mw-editsection-bracket">]</span>
               </span>
             </div>
-            <SongTable releases={tableReleases} />
-            <p class="wiki-note">
-              This table leaves out two songs on <cite>Virtues</cite> because he isn’t
-              credited on them.
+            <SongTable releases={tableReleases} notes={notes} />
+
+            <div class="mw-heading mw-heading2">
+              <h2 id="commercial-availability">Commercial availability</h2>
+              <span class="mw-editsection">
+                <span class="mw-editsection-bracket">[</span><button
+                  type="button"
+                  data-wiki-edit="Commercial availability">edit</button
+                ><span class="mw-editsection-bracket">]</span>
+              </span>
+            </div>
+            <div class="wiki-ambox" role="note">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path class="broom-handle" d="M35 4 21 20"></path>
+                <path
+                  class="broom-head"
+                  d="m17 16 8 7c-1 7-6 12-13 14L4 29c6-2 10-6 13-13z"></path>
+                <path class="broom-lines" d="m16 19 7 6M8 31l7-7M12 35l7-8"
+                ></path>
+              </svg>
+              <p>
+                This section <b
+                  >contains content that is written like an advertisement</b
+                >. Please help improve it by removing promotional language, or
+                by <a href={`mailto:${EMAIL}`}>emailing Pete Setabandhu</a> about
+                your upcoming single.
+              </p>
+            </div>
+            <p>
+              Setabandhu is reportedly available for freelance production,
+              mixing, and mastering across genres, working from reference tracks
+              and adapting to independent artists' budgets. Inquiries regarding
+              new releases, unmixed demos, or live drums with heavy bleed may be
+              directed to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
             </p>
+
+            <div class="mw-heading mw-heading2">
+              <h2 id="notes">Notes</h2>
+              <span class="mw-editsection">
+                <span class="mw-editsection-bracket">[</span><button
+                  type="button"
+                  data-wiki-edit="Notes">edit</button
+                ><span class="mw-editsection-bracket">]</span>
+              </span>
+            </div>
+            <div class="reflist">
+              <ol class="references notes">
+                {
+                  notes.map(({ letter, text, uses }) => (
+                    <li id={`note-${letter}`}>
+                      <span class="mw-cite-backlink">
+                        {uses.length === 1 ? (
+                          <a
+                            href={`#cite-note-${uses[0]}`}
+                            aria-label="Jump up"
+                          >
+                            <b>^</b>
+                          </a>
+                        ) : (
+                          <Fragment>
+                            <b>^</b>{" "}
+                            {uses.map((use, i) => (
+                              <Fragment>
+                                <sup>
+                                  <a
+                                    href={`#cite-note-${use}`}
+                                    aria-label={`Jump up to use ${i + 1}`}
+                                  >
+                                    {String.fromCharCode(97 + i)}
+                                  </a>
+                                </sup>{" "}
+                              </Fragment>
+                            ))}
+                          </Fragment>
+                        )}
+                      </span>
+                      {text}
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
 
             <div class="mw-heading mw-heading2">
               <h2 id="references">References</h2>
@@ -642,21 +779,16 @@ const categories = [
             <div class="reflist">
               <ol class="references">
                 {
-                  references.map((release, i) => (
+                  references.map(({ title, href, credit }, i) => (
                     <li id={`ref-${i + 1}`}>
                       <span class="mw-cite-backlink">
                         <a href={`#cite-ref-${i + 1}`} aria-label="Jump up">
                           <b>^</b>
                         </a>
                       </span>{" "}
-                      <span class="wiki-quoted">
-                        <a
-                          class="external"
-                          href={albumHref(release)}
-                          set:text={release.data.title}
-                        />
-                      </span>
-                      . <cite>Spotify</cite>. Retrieved 30 December 2026.
+                      <QuotedLink href={href} title={title} />
+                      {credit ? `(${credit}).` : ""} <cite>Spotify</cite>.
+                      Retrieved 31 December 2026.
                     </li>
                   ))
                 }
@@ -685,7 +817,7 @@ const categories = [
               <li>
                 <a
                   class="external"
-                  href={`${SPOTIFY}/playlist/7g3cxHkRpMEZfmA0No0CVr`}
+                  href={PLAYLIST}
                   set:text="Selected discography"
                 />, a playlist
               </li>
@@ -730,7 +862,7 @@ const categories = [
                 >{" "}
                 and <b>WikiProject Biography / Musicians</b>. It has been rated
                 as{" "}
-                <b>Start-Class</b> on the project’s quality scale and{" "}
+                <b>Start-Class</b> on the project's quality scale and{" "}
                 <b>Low-importance</b> on the importance scale.
               </p>
             </div>
@@ -738,7 +870,7 @@ const categories = [
               <h2>Notability</h2>
             </div>
             <p>
-              Is this page actually on Wikipedia? No — it’s a portfolio page
+              Is this page actually on Wikipedia? No — it's a portfolio page
               dressed up as a Wikipedia article. All Spotify credits listed in
               the table are real, however. —<a href="#top">PeteSeta</a>{" "}
               <span class="wiki-sig-time">18:34, 30 December 2026 (UTC)</span>
@@ -843,7 +975,7 @@ const categories = [
           {/* Wikipedia article footer */}
           <footer class="wiki-footer">
             <p>
-              This page was last edited on 30 December 2026, at 18:34{" "}
+              This page was last edited on 31 December 2026, at 08:58{" "}
               <span class="wiki-utc">(UTC)</span>.
             </p>
             <p>
@@ -955,16 +1087,6 @@ const categories = [
       center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='black' d='M6 1h5v5L8.86 3.85 4.7 8 4 7.3l4.15-4.16L6 1ZM2 3h2v1H2v6h6V8h1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z'/%3E%3C/svg%3E")
       center / contain no-repeat;
-  }
-  .wiki-page :global(.wiki-quoted) {
-    display: inline-flex;
-    align-items: baseline;
-  }
-  .wiki-page :global(.wiki-quoted::before) {
-    content: "“";
-  }
-  .wiki-page :global(.wiki-quoted::after) {
-    content: "”";
   }
 
   /* ── Top Vector 2022 header ── */
@@ -1505,6 +1627,21 @@ const categories = [
     font-weight: 700;
     text-align: center;
   }
+  .infobox-image {
+    padding: 0.3em 0.4em;
+    text-align: center;
+  }
+  .infobox-image img {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+  .infobox-caption {
+    padding-top: 0.3em;
+    line-height: 1.4;
+  }
   .infobox-header {
     padding: 0.2em 0.4em;
     background: var(--wiki-infobox-accent);
@@ -1599,11 +1736,41 @@ const categories = [
     margin-bottom: 0.15em;
   }
 
-  .wiki-note {
-    margin: 0.4em 0 0.7em;
-    font-size: 13.5px;
+  /* Maintenance notice */
+  .wiki-ambox {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 44em;
+    margin: 0.7em auto 1em;
+    padding: 8px 14px;
+    border: 1px solid var(--wiki-border-base);
+    border-left: 10px solid var(--wiki-ambox-content);
+    background: var(--wiki-surface);
+    font-size: 90%;
     line-height: 1.5;
-    color: var(--wiki-ink-subtle);
+  }
+  .wiki-ambox p {
+    margin: 0;
+  }
+  .wiki-ambox svg {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .broom-handle {
+    stroke: var(--wiki-ink-subtle);
+    stroke-width: 3;
+  }
+  .broom-head {
+    fill: var(--wiki-ambox-content);
+  }
+  .broom-lines {
+    stroke: var(--wiki-surface);
+    stroke-width: 1.5;
   }
 
   /* References */
@@ -1616,6 +1783,9 @@ const categories = [
     padding-left: 2.2em;
     list-style: decimal;
   }
+  .references.notes {
+    list-style: lower-alpha;
+  }
   .references li {
     margin-bottom: 0.35em;
     padding: 1px 4px;
@@ -1624,6 +1794,9 @@ const categories = [
   }
   .references li:target {
     background: var(--wiki-target);
+  }
+  .mw-cite-backlink sup {
+    line-height: 1;
   }
   .mw-cite-backlink a {
     font-size: 90%;

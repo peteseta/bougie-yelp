@@ -53,15 +53,20 @@ const releases = defineCollection({
     kind: z.enum(["Album", "EP", "Single"]),
     artists: z.string(),
     date: z.coerce.date(),
-    role: z.string(),
-    /** Leaves the record out of the table of songs, when an album repeats it. */
-    inTable: z.boolean().default(true),
+    /** What Pete did on it. Each is a column in the table of songs. */
+    credits: z.array(z.enum(["Produced", "Mixed", "Mastered"])),
+    /** The album or EP that a single is also on. The table of songs has it there. */
+    from: z.string().optional(),
+    /** Songs on it that Pete isn't credited on. A note says they're left out. */
+    omits: z.array(z.string()).optional(),
     songs: z.array(
       z.object({
         title: z.string(),
         length: z.string(),
         /** Spotify track. */
         track: z.string(),
+        /** Someone else who remixed it. A note says Pete produced the original. */
+        remixedBy: z.string().optional(),
         /** A clip in public/, such as /previews/mother.mp3. */
         preview: z.string().optional(),
       }),

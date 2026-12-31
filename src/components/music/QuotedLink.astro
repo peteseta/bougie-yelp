@@ -1,0 +1,10 @@
+---
+/** A song or single, in quotation marks that stay out of the link. */
+interface Props {
+  title: string;
+  href: string;
+}
+const { title, href } = Astro.props;
+---
+
+<span>"<a class="external" href={href} set:text={title} />"</span>

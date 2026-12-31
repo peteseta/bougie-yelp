@@ -311,7 +311,7 @@ function mountWiki() {
         const kind = actionBtn.dataset.wikiAction;
         if (kind === "cite") {
           showNotice(
-            'Wikipedia contributors. "Pete Seta production discography." Wikipedia, The Totally Real Encyclopedia. 30 Dec. 2026.',
+            'Wikipedia contributors. "Pete Seta production discography." Wikipedia, The Totally Real Encyclopedia. 31 Dec. 2026.',
           );
         } else if (kind === "permalink") {
           if (navigator.clipboard) {
@@ -386,6 +386,8 @@ function mountWiki() {
     "eps",
     "singles",
     "songs",
+    "commercial-availability",
+    "notes",
     "references",
     "external-links",
   ];
@@ -432,6 +434,12 @@ function mountWiki() {
     { label: "EPs", detail: "Discography subsection", targetId: "eps" },
     { label: "Singles", detail: "Discography subsection", targetId: "singles" },
     { label: "Songs and credits", detail: "Section", targetId: "songs" },
+    {
+      label: "Commercial availability",
+      detail: "Section",
+      targetId: "commercial-availability",
+    },
+    { label: "Notes", detail: "Section", targetId: "notes" },
     { label: "References", detail: "Section", targetId: "references" },
     { label: "External links", detail: "Section", targetId: "external-links" },
     ...Array.from(root.querySelectorAll<HTMLElement>("tr[data-wiki-song]")).map(

@@ -21,13 +21,61 @@ export interface WikiRevision {
   summary: string;
 }
 
+export interface Reference {
+  title: string;
+  href: string;
+  /** Who made it and when, for a record. */
+  credit?: string;
+}
+
+/** The columns of the table of songs that say yes or no. */
+export const CREDITS = ["Produced", "Mixed", "Mastered"] as const;
+
+export interface Note {
+  letter: string;
+  name: string;
+  text: string;
+  /** The ids of the records and Spotify tracks that it's about. */
+  uses: string[];
+}
+
+const list = new Intl.ListFormat("en", { type: "conjunction" });
+
+/** The lettered notes in the table of songs, in the order they come up. */
+export function buildNotes(releases: Release[]): Note[] {
+  const notes = new Map<string, Note>();
+  const add = (name: string, use: string, text: string) => {
+    const letter = String.fromCharCode(97 + notes.size);
+    const note = notes.get(name) ?? { letter, name, text, uses: [] };
+    note.uses.push(use);
+    notes.set(name, note);
+  };
+  for (const { id, data } of releases) {
+    if (data.omits)
+      add(
+        data.title,
+        id,
+        `Excludes ${list.format(data.omits.map((title) => `"${title}"`))}, on which Setabandhu is not credited.`,
+      );
+    for (const { track, remixedBy } of data.songs)
+      if (remixedBy)
+        add(
+          remixedBy,
+          track,
+          `Setabandhu produced the original song. This version is a remix by ${remixedBy}.`,
+        );
+  }
+  return [...notes.values()];
+}
+
 export const albumHref = ({ id }: Release) => `${SPOTIFY}/album/${id}`;
 
 /** Genuine MediaWiki source generated from releases.json for "View source". */
 export function buildWikitext(
   groups: ReleaseGroup[],
   tableReleases: Release[],
-  references: Release[],
+  references: Reference[],
+  notes: Note[],
 ): string {
   const discography = groups
     .map(
@@ -39,32 +87,48 @@ export function buildWikitext(
               kind === "Single"
                 ? `"${release.data.title}"`
                 : `''${release.data.title}''`;
-            return `* [${albumHref(release)} ${title}] by ${release.data.artists} (${formatCalendarDate(release.data.date)})`;
+            return `* [${albumHref(release)} ${title}] by ${release.data.artists} (${formatCalendarDate(release.data.date)})${release.data.from ? `, from ''${release.data.from}''` : ""}`;
           })
           .join("\n"),
     )
     .join("\n\n");
 
+  /** The first use of a note has its text, and the rest its name. */
+  const efn = (use: string) => {
+    const note = notes.find(({ uses }) => uses.includes(use));
+    if (!note) return "";
+    const text = note.uses[0] === use ? `|${note.text}` : "";
+    return `{{efn|name=${note.name}${text}}}`;
+  };
   const table = tableReleases
-    .map(
-      ({ data }) =>
-        `|-\n! colspan="3" | ${data.kind === "Single" ? `"${data.title}"` : `''${data.title}''`} (${data.artists}, ${data.date.getUTCFullYear()})\n` +
+    .map(({ id, data }) => {
+      const credits = (track: string) =>
+        CREDITS.map((credit) => {
+          if (!data.credits.includes(credit)) return "{{no}}";
+          const note = credit === "Produced" ? efn(track) : "";
+          return note ? `{{yes|Yes${note}}}` : "{{yes}}";
+        }).join(" || ");
+      return (
+        `|-\n! colspan="${2 + CREDITS.length}" | ${data.kind === "Single" ? `"${data.title}"` : `''${data.title}''`} (${data.artists}, ${data.date.getUTCFullYear()})${efn(id)}\n` +
         data.songs
           .map(
             (song) =>
-              `|-\n| [${SPOTIFY}/track/${song.track} "${song.title}"] || ${song.length} || ${data.role}`,
+              `|-\n| [${SPOTIFY}/track/${song.track} "${song.title}"] || ${song.length} || ${credits(song.track)}`,
           )
-          .join("\n"),
-    )
+          .join("\n")
+      );
+    })
     .join("\n");
 
-  const cite = (release: Release) =>
-    `<ref>{{cite web |url=${albumHref(release)} |title=${release.data.title} |website=Spotify |access-date=30 December 2026}}</ref>`;
+  const cite = ({ href, title, credit }: Reference) =>
+    `<ref>{{cite web |url=${href} |title=${title} |website=Spotify |access-date=31 December 2026}}${credit ? ` ${credit}.` : ""}</ref>`;
 
   return [
     "{{Short description|Production discography of record producer Pete Seta}}",
     "{{Infobox musical artist",
     "| name            = Pete Seta",
+    "| image           = Setabandhu 2017.jpg",
+    "| caption         = Setabandhu in 2017",
     "| background      = non_performing_personnel",
     "| alias           = Pete Setabandhu",
     "| occupation      = {{flatlist|",
@@ -77,19 +141,25 @@ export function buildWikitext(
     "| associated_acts = Blanket Theory, Maud, WLLIS, BELT",
     "}}",
     "",
-    `'''Pete Seta''' is a record producer based in Vancouver and Bangkok. He also works as a mixing and mastering engineer. He has produced music since about 2018. In June 2022, he released his first song on Spotify, "Paradise", with Maud and WLLIS.${cite(references[0])} The three of them released an album called ''Virtues'' in September 2023.${cite(references[1])}`,
+    `'''Pete Setabandhu''', also known professionally as '''Pete Seta''', is a record producer, mixing engineer, and mastering engineer based in Vancouver and Bangkok. Active in music production since around 2018, he released his first track on Spotify, "Paradise", in June 2022 in collaboration with Maud and WLLIS.${cite(references[0])} The trio followed with the album ''Virtues'' in September 2023.${cite(references[1])}`,
     "",
-    `He started working with professional clients in August 2024. Since then, he has mixed and mastered an EP by BELT called ''The First Notch''.${cite(references[2])} He has also produced, mixed and mastered an EP by Blanket Theory called ''Blanket Theory 1''.${cite(references[3])}`,
+    `Setabandhu began working with professional clients in August 2024. Since then, his credits have included mixing and mastering the extended play (EP) ''The First Notch'' by BELT,${cite(references[2])} and producing, mixing, and mastering ''Blanket Theory 1'' by Blanket Theory.${cite(references[3])} As of late 2026, releases featuring his work have accumulated over 60,000 streams on Spotify.${cite(references[4])}`,
     "",
     "== Discography ==",
     discography,
     "",
     "== Songs and credits ==",
     '{| class="wikitable"',
-    "! Song !! Length !! Role",
+    `! Song !! Length !! ${CREDITS.join(" !! ")}`,
     table,
     "|}",
-    "<small>This table leaves out two songs on ''Virtues'' because he isn't credited on them.</small>",
+    "",
+    "== Commercial availability ==",
+    "{{Advert|section}}",
+    "Setabandhu is reportedly available for freelance production, mixing, and mastering across genres, working from reference tracks and adapting to independent artists' budgets. Inquiries regarding new releases, unmixed demos, or live drums with heavy bleed may be directed to [mailto:petesetabandhu@gmail.com petesetabandhu@gmail.com].",
+    "",
+    "== Notes ==",
+    "{{Notelist}}",
     "",
     "== References ==",
     "{{Reflist}}",
@@ -109,6 +179,15 @@ export function buildWikitext(
 /** Revision history derived from the actual release dates for "View history". */
 export function buildRevisions(releases: Release[]): WikiRevision[] {
   return [
+    {
+      timestamp: "08:58, 31 December 2026",
+      user: "PeteSeta",
+      bytes: "5,934 bytes",
+      diff: "+1,122",
+      minor: false,
+      summary:
+        "/* Commercial availability */ New section, and expanded the lead",
+    },
     {
       timestamp: "18:34, 30 December 2026",
       user: "PeteSeta",

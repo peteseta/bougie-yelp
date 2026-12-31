@@ -5,10 +5,10 @@
     "kind": "EP",
     "artists": "Blanket Theory",
     "date": "2025-10-01",
-    "role": "Production, mixing, mastering",
+    "credits": ["Produced", "Mixed", "Mastered"],
     "songs": [
       {
-        "title": "Anything’s Better",
+        "title": "Anything's Better",
         "length": "3:13",
         "track": "7cdPI45ayg1TzpCsmVJQVm"
       },
@@ -36,15 +36,15 @@
   },
   {
     "id": "3Ts7xfslnaMy0m5lNRqP7F",
-    "title": "Anything’s Better",
+    "title": "Anything's Better",
     "kind": "Single",
     "artists": "Blanket Theory",
     "date": "2025-07-18",
-    "role": "Production, mixing, mastering",
-    "inTable": false,
+    "credits": ["Produced", "Mixed", "Mastered"],
+    "from": "Blanket Theory 1",
     "songs": [
       {
-        "title": "Anything’s Better",
+        "title": "Anything's Better",
         "length": "3:13",
         "track": "2zbkeyk1PRizlaUEkn3i5V"
       }
@@ -56,7 +56,7 @@
     "kind": "EP",
     "artists": "BELT",
     "date": "2025-02-03",
-    "role": "Mixing, mastering",
+    "credits": ["Mixed", "Mastered"],
     "songs": [
       {
         "title": "Mother",
@@ -81,7 +81,7 @@
     "kind": "Single",
     "artists": "Maud, Pete Seta and WLLIS",
     "date": "2024-07-18",
-    "role": "Production, mixing, mastering",
+    "credits": ["Produced", "Mixed", "Mastered"],
     "songs": [
       {
         "title": "on my mind",
@@ -101,7 +101,8 @@
     "kind": "Album",
     "artists": "Maud, Pete Seta and WLLIS",
     "date": "2023-09-24",
-    "role": "Production, mixing, mastering",
+    "omits": ["Virtues (WLLIS VIP Mix)", "Boulevard Street (Edit)"],
+    "credits": ["Produced", "Mixed", "Mastered"],
     "songs": [
       {
         "title": "Virtues",
@@ -114,14 +115,15 @@
         "track": "0wzFWZp37uW9tL6ruybVQC"
       },
       {
-        "title": "Rose Tinted (Pete’s Version, demo)",
+        "title": "Rose Tinted (Pete's Version, demo)",
         "length": "1:41",
         "track": "4A7aCfV5DPzlu3VLiIkDuj"
       },
       {
         "title": "Rose Tinted (WLLIS VIP Mix)",
         "length": "2:42",
-        "track": "31hJQNByqPrbcIzMlPno2H"
+        "track": "31hJQNByqPrbcIzMlPno2H",
+        "remixedBy": "WLLIS"
       },
       {
         "title": "Rose Tinted (Honeymoon Version, demo)",
@@ -151,8 +153,8 @@
     "kind": "Single",
     "artists": "Maud, Pete Seta and WLLIS",
     "date": "2023-05-12",
-    "role": "Production, mixing, mastering",
-    "inTable": false,
+    "credits": ["Produced", "Mixed", "Mastered"],
+    "from": "Virtues",
     "songs": [
       {
         "title": "Rose Tinted",
@@ -167,7 +169,7 @@
     "kind": "Single",
     "artists": "Maud, Pete Seta and WLLIS",
     "date": "2022-06-03",
-    "role": "Production, mixing, mastering",
+    "credits": ["Produced", "Mixed", "Mastered"],
     "songs": [
       {
         "title": "Paradise",
@@ -177,7 +179,8 @@
       {
         "title": "Paradise (WLLIS VIP Mix)",
         "length": "4:00",
-        "track": "6YJWRJ3ncGBCevktdm2yYp"
+        "track": "6YJWRJ3ncGBCevktdm2yYp",
+        "remixedBy": "WLLIS"
       }
     ]
   }

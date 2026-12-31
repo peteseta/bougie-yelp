@@ -1,0 +1,26 @@
+---
+import type { Note } from "@utils/wikiData";
+
+/** The letter in the table of songs. It leads to a note. */
+interface Props {
+  note: Note;
+  /** What the note is about here: a record or a Spotify track. */
+  use: string;
+}
+const { note, use } = Astro.props;
+---
+
+<sup id={`cite-note-${use}`}
+  ><a href={`#note-${note.letter}`} aria-label={`Note ${note.letter}`}
+    >[{note.letter}]</a
+  ></sup
+>
+
+<style>
+  sup {
+    font-size: 80%;
+    line-height: 1;
+    white-space: nowrap;
+    scroll-margin-top: calc(24px + var(--settle, 0px));
+  }
+</style>
