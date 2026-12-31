@@ -10,8 +10,9 @@ import type { Notes } from "./limiter-signal";
  * Letters as a MIDI clip. Its notes fade in at random, and once they are all
  * there the playhead appears under the pointer and follows it on every frame.
  * With no pointer there is no playhead, except on touch screens, where the clip
- * plays by itself once. Then a hand shows that the playhead can be dragged, and
- * it stays wherever it was left. The notes themselves step at the low rate.
+ * plays by itself once. Partway through, a hand comes in, takes the playhead and
+ * shows that it can be dragged, and it stays wherever it was left. The notes
+ * themselves step at the low rate.
  */
 /** Height of a row, in em. */
 export const ROW = 0.0625;
@@ -20,6 +21,8 @@ const FADE = 0.15; // seconds for each note to fade in
 const FILLED = SCATTER + FADE;
 /** How fast it plays by itself, in em per second. */
 const TEMPO = 2.6;
+/** How far through the clip the hand comes in. */
+const CUE_AT = 0.4;
 /** Seconds for the hand to fade in and out. */
 const HAND_FADE = 0.25;
 /** How far down the clip the fingertip is. */
@@ -71,6 +74,8 @@ export class PianoRoll {
   private cued = false;
   /** Seconds since then, or null when it isn't dragging. */
   private cueTime: number | null = null;
+  /** Where it took hold of the playhead, as a share of the width. */
+  private heldFrom = 0;
   private hand = { x: 0, press: 0, opacity: 0 };
 
   layout(e: number, field: TextField, { left, right, top, rows }: Box) {
@@ -110,19 +115,28 @@ export class PianoRoll {
     this.hand.opacity = 0;
   }
 
-  /** The hand drags the playhead, from the end of the clip. */
-  private showCue(s: FrameState, waiting: boolean) {
+  /**
+   * The hand comes in on the playhead while that is still playing, and then takes
+   * hold of it and drags it.
+   */
+  private showCue(s: FrameState, alone: boolean) {
     const { hand, left, right } = this;
-    if (!s.cue || !waiting) this.cueTime = null;
+    const at = (this.playhead - left) / (right - left);
+    if (!s.cue || !alone) this.cueTime = null;
     else if (this.cueTime !== null) this.cueTime += s.dt;
-    else if (!this.cued) {
+    else if (!this.cued && (this.played || at >= CUE_AT)) {
       this.cued = true;
       this.cueTime = 0;
     }
 
-    const cue = this.cueTime === null ? null : dragCueAt(this.cueTime, 1);
+    const cue =
+      this.cueTime === null ? null : dragCueAt(this.cueTime, this.heldFrom);
     if (cue) {
-      this.playhead = hand.x = left + (right - left) * cue.at;
+      if (cue.holding) {
+        this.played = true;
+        this.playhead = left + (right - left) * cue.at;
+      } else this.heldFrom = at;
+      hand.x = this.playhead;
       hand.press = cue.press;
     } else {
       this.cueTime = null;
@@ -167,7 +181,7 @@ export class PianoRoll {
         this.played = this.playhead === right;
       }
     }
-    this.showCue(s, alone && this.played);
+    this.showCue(s, alone);
     if (follow) {
       this.played = true;
       // A tight spring with no bounce, in steps small enough to stay stable.

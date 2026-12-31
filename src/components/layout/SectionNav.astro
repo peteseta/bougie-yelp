@@ -345,7 +345,7 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
     opacity: 0;
     pointer-events: none;
   }
-  .menu :global(.cipher) {
+  .menu :global(.completion) {
     position: absolute;
     top: 0;
     left: 0;
@@ -354,17 +354,104 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
     font-weight: 700;
     visibility: hidden;
   }
-  .menu :global(.cipher i) {
+  /*
+   * The line numbers hang in the margin, so that the code starts where the other
+   * words do. On a phone they reach the side of the screen.
+   */
+  .menu :global(.completion) {
+    --margin: calc((100vw - var(--content-width)) / 2);
+    --number-gap: 0.35em;
+  }
+  @media (max-width: 578px) {
+    .menu :global(.completion) {
+      --number-gap: 0.16em;
+    }
+  }
+  .menu :global(.completion .line-number) {
+    position: absolute;
+    /* Level with the middle of the small letters, which is below that of the row. */
+    top: 0.085em;
+    right: calc(100% + var(--number-gap));
+    display: flex;
+    align-items: center;
+    height: 1lh;
+    color: var(--code-number);
+  }
+  .menu :global(.completion .line-number span) {
+    /* Two digits, each 0.556em wide, with 4px left beside them. */
+    font-size: min(0.4em, (var(--margin) - var(--number-gap) - 4px) / 1.112);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.044em;
+  }
+  /* The editor behind it all, from one side of the screen to the other. */
+  .menu :global(.completion::before) {
+    content: "";
+    position: absolute;
+    /* Room for the tail of the g. */
+    inset: 0 auto -0.06em calc(-1 * var(--margin));
+    z-index: -1;
+    width: 100vw;
+    background: var(--code-background);
+    /* It's part of the link, but the margins aren't there to be clicked. */
+    pointer-events: none;
+  }
+  .menu :global(.completion i) {
     display: inline-block;
     font-style: normal;
     text-align: center;
+    color: var(--token);
   }
-  .menu :global(.cipher .scrambled) {
-    color: var(--letter);
+  .menu :global(.completion .ghost) {
+    font-style: italic;
+    color: var(--code-ghost);
   }
-  .menu :global(.cipher .filled) {
-    background: var(--letter);
-    color: var(--cipher-on-fill);
+  .menu :global(.completion .untyped) {
+    opacity: 0;
+  }
+  .menu :global(.completion .caret) {
+    position: absolute;
+    top: 0;
+    left: -0.02em;
+    width: 0.04em;
+    height: 1lh;
+    background: var(--code-caret);
+  }
+  .menu :global(.completion .toolbar) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+    padding: 0.25em 0.3em 0.25em 0.6em;
+    font-family: var(--font-ui);
+    font-size: max(11px, 0.15em);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--code-text);
+    background: var(--code-toolbar);
+    border: 1px solid var(--code-toolbar-edge);
+    border-radius: 0.4em;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .menu :global(.completion .toolbar[data-shown]) {
+    opacity: 1;
+  }
+  .menu :global(.completion kbd) {
+    padding: 0.1em 0.45em;
+    font: inherit;
+    color: var(--code-key-text);
+    background: var(--code-key);
+    border-radius: 0.3em;
+    box-shadow: 0 0.12em 0 var(--code-key-edge);
+    transition: 0.06s;
+    transition-property: translate, box-shadow;
+  }
+  .menu :global(.completion kbd[data-pressed]) {
+    box-shadow: none;
+    translate: 0 0.12em;
   }
 
   @media (prefers-reduced-motion: reduce) {

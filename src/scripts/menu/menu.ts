@@ -9,7 +9,7 @@ import {
   wordFont,
 } from "./geometry";
 import { Blocks } from "./materials/blocks";
-import { Cipher } from "./materials/cipher";
+import { Completion } from "./materials/completion";
 import { Faces } from "./materials/faces";
 import { Graphite } from "./materials/graphite";
 import { Music } from "./materials/music";
@@ -28,7 +28,7 @@ import type { SectionId } from "@data/sections";
 
 const MATERIALS: Record<SectionId, (palette: Palette) => Material> = {
   "ai-safety-fieldbuilding": (palette) => new Blocks(palette),
-  "software-engineering": () => new Cipher(),
+  "software-engineering": () => new Completion(),
   music: (palette) => new Music(palette),
   blog: (palette) => new Graphite(palette),
   about: (palette) => new Faces(palette),
@@ -291,7 +291,7 @@ export class Menu {
   private async start() {
     // The materials trace the letters, so the fonts have to be there first.
     const probe = document.createElement("span");
-    probe.className = "cipher";
+    probe.className = "completion";
     this.nav.append(probe);
     const mono = getComputedStyle(probe).fontFamily;
     probe.remove();
@@ -544,7 +544,7 @@ export class Menu {
       const lines = narrow ? item.narrowLines : [item.label];
       context.font = wordFont(100, family);
       const widthInEm = item.material.isText
-        ? Cipher.width(lines)
+        ? Completion.width(lines)
         : Math.max(...lines.map((l) => context.measureText(l).width / 100));
       // Most words share one size. The ones that would be too wide shrink.
       const { overhang = 0 } = item.material;
@@ -1097,8 +1097,16 @@ export class Menu {
     document.addEventListener(
       "keydown",
       (event) => {
-        if (event.key === "Escape" && this.open >= 0 && !event.defaultPrevented)
-          this.goHome();
+        if (event.defaultPrevented) return;
+        if (event.key === "Escape" && this.open >= 0) this.goHome();
+        const { shiftKey, ctrlKey, altKey, metaKey } = event;
+        if (event.key !== "Tab" || shiftKey || ctrlKey || altKey || metaKey)
+          return;
+        // Without a pointer on the word, Tab is for getting around the page.
+        const material = this.items[this.active]?.material;
+        if (!this.pointerMoved || !material?.pressTab?.()) return;
+        event.preventDefault();
+        this.kick(true);
       },
       { signal },
     );

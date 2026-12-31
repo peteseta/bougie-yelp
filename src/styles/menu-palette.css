@@ -64,14 +64,19 @@
   --face-eye: light-dark(#ffffff, #ffffff);
   --face-pupil: light-dark(#24131d, #24131d);
 
-  /* software engineering: Rosé Pine, Dawn and Moon */
-  --cipher-1: light-dark(#b4637a, #eb6f92);
-  --cipher-2: light-dark(#ea9d34, #f6c177);
-  --cipher-3: light-dark(#d7827e, #ea9a97);
-  --cipher-4: light-dark(#286983, #3e8fb0);
-  --cipher-5: light-dark(#56949f, #9ccfd8);
-  --cipher-6: light-dark(#907aa9, #c4a7e7);
-  --cipher-on-fill: light-dark(#faf4ed, #191724);
+  /* software engineering: the VS Code themes Rosé Pine Dawn and Rosé Pine */
+  --code-word-1: light-dark(#d7827e, #ebbcba);
+  --code-word-2: light-dark(#907aa9, #c4a7e7);
+  --code-ghost: light-dark(#797593, #908caa);
+  --code-caret: light-dark(#9893a5, #6e6a86);
+  --code-background: light-dark(#faf4ed, #191724);
+  --code-number: light-dark(#9893a5, #6e6a86);
+  --code-text: light-dark(#575279, #e0def4);
+  --code-toolbar: light-dark(#fffaf3, #1f1d2e);
+  --code-toolbar-edge: light-dark(#9893a580, #6e6a8680);
+  --code-key: light-dark(#f2e9e1, #26233a);
+  --code-key-edge: light-dark(#6e6a8626, #6e6a8666);
+  --code-key-text: light-dark(#907aa9, #c4a7e7);
 }
 
 /* The links heading: a chain in link blue */
@@ -80,11 +85,12 @@
   --chain-edge: light-dark(#152c8c, #5d71d8);
 }
 
-/* The GitHub grid, from no activity to the busiest days: the cipher's blue. */
+/* The GitHub grid, from no activity to the busiest days: the blue of Rosé Pine. */
 :root {
+  --activity: light-dark(#286983, #31748f);
   --activity-0: var(--surface-strong);
-  --activity-1: color-mix(in oklab, var(--cipher-4) 35%, var(--surface-strong));
-  --activity-2: color-mix(in oklab, var(--cipher-4) 60%, var(--surface-strong));
-  --activity-3: var(--cipher-4);
-  --activity-4: color-mix(in oklab, var(--cipher-4) 65%, var(--ink));
+  --activity-1: color-mix(in oklab, var(--activity) 35%, var(--surface-strong));
+  --activity-2: color-mix(in oklab, var(--activity) 60%, var(--surface-strong));
+  --activity-3: var(--activity);
+  --activity-4: color-mix(in oklab, var(--activity) 65%, var(--ink));
 }

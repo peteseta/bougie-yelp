@@ -22,6 +22,8 @@ export interface DragCue {
   at: number;
   /** 0 with the hand lifted, 1 with it pressed down. */
   press: number;
+  /** It has taken hold, so whatever it drags goes where it goes. */
+  holding: boolean;
 }
 
 /** The gesture after `t` seconds, or null once the hand has let go. */
@@ -34,6 +36,7 @@ export function dragCueAt(t: number, from: number): DragCue | null {
   return {
     at: lerp(lerp(from, LEFT, left), RIGHT, right),
     press: part(ARRIVED, PRESSED) - part(AT_RIGHT, LET_GO),
+    holding: t >= PRESSED,
   };
 }
 

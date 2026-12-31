@@ -78,6 +78,8 @@ export interface Material {
   isBusy?(t: number): boolean;
   /** In the picker, a sideways drag moves something in it. */
   readonly isDraggable?: boolean;
+  /** The Tab key was pressed over it. Returns whether it had a use for that. */
+  pressTab?(): boolean;
   /** True while something still swings in real time. */
   isMoving?(): boolean;
   /** How many of the marks it has finished pointing at, in order. */
