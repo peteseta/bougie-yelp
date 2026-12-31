@@ -49,6 +49,14 @@ const ogImage = section ? `/og/${section}.png` : undefined;
     top: var(--space-top);
     right: calc((100vw - var(--content-width)) / 2);
     z-index: 4;
+    transition: opacity 0.25s 0.2s;
+  }
+  /* On touch screens the home page starts with nothing but the words. */
+  @media (hover: none) {
+    :global(.menu[data-plain]) ~ .tools {
+      opacity: 0;
+      visibility: hidden;
+    }
   }
   .arriving {
     animation: arrive 0.25s 0.3s backwards;

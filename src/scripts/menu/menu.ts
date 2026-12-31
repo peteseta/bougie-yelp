@@ -60,6 +60,12 @@ const ENTRANCE = 1400;
  */
 const LINGER = 620;
 
+/**
+ * How long the picker is only plain words before it chooses the first one. They
+ * fade in during this: see SectionNav.astro.
+ */
+const PLAIN = 400;
+
 const LONG_AGO = -1e9;
 
 interface Item {
@@ -114,7 +120,8 @@ interface Item {
  *
  * On touch screens the home page is a picker instead. The word in the middle is
  * awake, and every swipe snaps to the next one. A tap anywhere opens it, except
- * on another word, which brings that one to the middle.
+ * on another word, which brings that one to the middle. It starts as a plain
+ * list, and the first word wakes after a moment.
  *
  * Two clocks run here. Position, size and color follow the screen's own
  * refresh rate. What each material draws steps at a low rate, starting with a
@@ -144,8 +151,8 @@ export class Menu {
   private topFrom = 0;
   private topAt = LONG_AGO;
 
-  /** The word in the middle of the picker. */
-  private chosen = 0;
+  /** The word in the middle of the picker, or -1 while they are all plain. */
+  private chosen = -1;
   private snapping = false;
   /** Where a finger landed, until it has swiped or lifted. */
   private touch: { x: number; y: number } | null = null;
@@ -166,6 +173,7 @@ export class Menu {
   private busyUntil = 0;
   private heldAwakeUntil = 0;
   private lingerTimer = 0;
+  private plainTimer = 0;
   private resizeTimer = 0;
   private started = false;
 
@@ -265,6 +273,16 @@ export class Menu {
       item.visibility = item.visibilityFrom = item.visibilityTo;
     });
     this.started = true;
+    // Left on, the words would fade in again whenever the menu changes page.
+    void Promise.allSettled(
+      this.list
+        .getAnimations({ subtree: true })
+        .map(({ finished }) => finished),
+    ).then(() => this.nav.removeAttribute("data-arriving"));
+    if (this.isPicker)
+      this.plainTimer = window.setTimeout(() => {
+        if (this.isPicker) this.snapTo(0);
+      }, PLAIN);
     this.frame(performance.now(), true);
     this.kick(true);
     this.listen();
@@ -279,6 +297,7 @@ export class Menu {
     this.controller.abort();
     cancelAnimationFrame(this.raf);
     clearTimeout(this.lingerTimer);
+    clearTimeout(this.plainTimer);
     clearTimeout(this.resizeTimer);
     this.items.forEach((item) => item.material.dispose());
   }
@@ -338,18 +357,24 @@ export class Menu {
 
   /** Where the list has to start for the chosen word to be in the middle. */
   private pickerTop() {
+    if (this.chosen < 0) return this.plainTop();
     let middle = this.heightNow(this.items[this.chosen], this.wordHeight) / 2;
     for (const item of this.items.slice(0, this.chosen))
       middle += this.heightNow(item, this.rowHeight);
     return innerHeight * PICKER_MIDDLE - middle;
   }
 
-  /** Snaps a word to the middle. */
+  /** Someone chose a word. */
   private choose(i: number) {
     if (i === this.chosen) return;
-    this.chosen = i;
     // The hint moves on once someone has found out how to choose a word.
     this.nav.dataset.chosen = "";
+    this.snapTo(i);
+  }
+
+  /** Snaps a word to the middle. */
+  private snapTo(i: number) {
+    this.chosen = i;
     this.topFrom = this.topNow ?? this.top;
     this.topAt = performance.now();
     this.snapping = true;
@@ -476,12 +501,18 @@ export class Menu {
     return parseFloat(getComputedStyle(this.back).marginBottom) || 0;
   }
 
+  /** Where the list starts when no word is awake. SectionNav.astro has it too. */
+  private plainTop() {
+    const row = this.isPicker ? PICKER_ROW : ROW;
+    const height = this.items.length * this.idle * row;
+    return Math.max(28, (innerHeight - height) * 0.47);
+  }
+
   private setTop(immediate = false) {
-    const rest = this.items.length * this.idle * ROW;
     const next = this.isPicker
       ? this.pickerTop()
       : this.open < 0
-        ? Math.max(28, (innerHeight - rest) * 0.47)
+        ? this.plainTop()
         : Math.max(64, innerHeight * 0.085) + this.spaceAbove();
     if (next === this.top && !immediate) return;
     this.snapping = false;
@@ -539,6 +570,11 @@ export class Menu {
   private wake(i: number) {
     clearTimeout(this.lingerTimer);
     if (i === this.active) return;
+    if (i >= 0) {
+      // Shows the hint and the theme toggle on touch screens.
+      clearTimeout(this.plainTimer);
+      this.nav.removeAttribute("data-plain");
+    }
     this.active = i;
     this.settle();
   }
@@ -841,6 +877,7 @@ export class Menu {
       "change",
       () => {
         this.pointerMoved = false;
+        if (this.isPicker) this.chosen = Math.max(0, this.chosen);
         this.arrange();
         this.layout();
         this.wake(this.atRest());
@@ -952,7 +989,7 @@ export class Menu {
   /** In the picker, a word reacts as soon as a finger lands. */
   private pressAt(event: PointerEvent) {
     if (this.isFeatured(event)) return;
-    this.press(this.items[this.wordAt(event)].li);
+    this.press(this.items[this.wordAt(event)]?.li ?? null);
   }
 
   private click(event: MouseEvent) {

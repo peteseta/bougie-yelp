@@ -15,6 +15,8 @@ interface Props {
  *
  * On touch screens the home page is a picker: .picker covers the screen to catch
  * swipes, and menu.ts moves .stage to keep the chosen word in the middle.
+ * data-plain is there until the first word wakes. Until then there is nothing
+ * but the words: no hint, and no theme toggle (SectionLayout.astro).
  */
 const { current } = Astro.props;
 /** The newest selected writings. An arrow points from "blog" to each. */
@@ -26,6 +28,8 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
   aria-label="Sections"
   data-menu
   data-open={current && ""}
+  data-plain={current ? undefined : ""}
+  data-arriving={current ? undefined : ""}
   transition:persist="menu"
 >
   <BackLink
@@ -38,8 +42,9 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
     <div class="stage" data-menu-stage>
       <ul>
         {
-          SECTIONS.map((section) => (
+          SECTIONS.map((section, i) => (
             <li
+              style={`--i: ${i}`}
               data-section={section.id}
               data-lines={JSON.stringify(section.lines)}
               data-leading={"leading" in section ? section.leading : undefined}
@@ -83,10 +88,12 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
     /* menu.ts reads the largest size from here and works out the rest. */
     --em: min(96px, var(--content-width) / 12.2);
     --idle: max(20px, var(--em) / 2.2);
+    /* The height of a resting row, as a multiple of --idle. */
+    --row: 1.26;
     position: relative;
     z-index: 3;
     width: var(--content-width);
-    margin: max(28px, (100svh - 6.3 * var(--idle)) * 0.47) auto 0;
+    margin: max(28px, (100svh - 5 * var(--row) * var(--idle)) * 0.47) auto 0;
     font-family: var(--font-ui);
     font-size: var(--em);
     line-height: 1.1;
@@ -107,6 +114,7 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
   @media (hover: none) {
     .menu {
       --idle: max(18px, var(--em) / 2.8);
+      --row: 1.7;
     }
   }
   /* The largest size that "fieldbuilding" fits in, so all words can share it */
@@ -118,7 +126,7 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
 
   /* Before the script loads */
   .menu:not([data-ready]) li {
-    padding-block: 0.08em;
+    padding-block: calc((var(--row) - 1.1) * 0.5em);
     font-size: var(--idle);
     font-weight: 580;
     color: var(--ink-idle);
@@ -134,6 +142,21 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
   }
   .menu[data-open]:not([data-ready]) li:not(:has([aria-current])) {
     display: none;
+  }
+
+  /*
+   * The words fade in one after another. On touch screens they all have to be
+   * there before PLAIN in menu.ts is over, when the first one wakes.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[data-arriving] li {
+      animation: appear 0.22s calc(var(--i) * 0.04s) ease-out backwards;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
   }
 
   .menu[data-ready] li {
@@ -235,6 +258,9 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
   }
   .menu[data-chosen] .to-choose,
   .menu:not([data-chosen]) .to-open {
+    opacity: 0;
+  }
+  .menu[data-plain] .cue {
     opacity: 0;
   }
   .menu:not([data-picker]) .cue {
