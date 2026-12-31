@@ -2,6 +2,11 @@
 import Lead from "@components/section/Lead.astro";
 import SectionPosts from "@components/section/SectionPosts.astro";
 import SectionLayout from "@layouts/SectionLayout.astro";
+import { Image } from "astro:assets";
+import talk from "../assets/ai-safety/talk.jpg";
+
+const caption =
+  "Me speaking about the HuggingFace/OAI incident at our Open House in September 2026";
 ---
 
 <SectionLayout section="ai-safety-fieldbuilding">
@@ -15,21 +20,63 @@ import SectionLayout from "@layouts/SectionLayout.astro";
       As President of <a href="https://ubcaisafety.org">UBC AI Safety</a>, I
       lead a team working to bring more students into the field. I set our
       strategy, raise funding, and oversee our programs and events — including
-      our Intro to AI Alignment course. I also started a partnership with the
+      our Intro to AI Alignment course, which I previously designed and taught.
+      I also started a partnership with the
       <a href="https://vancouveraisafety.org">Vancouver AI Safety Hub</a> to connect
-      students with the wider community. The theory of change here is helping to produce
-      AI safety talent, which, by the multiplier effect, increases my own impact too.
+      students with professionals already doing impactful things in AI safety. The
+      theory of change here is helping to produce AI safety talent, which, by the
+      multiplier effect, increases my own impact too.
     </p>
     <p>
       I'm drawn to generalist, operations, and field-building work: designing
       fellowships and training programs, running operations, and building
       systems that remove bottlenecks for researchers and organizers. On the
       object level, I care about work that builds outside accountability, given
-      the competitive pressures that AI labs face. This could mean independent
-      model evals, the policies that give third-party auditors access to
-      frontier systems, or technical tools that make governance enforceable on
-      shorter timelines, such as compute verification.
+      the competitive pressures that AI labs face. This could mean good model
+      evals, policies that give 3<sup>rd</sup>-party auditors access to frontier
+      models, or technical solutions like compute verification that make
+      governance enforceable on shorter timelines.
     </p>
+    <div class="photos">
+      <figure>
+        <Image src={talk} alt={caption} layout="constrained" width={480} />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    </div>
   </Lead>
   <SectionPosts section="ai-safety-fieldbuilding" />
 </SectionLayout>
+
+<style>
+  /* Without its own line height, it would push the lines apart. */
+  sup {
+    font-size: 0.6em;
+    line-height: 0;
+  }
+  /* Three to a row. On phones, one. */
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  figcaption {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    text-wrap: pretty;
+  }
+  @media (max-width: 760px) {
+    .photos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
