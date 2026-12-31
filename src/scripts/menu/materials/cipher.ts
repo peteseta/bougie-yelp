@@ -1,10 +1,12 @@
 import { rng } from "../math";
+import { noHover } from "../motion";
 import type { FrameState, Geometry, Material } from "../types";
 
 /*
  * Decoding text. One HTML cell per letter, in the monospace font. The letters
- * scramble again as the pointer passes over them. Colors come from CSS: see
- * the `--cipher-*` tokens and SectionNav.astro.
+ * scramble again as the pointer passes over them. Touch screens have no pointer
+ * to do that, so there a few letters at a time glitch at random. Colors come
+ * from CSS: see the `--cipher-*` tokens and SectionNav.astro.
  */
 const CELL = 0.556; // em per letter; JetBrains Mono's own is 0.6, which looks loose here
 const SPACE = 0.44;
@@ -31,6 +33,8 @@ export class Cipher implements Material {
   readonly isText = true;
   private g!: Geometry;
   private cells: Cell[] = [];
+  /** When the next random glitch comes. */
+  private glitchAt = 0;
 
   constructor() {
     this.el.className = "cipher";
@@ -78,13 +82,28 @@ export class Cipher implements Material {
     });
   }
 
+  /** Scrambles a few letters next to each other, now and then. */
+  private glitch(s: FrameState) {
+    const { cells } = this;
+    if (s.t === 0)
+      this.glitchAt = Math.max(...cells.map((cell) => cell.solvedAt)) + 0.5;
+    if (!noHover.matches || s.moved || s.still || s.t < this.glitchAt) return;
+    this.glitchAt = s.t + 0.35 + Math.random() * 1.1;
+    const center = cells[Math.floor(Math.random() * cells.length)];
+    const reach = this.g.em * (0.3 + Math.random() * 1.2);
+    for (const cell of cells)
+      if (cell.y === center.y && Math.abs(cell.x - center.x) < reach)
+        cell.hotUntil = s.t + 0.15 + Math.random() * 0.3;
+  }
+
   draw(s: FrameState) {
     const { em, lh, pad } = this.g;
     const x = s.px - pad;
     const y = s.py - pad;
+    // Times from an earlier visit mean nothing on a fresh clock.
+    if (s.t === 0) for (const cell of this.cells) cell.hotUntil = 0;
+    this.glitch(s);
     this.cells.forEach((cell, i) => {
-      // Times from an earlier visit mean nothing on a fresh clock.
-      if (s.t === 0) cell.hotUntil = 0;
       const near =
         s.moved &&
         s.stir &&

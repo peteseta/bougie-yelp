@@ -1,4 +1,5 @@
 import { clamp, rng } from "../math";
+import { noHover } from "../motion";
 import { css, mixRgb, type Palette } from "../palette";
 import type { FrameState } from "../types";
 import { CanvasMaterial } from "./canvas-material";
@@ -6,12 +7,14 @@ import { CanvasMaterial } from "./canvas-material";
 /*
  * The word is a MIDI clip. Its notes fade in at random, and once they are all
  * there the playhead appears under the pointer and follows it on every frame.
- * With no pointer there is no playhead. The notes themselves step at the low
- * rate.
+ * With no pointer there is no playhead, except on touch screens, where the clip
+ * plays by itself in a loop. The notes themselves step at the low rate.
  */
 const SCATTER = 0.28; // seconds over which the notes start
 const FADE = 0.15; // seconds for each note to fade in
 const FILLED = SCATTER + FADE;
+/** How fast it plays by itself, in em per second. */
+const TEMPO = 2.6;
 const VELOCITY_STEPS = 7;
 const BLACK_KEYS = new Set([1, 3, 6, 8, 10]);
 const isBlackRow = (row: number) => BLACK_KEYS.has((row + 4) % 12);
@@ -81,13 +84,21 @@ export class PianoRoll extends CanvasMaterial {
   private movePlayhead(s: FrameState) {
     const { left, right } = this;
     const target = clamp(s.px, left, right);
-    const follow = s.moved && s.t >= FILLED;
+    const filled = s.t >= FILLED;
+    const follow = s.moved && filled;
+    const play = !s.moved && filled && noHover.matches;
     if (s.t === 0 || s.rate < 0.05) this.visibility = 0;
-    if (follow && !this.visibility) {
-      this.playhead = target;
+    if ((follow || play) && !this.visibility) {
+      this.playhead = follow ? target : left;
       this.velocity = 0;
     }
-    this.visibility = clamp(this.visibility + (follow ? s.dt : -s.dt) / 0.15);
+    this.visibility = clamp(
+      this.visibility + (follow || play ? s.dt : -s.dt) / 0.15,
+    );
+    if (play) {
+      this.playhead += this.g.em * TEMPO * s.dt;
+      if (this.playhead > right) this.playhead = left;
+    }
     if (follow) {
       // A tight spring with no bounce, in steps small enough to stay stable.
       const k = 40;

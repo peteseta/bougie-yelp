@@ -12,6 +12,9 @@ interface Props {
  * The five big words. It's a plain list of links until the script loads and
  * each word gets its own drawing: see scripts/menu. The element stays in place
  * between pages, so a word can grow from the menu into a page heading.
+ *
+ * On touch screens the home page is a picker: .picker covers the screen to catch
+ * swipes, and menu.ts moves .stage to keep the chosen word in the middle.
  */
 const { current } = Astro.props;
 /** The newest selected writings. An arrow points from "blog" to each. */
@@ -31,36 +34,48 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
     data-menu-back
     tabindex={current ? undefined : -1}
   />
-  <ul>
-    {
-      SECTIONS.map(({ id, label, lines }) => (
-        <li data-section={id} data-lines={JSON.stringify(lines)}>
-          <a
-            href={sectionHref(id)}
-            aria-label={label}
-            aria-current={id === current ? "page" : undefined}
-          >
-            <span class="word" aria-hidden="true">
-              {label}
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-  {
-    featured.length > 0 && (
-      <div class="featured" data-menu-featured>
-        <canvas aria-hidden="true" />
-        <span>featured:</span>
-        {featured.map(({ id, data }) => (
-          <p>
-            <a href={`/posts/${id}/`}>{data.title}</a>
-          </p>
-        ))}
-      </div>
-    )
-  }
+  <div class="picker">
+    <div class="stage" data-menu-stage>
+      <ul>
+        {
+          SECTIONS.map((section) => (
+            <li
+              data-section={section.id}
+              data-lines={JSON.stringify(section.lines)}
+              data-leading={"leading" in section ? section.leading : undefined}
+            >
+              <a
+                href={sectionHref(section.id)}
+                aria-label={section.label}
+                aria-current={section.id === current ? "page" : undefined}
+              >
+                <span class="word" aria-hidden="true">
+                  {section.label}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        featured.length > 0 && (
+          <div class="featured" data-menu-featured>
+            <canvas aria-hidden="true" />
+            <span>featured:</span>
+            {featured.map(({ id, data }) => (
+              <p>
+                <a href={`/posts/${id}/`}>{data.title}</a>
+              </p>
+            ))}
+          </div>
+        )
+      }
+    </div>
+    <div class="cue" aria-hidden="true">
+      <span class="to-choose">swipe to select</span>
+      <span class="to-open">tap anywhere to open</span>
+    </div>
+  </div>
 </nav>
 
 <style>
@@ -86,6 +101,18 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
   @media (max-width: 578px) {
     .menu {
       --em: min(96px, var(--content-width) / 6.8);
+    }
+  }
+  /* Touch screens: only one word is big at a time, so it can stand out more. */
+  @media (hover: none) {
+    .menu {
+      --idle: max(18px, var(--em) / 2.8);
+    }
+  }
+  /* The largest size that "fieldbuilding" fits in, so all words can share it */
+  @media (hover: none) and (max-width: 578px) {
+    .menu {
+      --em: min(96px, var(--content-width) / 6.55);
     }
   }
 
@@ -151,6 +178,78 @@ const featured = (await getFeedPosts("all")).featured.slice(0, 3);
     visibility: visible;
     transform: none;
     transition-delay: 0.2s, 0.2s, 0s;
+  }
+
+  .picker,
+  .stage {
+    display: contents;
+  }
+  .menu[data-picker] .picker {
+    position: fixed;
+    inset: 0;
+    display: block;
+    overflow: clip;
+    touch-action: pinch-zoom;
+  }
+  .menu[data-picker] .stage {
+    position: relative;
+    display: block;
+    width: var(--content-width);
+    height: 0;
+    margin: 0 auto;
+  }
+  /* Under a finger. It waits a moment, in case that's the start of a swipe. */
+  .menu[data-picker] li a {
+    transform-origin: 0 50%;
+    transition:
+      opacity 0.25s,
+      scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .menu[data-picker] li[data-pressed] a {
+    opacity: 0.6;
+    scale: 0.965;
+    transition-duration: 0.1s;
+    transition-delay: 0.04s;
+  }
+  /*
+   * One hint at a time: how to choose a word, and then how to open it. It is
+   * as far from the bottom of the screen as the tools are from the top.
+   */
+  .cue {
+    position: fixed;
+    bottom: var(--space-top);
+    left: 50%;
+    display: grid;
+    place-items: center;
+    height: 44px;
+    font-size: 15px;
+    font-weight: 420;
+    line-height: 1;
+    color: color-mix(in oklab, var(--ink-idle) 75%, transparent);
+    translate: -50%;
+    transition: opacity 0.25s 0.2s;
+  }
+  .cue span {
+    grid-area: 1 / 1;
+    transition: opacity 0.25s;
+  }
+  .menu[data-chosen] .to-choose,
+  .menu:not([data-chosen]) .to-open {
+    opacity: 0;
+  }
+  .menu:not([data-picker]) .cue {
+    opacity: 0;
+    visibility: hidden;
+    transition: none;
+  }
+  /* On a phone on its side, the list reaches the bottom. */
+  @media (max-height: 480px) {
+    .cue {
+      right: calc((100vw - var(--content-width)) / 2);
+      left: auto;
+      justify-items: end;
+      translate: none;
+    }
   }
 
   .featured {

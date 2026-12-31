@@ -1,7 +1,7 @@
 import type { Geometry } from "./types";
 
 /** Also set in CSS, on the elements that hold the words. */
-const LINE_HEIGHT = 1.1;
+export const LINE_HEIGHT = 1.1;
 export const WEIGHT_AWAKE = 760;
 
 export const wordFont = (size: number, family: string) =>
@@ -10,10 +10,16 @@ export const wordFont = (size: number, family: string) =>
 /** Works out the box for a word, with room around it for the drawing. */
 export function createGeometry(
   context: CanvasRenderingContext2D,
-  options: { lines: string[]; em: number; widthInEm: number; family: string },
+  options: {
+    lines: string[];
+    em: number;
+    widthInEm: number;
+    family: string;
+    leading?: number;
+  },
 ): Geometry {
-  const { lines, em, widthInEm, family } = options;
-  const lh = em * LINE_HEIGHT;
+  const { lines, em, widthInEm, family, leading = LINE_HEIGHT } = options;
+  const lh = em * leading;
   const font = wordFont(em, family);
   context.font = font;
   const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent } =

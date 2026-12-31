@@ -5,6 +5,9 @@ export const FRAME = 1000 / 16;
 
 export const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+/** Touch screens have nothing to hover with. */
+export const noHover = matchMedia("(hover: none)");
+
 interface Point {
   x: number;
   y: number;

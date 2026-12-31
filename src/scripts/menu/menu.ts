@@ -2,6 +2,7 @@ import { navigate } from "astro:transitions/client";
 import { FeaturedArrow } from "./featured-arrow";
 import {
   createGeometry,
+  LINE_HEIGHT,
   placeDrawing,
   WEIGHT_AWAKE,
   wordFont,
@@ -12,7 +13,7 @@ import { Faces } from "./materials/faces";
 import { Graphite } from "./materials/graphite";
 import { PianoRoll } from "./materials/piano-roll";
 import { clamp, easeInOut, easeOutBack, lerp } from "./math";
-import { FRAME, Motion, reducedMotion } from "./motion";
+import { FRAME, Motion, noHover, reducedMotion } from "./motion";
 import { css, mixRgb, readPalette, type Palette } from "./palette";
 import type { FrameState, Geometry, Material } from "./types";
 import type { SectionId } from "@data/sections";
@@ -27,9 +28,21 @@ const MATERIALS: Record<SectionId, (palette: Palette) => Material> = {
 
 /** How much a word grows when it wakes. */
 const GROWTH = 2.2;
+/** The same on touch screens. */
+const TOUCH_GROWTH = 2.8;
 const WEIGHT_IDLE = 580;
 /** Height of a resting row, as a multiple of the resting font size. */
 const ROW = 1.26;
+/** The same in the picker, where rows have to be easy to tap. */
+const PICKER_ROW = 1.7;
+/** Where the picker keeps the chosen word, as a share of the screen. */
+const PICKER_MIDDLE = 0.47;
+/** How far a finger has to move to count as a swipe, in pixels. */
+const SWIPE = 20;
+/** How long the picker takes to snap to a word, in milliseconds. */
+const SNAP = 340;
+/** How far the list gives when there is nothing further to swipe to. */
+const GIVE = 22;
 /** Below this width, long labels break over several lines. */
 const NARROW = 480;
 
@@ -54,6 +67,8 @@ interface Item {
   href: string;
   label: string;
   narrowLines: string[];
+  /** Line height of the narrow lines. */
+  leading: number;
   li: HTMLLIElement;
   link: HTMLAnchorElement;
   text: HTMLElement;
@@ -97,6 +112,10 @@ interface Item {
  * the pointer wakes up. On a section page only that section's word shows, as
  * the page heading.
  *
+ * On touch screens the home page is a picker instead. The word in the middle is
+ * awake, and every swipe snaps to the next one. A tap anywhere opens it, except
+ * on another word, which brings that one to the middle.
+ *
  * Two clocks run here. Position, size and color follow the screen's own
  * refresh rate. What each material draws steps at a low rate, starting with a
  * drawing on the very first frame after a hover.
@@ -105,6 +124,7 @@ export class Menu {
   private readonly items: Item[];
   private readonly list: HTMLUListElement;
   private readonly back: HTMLAnchorElement | null;
+  private readonly stage: HTMLElement;
   private readonly featured: HTMLElement | null;
   private readonly featuredItem: Item | undefined;
   private readonly arrow: FeaturedArrow | null = null;
@@ -124,6 +144,16 @@ export class Menu {
   private topFrom = 0;
   private topAt = LONG_AGO;
 
+  /** The word in the middle of the picker. */
+  private chosen = 0;
+  private snapping = false;
+  /** Where a finger landed, until it has swiped or lifted. */
+  private touch: { x: number; y: number } | null = null;
+  private swiped = false;
+  /** A swipe past either end: which way the list gives, and since when. */
+  private giveBy = 0;
+  private giveAt = LONG_AGO;
+
   private pointerX = 0;
   private pointerY = 0;
   private pointerMoved = false;
@@ -135,15 +165,16 @@ export class Menu {
   private forceStep = false;
   private busyUntil = 0;
   private heldAwakeUntil = 0;
-  private tour = 0;
   private lingerTimer = 0;
   private resizeTimer = 0;
   private started = false;
 
   constructor(readonly nav: HTMLElement) {
     const list = nav.querySelector("ul");
-    if (!list) throw new Error("The menu has no list");
+    const stage = nav.querySelector<HTMLElement>("[data-menu-stage]");
+    if (!list || !stage) throw new Error("The menu is missing a part");
     this.list = list;
+    this.stage = stage;
     this.palette = readPalette(nav);
     this.back = nav.querySelector("[data-menu-back]");
     this.featured = nav.querySelector("[data-menu-featured]");
@@ -173,6 +204,7 @@ export class Menu {
       href: link.pathname,
       label: link.getAttribute("aria-label") ?? "",
       narrowLines: JSON.parse(li.dataset.lines ?? "[]"),
+      leading: Number(li.dataset.leading ?? LINE_HEIGHT),
       li,
       link,
       text,
@@ -227,7 +259,7 @@ export class Menu {
       const item = this.items[this.open];
       item.size = item.sizeFrom = 1;
       this.heldAwakeUntil = performance.now() + PLAY;
-    }
+    } else this.wake(this.atRest());
     this.items.forEach((item) => {
       item.slideFrom = null;
       item.visibility = item.visibilityFrom = item.visibilityTo;
@@ -241,18 +273,11 @@ export class Menu {
       this.setTop(true);
       this.kick(true);
     });
-    if (
-      this.open < 0 &&
-      !reducedMotion.matches &&
-      matchMedia("(hover: none)").matches
-    )
-      this.startTour();
   }
 
   dispose() {
     this.controller.abort();
     cancelAnimationFrame(this.raf);
-    clearTimeout(this.tour);
     clearTimeout(this.lingerTimer);
     clearTimeout(this.resizeTimer);
     this.items.forEach((item) => item.material.dispose());
@@ -269,13 +294,14 @@ export class Menu {
     const previous = this.open;
     this.open = next;
     this.heldAwakeUntil = performance.now() + PLAY;
-    this.setTop();
     this.arrange();
+    if (this.isPicker) this.chosen = previous;
+    this.setTop();
     if (next >= 0) this.wake(next);
     else {
       // Wherever the pointer was, the rows have moved from under it.
       this.pointerMoved = false;
-      this.linger();
+      if (!this.isPicker) this.linger();
       if (document.activeElement === this.back)
         this.items[previous]?.link.focus({ preventScroll: true });
     }
@@ -299,17 +325,93 @@ export class Menu {
     );
   }
 
+  /* ---------- the picker ---------- */
+
+  private get isPicker() {
+    return this.open < 0 && noHover.matches;
+  }
+
+  /** The word that is awake when nothing points at one. */
+  private atRest() {
+    return this.isPicker ? this.chosen : this.open;
+  }
+
+  /** Where the list has to start for the chosen word to be in the middle. */
+  private pickerTop() {
+    let middle = this.heightNow(this.items[this.chosen], this.wordHeight) / 2;
+    for (const item of this.items.slice(0, this.chosen))
+      middle += this.heightNow(item, this.rowHeight);
+    return innerHeight * PICKER_MIDDLE - middle;
+  }
+
+  /** Snaps a word to the middle. */
+  private choose(i: number) {
+    if (i === this.chosen) return;
+    this.chosen = i;
+    // The hint moves on once someone has found out how to choose a word.
+    this.nav.dataset.chosen = "";
+    this.topFrom = this.topNow ?? this.top;
+    this.topAt = performance.now();
+    this.snapping = true;
+    this.wake(i);
+  }
+
+  /** One swipe is one word, as soon as the finger has clearly moved. */
+  private swipe(event: PointerEvent) {
+    if (!this.touch || !event.isPrimary) return;
+    const x = event.clientX - this.touch.x;
+    const y = event.clientY - this.touch.y;
+    if (Math.abs(y) < SWIPE || Math.abs(y) < Math.abs(x)) return;
+    this.touch = null;
+    this.swiped = true;
+    this.press(null);
+    const next = this.chosen - Math.sign(y);
+    if (this.items[next]) this.choose(next);
+    else {
+      this.giveBy = Math.sign(y) * GIVE;
+      this.giveAt = performance.now();
+      this.busyUntil = this.giveAt + SNAP + 50;
+      this.kick();
+    }
+  }
+
+  /** At either end the list gives a little and springs back. */
+  private give(now: number) {
+    const t = (now - this.giveAt) / SNAP;
+    if (!this.isPicker || t >= 1 || reducedMotion.matches) return 0;
+    return this.giveBy * Math.sin(Math.PI * Math.sqrt(t)) * (1 - t);
+  }
+
+  /** Marks what a finger is on, or nothing. */
+  private press(target: HTMLElement | null) {
+    for (const { li } of this.items)
+      li.toggleAttribute("data-pressed", li === target);
+  }
+
   /* ---------- layout ---------- */
 
   private wordHeight(item: Item, awake: boolean) {
+    // Tight leading only brings lines closer to each other, not to other words.
+    const { em, lh, lines } = item.g;
+    const loose = em * LINE_HEIGHT - lh;
     return awake
-      ? item.g.lh * item.g.lines.length + this.em * 0.34
-      : this.idle * ROW;
+      ? lh * lines.length + loose + this.em * 0.34
+      : this.idle * (this.isPicker ? PICKER_ROW : ROW);
   }
 
   private rowHeight(item: Item, awake: boolean) {
     const extra = awake && this.open < 0 ? item.extra : 0;
     return this.wordHeight(item, awake) + extra;
+  }
+
+  /** A height on its way between asleep and awake. */
+  private heightNow(
+    item: Item,
+    height: (item: Item, awake: boolean) => number,
+  ) {
+    const asleep = height.call(this, item, false);
+    const awake = height.call(this, item, true);
+    return lerp(asleep, awake, item.size) * item.visibility;
   }
 
   /** The widths and the largest size are set in SectionNav.astro. */
@@ -319,7 +421,9 @@ export class Menu {
     const style = getComputedStyle(nav);
     const narrow = width < NARROW;
     this.em = parseFloat(style.fontSize);
-    this.idle = Math.max(20, this.em / GROWTH);
+    this.idle = noHover.matches
+      ? Math.max(18, this.em / TOUCH_GROWTH)
+      : Math.max(20, this.em / GROWTH);
 
     if (featured && this.featuredItem) {
       const fontSize = Math.max(15, this.idle * 0.46);
@@ -348,8 +452,16 @@ export class Menu {
         : Math.max(...lines.map((l) => context.measureText(l).width / 100));
       // Most words share one size. The ones that would be too wide shrink.
       const em = Math.min(this.em, width / widthInEm);
-      item.g = createGeometry(context, { lines, em, widthInEm, family });
+      const leading = lines.length > 1 ? item.leading : LINE_HEIGHT;
+      item.g = createGeometry(context, {
+        lines,
+        em,
+        widthInEm,
+        family,
+        leading,
+      });
       item.link.style.fontSize = `${em}px`;
+      item.link.style.lineHeight = String(leading);
       item.needsDraw = true;
       if (item.material.failed) continue;
       item.material.layout(item.g);
@@ -366,11 +478,13 @@ export class Menu {
 
   private setTop(immediate = false) {
     const rest = this.items.length * this.idle * ROW;
-    const next =
-      this.open < 0
+    const next = this.isPicker
+      ? this.pickerTop()
+      : this.open < 0
         ? Math.max(28, (innerHeight - rest) * 0.47)
         : Math.max(64, innerHeight * 0.085) + this.spaceAbove();
     if (next === this.top && !immediate) return;
+    this.snapping = false;
     this.topFrom = this.topNow ?? next;
     this.top = next;
     this.topAt = immediate ? LONG_AGO : performance.now();
@@ -403,6 +517,7 @@ export class Menu {
       else item.link.removeAttribute("aria-current");
     });
     this.nav.toggleAttribute("data-open", !home);
+    this.nav.toggleAttribute("data-picker", this.isPicker);
     if (this.back) this.back.tabIndex = home ? -1 : 0;
     this.busyUntil = now + 520;
     this.kick(true);
@@ -499,11 +614,16 @@ export class Menu {
 
   private frame(now: number, step: boolean) {
     const still = reducedMotion.matches;
-    const topT = clamp((now - this.topAt) / 460);
+    const picking = this.isPicker && !still;
+    for (const item of this.items) this.resize(item, now, still);
+    // The words around the chosen one change size, so this moves with them.
+    if (this.isPicker) this.top = this.pickerTop();
+    const topT = clamp((now - this.topAt) / (this.snapping ? SNAP : 460));
+    const ease = this.snapping ? easeOutBack : easeInOut;
     const topNow = (this.topNow =
-      still || topT >= 1
+      (still || topT >= 1
         ? this.top
-        : lerp(this.topFrom, this.top, easeInOut(topT)));
+        : lerp(this.topFrom, this.top, ease(topT))) + this.give(now));
     const box = this.nav.getBoundingClientRect();
     const oldTop = parseFloat(this.nav.style.marginTop) || topNow;
     let y = 0;
@@ -513,41 +633,15 @@ export class Menu {
       const { g } = item;
       const awake = item.sizeTo === 1;
 
-      const visibleT = still
-        ? 1
-        : clamp((now - item.visibilityAt) / (item.visibilityTo ? 280 : 200));
-      item.visibility =
-        visibleT >= 1
-          ? item.visibilityTo
-          : lerp(item.visibilityFrom, item.visibilityTo, easeInOut(visibleT));
-
-      const sizeT = still
-        ? 1
-        : clamp((now - item.sizeAt) / (awake ? 420 : 260));
-      item.size =
-        sizeT >= 1
-          ? item.sizeTo
-          : lerp(
-              item.sizeFrom,
-              item.sizeTo,
-              awake ? easeOutBack(sizeT) : easeInOut(sizeT),
-            );
-
       const size = clamp(item.size);
       const scale = lerp(this.idle / g.em, 1, item.size);
-      const lines = awake ? g.lines : [item.label];
-      const wordHeight =
-        lerp(
-          this.wordHeight(item, false),
-          this.wordHeight(item, true),
-          item.size,
-        ) * item.visibility;
-      const rowHeight =
-        lerp(
-          this.rowHeight(item, false),
-          this.rowHeight(item, true),
-          item.size,
-        ) * item.visibility;
+      // In the picker a word breaks over lines once its drawing covers it.
+      const drawn = picking ? clamp((item.size - 0.08) / 0.27) : 1;
+      const broken = picking ? item.awake : awake;
+      const lines = broken && drawn === 1 ? g.lines : [item.label];
+      const lineRoom = broken ? g.lines.length : 1;
+      const wordHeight = this.heightNow(item, this.wordHeight);
+      const rowHeight = this.heightNow(item, this.rowHeight);
 
       // When the order changes, every word slides from where it was.
       if (item.slideFrom !== null) {
@@ -556,7 +650,7 @@ export class Menu {
       }
       const slideT = still ? 1 : clamp((now - item.slideAt) / 420);
       const rowTop = (item.y = y + item.slideOffset * (1 - easeInOut(slideT)));
-      const wordTop = rowTop + (wordHeight - g.lh * lines.length * scale) / 2;
+      const wordTop = rowTop + (wordHeight - g.lh * lineRoom * scale) / 2;
 
       if (item === this.featuredItem)
         this.placeFeatured(
@@ -572,6 +666,7 @@ export class Menu {
         item.lineCount = lines.length;
         item.text.innerText = lines.join("\n");
       }
+      item.text.style.translate = `0 ${((lineRoom - lines.length) * g.lh) / 2}px`;
       item.li.style.transform = `translate(0, ${wordTop.toFixed(2)}px) scale(${scale.toFixed(4)})`;
       item.li.style.zIndex = awake ? "2" : "1";
       item.text.style.fontWeight = String(
@@ -585,9 +680,17 @@ export class Menu {
         scale,
         top: wordTop - oldTop + topNow,
         size,
+        picking,
       });
+      // Before it breaks, the label has to be gone, or it would jump.
+      const underlay =
+        picking && (g.lines.length > 1 || !awake)
+          ? clamp(item.size * 3 - 1.05)
+          : 1;
+      const covered = drawn * (1 - item.textOpacity * underlay);
+      if (picking && item.awake) item.material.el.style.opacity = String(drawn);
       item.text.style.opacity = String(
-        item.textOpacity * clamp(item.visibility * 1.6 - 0.6),
+        (1 - covered) * clamp(item.visibility * 1.6 - 0.6),
       );
       y += rowHeight;
     }
@@ -598,6 +701,31 @@ export class Menu {
     this.list.style.height = `${y}px`;
     this.nav.style.height = `${height}px`;
     this.nav.style.marginTop = `${topNow}px`;
+    this.stage.style.transform = `translateY(${topNow.toFixed(2)}px)`;
+  }
+
+  private resize(item: Item, now: number, still: boolean) {
+    const awake = item.sizeTo === 1;
+    const visibleT = still
+      ? 1
+      : clamp((now - item.visibilityAt) / (item.visibilityTo ? 280 : 200));
+    item.visibility =
+      visibleT >= 1
+        ? item.visibilityTo
+        : lerp(item.visibilityFrom, item.visibilityTo, easeInOut(visibleT));
+
+    const [grow, shrink] = this.isPicker ? [SNAP, 200] : [420, 260];
+    const sizeT = still
+      ? 1
+      : clamp((now - item.sizeAt) / (awake ? grow : shrink));
+    item.size =
+      sizeT >= 1
+        ? item.sizeTo
+        : lerp(
+            item.sizeFrom,
+            item.sizeTo,
+            awake ? easeOutBack(sizeT) : easeInOut(sizeT),
+          );
   }
 
   private drawMaterial(
@@ -605,7 +733,7 @@ export class Menu {
     now: number,
     step: boolean,
     box: DOMRect,
-    at: { scale: number; top: number; size: number },
+    at: { scale: number; top: number; size: number; picking: boolean },
   ) {
     const { material, g } = item;
     if (!item.awake || material.failed) {
@@ -615,9 +743,11 @@ export class Menu {
     const { style } = material.el;
 
     if (item.sizeTo === 0) {
-      item.textOpacity = material.isText ? 1 : 1 - at.size;
+      // In the picker, drawings made of letters shrink like the others do.
+      const swaps = material.isText && !at.picking;
+      item.textOpacity = swaps ? 1 : 1 - at.size;
       style.opacity = String(at.size);
-      if (material.isText || item.size === 0) style.visibility = "hidden";
+      if (swaps || item.size === 0) style.visibility = "hidden";
       if (item.size === 0) item.awake = false;
       return;
     }
@@ -707,8 +837,23 @@ export class Menu {
     ) => nav.addEventListener(type, listener, { signal });
     const isTouch = (event: PointerEvent) => event.pointerType === "touch";
 
+    noHover.addEventListener(
+      "change",
+      () => {
+        this.pointerMoved = false;
+        this.arrange();
+        this.layout();
+        this.wake(this.atRest());
+        this.kick(true);
+      },
+      { signal },
+    );
+
     on("pointermove", (event) => {
-      this.stopTour();
+      if (this.isPicker) {
+        this.swipe(event);
+        return;
+      }
       if (this.isBack(event) || (isTouch(event) && !event.buttons)) return;
       if (!isTouch(event) && this.isOutside(event)) {
         this.leave();
@@ -718,29 +863,45 @@ export class Menu {
       this.kick();
     });
     on("pointerdown", (event) => {
-      this.stopTour();
+      if (this.isPicker) {
+        // A second finger is for zooming.
+        this.touch = event.isPrimary
+          ? { x: event.clientX, y: event.clientY }
+          : null;
+        this.swiped = false;
+        this.pressAt(event);
+        return;
+      }
       if (this.isBack(event) || this.isFeatured(event)) return;
       const i = this.pointAt(event);
       this.wokeByTouch = isTouch(event) && i !== this.active;
       this.wake(i);
     });
+    const release = () => {
+      this.touch = null;
+      this.press(null);
+    };
+    on("pointerup", release);
+    on("pointercancel", release);
     on("pointerleave", (event) => {
       if (!isTouch(event) && this.isOutside(event)) this.leave();
     });
     on("focusin", (event) => {
       const target = event.target as HTMLElement;
       if (!target.matches(":focus-visible") || this.isBack(event)) return;
-      this.stopTour();
       this.pointerMoved = false;
       const item = this.isFeatured(event)
         ? this.featuredItem
         : this.items.find((item) => item.link === target);
-      if (item) this.wake(this.items.indexOf(item));
+      if (!item) return;
+      const i = this.items.indexOf(item);
+      if (this.isPicker) this.choose(i);
+      else this.wake(i);
     });
     on("focusout", (event) => {
       if (this.isBack(event)) return;
       if (!this.pointerMoved && !nav.contains(event.relatedTarget as Node))
-        this.wake(this.open);
+        this.wake(this.atRest());
     });
     on("click", (event) => this.click(event));
 
@@ -780,6 +941,20 @@ export class Menu {
     reducedMotion.addEventListener("change", () => this.kick(true), { signal });
   }
 
+  /** In the picker, the word a finger is on. Anywhere else is the chosen one. */
+  private wordAt(event: MouseEvent) {
+    if (this.isOutside(event)) return this.active;
+    const i = this.rowAt(event.clientY - this.nav.getBoundingClientRect().top);
+    const { right } = this.items[i].link.getBoundingClientRect();
+    return event.clientX < right + 24 ? i : this.active;
+  }
+
+  /** In the picker, a word reacts as soon as a finger lands. */
+  private pressAt(event: PointerEvent) {
+    if (this.isFeatured(event)) return;
+    this.press(this.items[this.wordAt(event)].li);
+  }
+
   private click(event: MouseEvent) {
     // The back link and the selected writings are ordinary links, and so is
     // anything opened in a new tab.
@@ -787,9 +962,19 @@ export class Menu {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
     event.preventDefault();
+    // Lifting the finger after a swipe is not a tap.
+    if (this.isPicker && this.swiped && event.detail) return;
     // Stops Astro's own link handling, which would navigate a second time.
     event.stopPropagation();
-    // On touch, the first tap wakes a word and the second opens it.
+    if (this.isPicker && event.detail) {
+      const i = this.wordAt(event);
+      if (i !== this.active) {
+        this.choose(i);
+        return;
+      }
+    }
+    // On a touch screen that comes with a mouse, the first tap wakes a word and
+    // the second opens it.
     if (this.wokeByTouch) {
       this.wokeByTouch = false;
       return;
@@ -817,7 +1002,7 @@ export class Menu {
     // The menu can also move out from under a pointer that woke nothing.
     if (!this.pointerMoved) return;
     this.pointerMoved = false;
-    this.wake(this.open);
+    this.wake(this.atRest());
   }
 
   private pointAt(event: PointerEvent) {
@@ -839,7 +1024,7 @@ export class Menu {
    * The list's edge moves while words grow and shrink, so the pointer only
    * counts as gone if it's outside where the list will settle.
    */
-  private isOutside(event: PointerEvent) {
+  private isOutside(event: MouseEvent) {
     const box = this.nav.getBoundingClientRect();
     const y = event.clientY - box.top + (this.topNow ?? this.top) - this.top;
     const height = this.order.reduce(
@@ -855,22 +1040,5 @@ export class Menu {
       y < 0 ||
       y >= height - 1
     );
-  }
-
-  /** Phones have no hover, so each word wakes once, until the first touch. */
-  private startTour(i = 0) {
-    if (i > this.items.length) return;
-    this.tour = window.setTimeout(
-      () => {
-        if (this.open >= 0) return;
-        this.wake(i < this.items.length ? i : -1);
-        this.startTour(i + 1);
-      },
-      i ? 1500 : 500,
-    );
-  }
-
-  private stopTour() {
-    clearTimeout(this.tour);
   }
 }

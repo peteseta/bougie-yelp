@@ -12,12 +12,16 @@ export const SECTIONS = [
     id: "software-engineering",
     label: "software engineering",
     lines: ["software", "engineering"],
+    /** Line height when it breaks. Leave it out for the menu's own. */
+    leading: 1,
     description: "Things that I’ve built, and some that I wish I had.",
   },
   {
     id: "music",
     label: "music & audio engineering",
     lines: ["music &", "audio", "engineering"],
+    // 14 rows of its piano roll. Any closer and the lines run into each other.
+    leading: 0.875,
     description: "Music that I’ve produced, mixed and mastered.",
   },
   {
