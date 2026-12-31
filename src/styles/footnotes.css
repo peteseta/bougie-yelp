@@ -1,0 +1,39 @@
+/* Numbers in the text that lead to a footnote. */
+@layer base {
+  /* A pencil ring goes around the number: see SidebarFootnotes.astro. */
+  a[data-footnote-ref] {
+    /* Inline, so that it never starts a line without the word before it */
+    position: relative;
+    margin-inline: 0.45em 0.35em;
+    font: 650 0.95em/1 var(--font-ui);
+    text-decoration: none;
+  }
+
+  /* A bigger area to tap than the number itself */
+  @media (pointer: coarse) {
+    a[data-footnote-ref]::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+    }
+  }
+
+  a[data-footnote-ref] canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    color: var(--ink-idle);
+    pointer-events: none;
+  }
+
+  a[data-footnote-ref].active canvas {
+    color: var(--graphite-dark);
+  }
+
+  /* Footnotes show beside the text, or in a sheet on small screens. */
+  section[data-footnotes] {
+    display: none;
+  }
+}

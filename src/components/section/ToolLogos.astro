@@ -1,0 +1,51 @@
+---
+import type { SvgComponent } from "astro/types";
+
+/*
+ * Logos of the languages and tools behind a project. Each one is a file in
+ * assets/tools, from simpleicons.org, and its <title> is the name it's given.
+ */
+interface Props {
+  /** File names, without .svg. */
+  tools: string[];
+}
+const { tools } = Astro.props;
+
+const files = import.meta.glob<{ default: SvgComponent }>(
+  "../../assets/tools/*.svg",
+  { eager: true },
+);
+const logos = tools.map((tool) => {
+  const file = files[`../../assets/tools/${tool}.svg`];
+  if (!file) throw new Error(`No logo for ${tool} in src/assets/tools`);
+  return file.default;
+});
+---
+
+<ul aria-label="Built with">
+  {
+    logos.map((Logo) => (
+      <li>
+        <Logo width={24} height={24} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 13px;
+    margin-top: 28px;
+    color: var(--ink-idle);
+  }
+  li :global(svg) {
+    fill: currentColor;
+  }
+  @media (max-width: 760px) {
+    ul {
+      margin-top: 18px;
+    }
+  }
+</style>

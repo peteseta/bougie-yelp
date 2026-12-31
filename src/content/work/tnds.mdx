@@ -6,12 +6,24 @@ link:
   label: tnds.com
   href: https://tnds.com/
 order: 1
+tools:
+  - go
+  - postgresql
+  - apache
+  - kafka
+  - docker
+  - kubernetes
+  - openai
+  - openrouter
+  - typescript
+  - nextjs
+  - tailwind
 ---
 
-TN Digital Solutions is a company in Bangkok that builds software for some of Thailand’s largest banks. I worked there for a summer, and I spent most of my time on three projects.
+TN Digital Solutions serves some of Thailand’s largest banks. I worked on three big projects there.
 
-When a bank wants to offer a new kind of loan, someone first has to set up the rules for that loan in the bank’s systems. Bank staff used to ask developers to do this, and it took two to four weeks. I worked on a tool that lets the staff do it themselves in one or two days. I built the screens that they use and most of the server code behind those screens.
+When a bank wants to offer a new kind of loan, someone first has to set up the rules for who is eligible, the approved amount, etc. Traditionally the bank asks the developers to do this, which takes two to four weeks. I worked on a tool that lets bank staff do this end-to-end in one or two days. I built this configuration wizard and the accompanying backend.
 
-When a request fails, a developer has to work out what happened by reading gigabytes of logs. This could take hours. I built a tool called Kenbani, which turns the logs into a diagram that shows each step of the request. With Kenbani, the same work takes a few minutes, and my team adopted it.
+Banking systems, like any other software in production, occasionally fail. But the high-throughput and high-security nature of these systems makes investigating hard — developers usually work out what happened by manually tracing through gigabytes of logs. I built an internal tool that turns these logs into a single interactive sequence diagram across microservices that developers can step through. It cut debugging from hours to minutes, and the team quickly adopted it.
 
-The company was also building an AI system for Thai law. It’s hard to improve a system like that until you can tell whether its answers are right, so I built a way to test it and to compare different models. By the end, the system found many more of the laws that were relevant to a question. I also used the tests to find a setup that should cost much less to run and has the same quality.
+The company was also building an AI system to answer questions about Thai law. It's hard to improve a system like that until you can tell whether its answers are "right," so I built a way to test the system and swap in different models side by side. That showed us where it was falling short and helped us make the answers much more accurate. It also let me find a set of models that maintained quality but cost much less to run.

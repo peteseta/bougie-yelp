@@ -1,0 +1,39 @@
+---
+import FootnotePopover from "@components/post/FootnotePopover.astro";
+import SidebarFootnotes from "@components/post/SidebarFootnotes.astro";
+
+/*
+ * Text with footnotes, outside of a post. Mention each one like Markdown does,
+ * with <sup><a data-footnote-ref href="#fn-name">1</a></sup>, and put it in the
+ * "notes" slot as <li id="fn-name">. Only one of these fits on a page.
+ */
+---
+
+<div class="footnoted">
+  <div id="article">
+    <slot />
+    <section data-footnotes>
+      <h2 class="sr-only" id="footnote-label">Footnotes</h2>
+      <ol><slot name="notes" /></ol>
+    </section>
+  </div>
+  <SidebarFootnotes />
+</div>
+<FootnotePopover />
+
+<style>
+  .footnoted {
+    position: relative;
+  }
+  /* The ring around a number has one size, whatever the size of the text. */
+  .footnoted :global(sup:has([data-footnote-ref])) {
+    font-size: 14px;
+    line-height: 0;
+  }
+  @media (min-width: 1280px) {
+    .footnoted {
+      --side: 300px;
+      margin-right: var(--side);
+    }
+  }
+</style>

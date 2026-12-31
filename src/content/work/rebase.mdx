@@ -6,9 +6,18 @@ link:
   label: tryrebase.io
   href: https://tryrebase.io
 order: 2
+tools:
+  - nextjs
+  - supabase
+  - stripe
+  - typst
 image:
   src: ../../assets/work/rebase.webp
   alt: The Rebase resume editor. An outline lists each entry on the left, with a menu open to switch one job to another version, and the finished resume is on the right.
 ---
 
-Rebase is version control for resumes. You write down all of your experience once, and you keep as many versions of each entry as you need. When you apply for a job, Rebase builds a resume from the entries that fit it.
+Rebase is version control for resumes. You write down every detail of your experiences once, then, when you give it a job posting, Rebase picks the entries that fit and builds you a tailored resume. It asks follow-up questions when a line is unclear instead of making things up.
+
+As founding engineer, I led three other engineers to take Rebase from an early prototype to public beta with real users. I worked on core features across the app and worked with users to shape the product, including redesigning the editor around drag-and-drop after early feedback.
+
+A smooth onboarding experience was one of my biggest challenges. Importing an existing resume originally took two to three minutes, and LLM outputs broke more often than we liked. We tracked where users dropped off during onboarding, ran the AI steps in parallel, and added strict checks on what the models returned. That cut import time to under 30 seconds and made generation far more reliable.

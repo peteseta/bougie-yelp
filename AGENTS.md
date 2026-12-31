@@ -8,7 +8,7 @@ The site is a portfolio with a blog in it, built with Astro as static files.
 
 - `src/data/sections.ts` lists the sections: the words on the home page, their addresses and descriptions. Blog posts can belong to the ones in `POST_SECTIONS`.
 - `src/pages/` has a page per section. The feed is at `/blog/`, with `/blog/writing/`, `/blog/weblog/` and `/blog/devlog/` as filters. Posts are at `/posts/<slug>/`. There are no tags.
-- `src/content/work/` holds the jobs and projects on the software engineering page, and `src/data/releases.json` the music.
+- `src/content/work/` holds the jobs and projects on the software engineering page (`tools` lists logos from `src/assets/tools/`), and `src/data/releases.json` the music.
 - The GitHub grid on the software engineering page is fetched at build time (`src/utils/github.ts`), so it is as fresh as the last deploy.
 - `src/data/currently.json` holds the reading list and the playlist on the about page.
 - `src/scripts/menu/` draws the animated section names, and `src/scripts/sketch.ts` uses the same drawings inside pages: the "writing" and "links" headings, and the drawing above the lists on the about page. `src/scripts/menu/motion.ts` is how they all slow down and speed up. `src/og/` draws the social previews at build time.

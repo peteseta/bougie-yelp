@@ -2,19 +2,20 @@
 import { Image } from "astro:assets";
 import { getEntry, render, type CollectionEntry } from "astro:content";
 import Split from "./Split.astro";
+import ToolLogos from "./ToolLogos.astro";
 
 interface Props {
   entry: CollectionEntry<"work">;
 }
 const { entry } = Astro.props;
-const { name, role, dates, link, image, devlog } = entry.data;
+const { name, role, dates, link, image, devlog, tools } = entry.data;
 const { Content } = await render(entry);
 const post = devlog && (await getEntry(devlog));
 ---
 
 <Split title={name}>
   <p slot="details">
-    {role}<br />{dates}
+    <span class="role">{role}</span><br />{dates}
     {
       link && (
         <>
@@ -24,6 +25,7 @@ const post = devlog && (await getEntry(devlog));
       )
     }
   </p>
+  {tools.length > 0 && <ToolLogos slot="details" {tools} />}
   <div class="text">
     <Content />
     {
@@ -48,6 +50,9 @@ const post = devlog && (await getEntry(devlog));
 </Split>
 
 <style>
+  .role {
+    color: var(--ink);
+  }
   .text {
     font: 400 1.125rem/1.6 var(--font-reading);
   }

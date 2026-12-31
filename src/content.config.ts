@@ -40,6 +40,8 @@ const work = defineCollection({
       order: z.number(),
       image: z.object({ src: image(), alt: z.string() }).optional(),
       devlog: reference("blog").optional(),
+      /** Logos to show, by their file names in assets/tools. */
+      tools: z.array(z.string()).default([]),
     }),
 });
 
