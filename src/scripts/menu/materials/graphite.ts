@@ -137,7 +137,7 @@ export class Graphite implements Material {
 
     boxes.forEach((box, n) => {
       const cx = (box.x0 + box.x1) / 2;
-      const cy = g.base + box.line * g.lh - e * 0.28;
+      const cy = g.baselines[box.line] - e * 0.28;
       for (const [degrees, gap, weight, opacity] of PASSES) {
         const angle = ((degrees + (random() - 0.5) * 26) * Math.PI) / 180;
         const ux = Math.cos(angle);

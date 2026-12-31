@@ -27,11 +27,35 @@
   --roll-key-black: light-dark(#1b1a19, #0b0b0c);
   --roll-key-edge: light-dark(#cfcecb, #5b5d62);
   --roll-playhead: light-dark(#1b1a19, #f5f3f0);
+  --roll-hand: light-dark(#ffffff, #202123);
   --roll-lit: light-dark(#f2621f, #ff7a3a);
   --note-soft: light-dark(#ffb078, #96431b);
   --note-mid: light-dark(#f2621f, #f2621f);
   --note-hard: light-dark(#b0320a, #ffb98a);
   --note-velocity: light-dark(#ffffff, #ffffff);
+
+  /* Its limiter, which is dark in both themes, like a plugin window */
+  --limiter-top: #1a1b20;
+  --limiter-bottom: #272934;
+  --limiter-housing: #16171c;
+  --limiter-grid: #2d303c;
+  --limiter-ceiling: #6b7285;
+  --wave-body: #dce5f5;
+  --wave-peak: #8d9ec4;
+  --wave-back: #7e8fb8;
+  --wave-rms: #4b5675;
+  --wave-cut: #a9bae2;
+  --loudness: #ebb943;
+  --reduction: #ea3237;
+  --led-output-off: #252833;
+  --led-output-low: #7f95c7;
+  --led-output-high: #d4e0fa;
+  --led-reduction-off: #311c21;
+  --led-loudness-off: #2b241d;
+  --led-loudness-1: #f4eee0;
+  --led-loudness-2: #f4d672;
+  --led-loudness-3: #e69d2c;
+  --led-loudness-4: #e84c35;
 
   /* about */
   --face-line: light-dark(#24131d, #f1dff0);

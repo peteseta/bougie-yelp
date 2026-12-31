@@ -11,12 +11,14 @@ export interface Mark {
 export interface Geometry {
   /** Font size of the word at full size. */
   em: number;
-  /** Line height. */
+  /** Line height of the first line. */
   lh: number;
   /** Space around the text, so a drawing can spill past the letters. */
   pad: number;
   /** Baseline of the first line, measured from the top of the box. */
   base: number;
+  /** The baselines of every line. Some lines are closer than others. */
+  baselines: number[];
   lines: string[];
   w: number;
   h: number;
@@ -42,6 +44,8 @@ export interface FrameState {
   moved: boolean;
   /** The pointer moved since the last step. */
   stir: boolean;
+  /** It may show how it can be dragged. Goes false to cut that short. */
+  cue?: boolean;
   /** The visitor prefers reduced motion. */
   still: boolean;
   /** This frame falls on the low-rate drawing clock. */
@@ -64,12 +68,16 @@ export interface Material {
   readonly everyFrame: boolean;
   /** Replaces the word with its own text instead of drawing on a canvas. */
   readonly isText: boolean;
+  /** How far it reaches past the text on the right, in em. */
+  readonly overhang?: number;
   layout(g: Geometry): void;
   draw(s: FrameState): void;
   /** Opacity of the plain word underneath the drawing. */
   textOpacity(s: FrameState): number;
   /** True in the middle of a gesture that shouldn't be frozen. */
   isBusy?(t: number): boolean;
+  /** In the picker, a sideways drag moves something in it. */
+  readonly isDraggable?: boolean;
   /** True while something still swings in real time. */
   isMoving?(): boolean;
   /** How many of the marks it has finished pointing at, in order. */

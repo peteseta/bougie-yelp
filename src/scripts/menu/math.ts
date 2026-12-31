@@ -11,6 +11,16 @@ export const easeOutBack = (x: number) =>
 export const easeInOut = (x: number) =>
   x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
 
+/** The same with softer turns. */
+export const easeInOutSoft = (x: number) =>
+  x < 0.5 ? 2 * x ** 2 : 1 - (-2 * x + 2) ** 2 / 2;
+
+/** Sets off softly, and then takes most of the time to settle, like a spring. */
+export const easeSettle = (x: number) => {
+  const spring = (k: number) => 1 - (1 + 7.5 * k) * Math.exp(-7.5 * k);
+  return spring(x) / spring(1);
+};
+
 /** Seeded random numbers (mulberry32), so every visit draws the same marks. */
 export function rng(seed: number): () => number {
   return () => {

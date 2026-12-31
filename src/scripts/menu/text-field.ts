@@ -82,9 +82,7 @@ export function createTextField(g: Geometry): TextField {
   const { context } = createCanvas(w, h, { willReadFrequently: true });
   context.scale(scale, scale);
   context.font = g.font;
-  g.lines.forEach((line, i) =>
-    context.fillText(line, g.pad, g.base + i * g.lh),
-  );
+  g.lines.forEach((line, i) => context.fillText(line, g.pad, g.baselines[i]));
 
   const pixels = context.getImageData(0, 0, w, h).data;
   const outside = new Float64Array(w * h);

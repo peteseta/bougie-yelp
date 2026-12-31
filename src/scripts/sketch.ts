@@ -100,7 +100,15 @@ class Sketch {
       const w = el.clientWidth;
       const h = Math.max(0, ...marks.map((mark) => mark.y + mark.h));
       if (!w || !h) return null;
-      const text = { em: 0, lh: 0, pad: 0, base: 0, lines: [], font: "" };
+      const text = {
+        em: 0,
+        lh: 0,
+        pad: 0,
+        base: 0,
+        baselines: [],
+        lines: [],
+        font: "",
+      };
       return { ...text, w, h, marks };
     }
     const context = document.createElement("canvas").getContext("2d");

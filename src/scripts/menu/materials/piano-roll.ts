@@ -1,20 +1,29 @@
+import { dragCueAt, drawHand } from "../drag-cue";
 import { clamp, rng } from "../math";
 import { noHover } from "../motion";
 import { css, mixRgb, type Palette } from "../palette";
+import type { TextField } from "../text-field";
 import type { FrameState } from "../types";
-import { CanvasMaterial } from "./canvas-material";
+import type { Notes } from "./limiter-signal";
 
 /*
- * The word is a MIDI clip. Its notes fade in at random, and once they are all
+ * Letters as a MIDI clip. Its notes fade in at random, and once they are all
  * there the playhead appears under the pointer and follows it on every frame.
  * With no pointer there is no playhead, except on touch screens, where the clip
- * plays by itself in a loop. The notes themselves step at the low rate.
+ * plays by itself once. Then a hand shows that the playhead can be dragged, and
+ * it stays wherever it was left. The notes themselves step at the low rate.
  */
+/** Height of a row, in em. */
+export const ROW = 0.0625;
 const SCATTER = 0.28; // seconds over which the notes start
 const FADE = 0.15; // seconds for each note to fade in
 const FILLED = SCATTER + FADE;
 /** How fast it plays by itself, in em per second. */
 const TEMPO = 2.6;
+/** Seconds for the hand to fade in and out. */
+const HAND_FADE = 0.25;
+/** How far down the clip the fingertip is. */
+const HAND_AT = 0.6;
 const VELOCITY_STEPS = 7;
 const BLACK_KEYS = new Set([1, 3, 6, 8, 10]);
 const isBlackRow = (row: number) => BLACK_KEYS.has((row + 4) % 12);
@@ -27,34 +36,53 @@ interface Note {
   fadeAt: number;
 }
 
-export class PianoRoll extends CanvasMaterial {
-  readonly everyFrame = true;
+interface Box {
+  left: number;
+  right: number;
+  top: number;
+  rows: number;
+}
+
+const SILENCE: Notes = { struck: 0, held: 0, pan: 0 };
+
+export class PianoRoll {
+  private em = 0;
   private notes: Note[] = [];
+  /** The ones under the playhead. */
+  private sounding = new Set<Note>();
   private rowHeight = 0;
   private rows = 0;
   private top = 0;
   private left = 0;
   private right = 0;
-  /** The playhead: where it is, and where it was on the last low-rate step. */
+  /**
+   * The playhead: where it is, where it was on the last frame, and where it was
+   * on the last low-rate step.
+   */
   private playhead = 0;
+  private lastPlayhead = 0;
   private steppedPlayhead = 0;
   private velocity = 0;
   private visibility = 0;
   private steppedTime = 0;
+  /** It has played by itself, or someone has moved the playhead. */
+  private played = false;
+  /** The hand has come in. It does that once each time the word wakes. */
+  private cued = false;
+  /** Seconds since then, or null when it isn't dragging. */
+  private cueTime: number | null = null;
+  private hand = { x: 0, press: 0, opacity: 0 };
 
-  protected prepare() {
-    const { g, field } = this;
-    const e = g.em;
-    const h = (this.rowHeight = e * 0.0625);
+  layout(e: number, field: TextField, { left, right, top, rows }: Box) {
+    const h = (this.rowHeight = e * ROW);
     const random = rng(3);
     const notes: Omit<Note, "fadeAt">[] = [];
-    this.top = g.base - h * 14;
-    this.rows = 17 + Math.round(((g.lines.length - 1) * g.lh) / h);
+    Object.assign(this, { em: e, left, right, top, rows });
 
-    for (let row = 0; row < this.rows; row++) {
-      const y = this.top + (row + 0.5) * h;
+    for (let row = 0; row < rows; row++) {
+      const y = top + (row + 0.5) * h;
       let from: number | null = null;
-      for (let x = g.pad - e * 0.1; x < g.w - g.pad + e * 0.1; x += h * 0.5) {
+      for (let x = left; x < right; x += h * 0.5) {
         const on = field.at(x, y) < h * 0.04;
         if (on && from === null) from = x;
         if (on || from === null) continue;
@@ -74,32 +102,74 @@ export class PianoRoll extends CanvasMaterial {
     this.notes = notes
       .filter((note) => note.end - note.start > h * 0.9)
       .map((note) => ({ ...note, fadeAt: order() * SCATTER }));
-    this.left = g.pad - e * 0.16;
-    this.right = g.w - g.pad + e * 0.22;
-    this.playhead = this.steppedPlayhead = this.left;
+    this.sounding.clear();
+    this.playhead = this.lastPlayhead = this.steppedPlayhead = left;
     this.velocity = 0;
     this.visibility = 0;
+    this.cueTime = null;
+    this.hand.opacity = 0;
   }
 
-  private movePlayhead(s: FrameState) {
+  /** The hand drags the playhead, from the end of the clip. */
+  private showCue(s: FrameState, waiting: boolean) {
+    const { hand, left, right } = this;
+    if (!s.cue || !waiting) this.cueTime = null;
+    else if (this.cueTime !== null) this.cueTime += s.dt;
+    else if (!this.cued) {
+      this.cued = true;
+      this.cueTime = 0;
+    }
+
+    const cue = this.cueTime === null ? null : dragCueAt(this.cueTime, 1);
+    if (cue) {
+      this.playhead = hand.x = left + (right - left) * cue.at;
+      hand.press = cue.press;
+    } else {
+      this.cueTime = null;
+      hand.press = 0;
+    }
+    hand.opacity = clamp(hand.opacity + (cue ? s.dt : -s.dt) / HAND_FADE);
+  }
+
+  /** All the notes are there. */
+  isFilled(s: FrameState) {
+    return s.t >= FILLED;
+  }
+
+  /** Moves the playhead. Returns what it plays on the way. */
+  move(s: FrameState, pointedAt: boolean): Notes {
     const { left, right } = this;
     const target = clamp(s.px, left, right);
-    const filled = s.t >= FILLED;
-    const follow = s.moved && filled;
-    const play = !s.moved && filled && noHover.matches;
+    const filled = this.isFilled(s);
+    const follow = pointedAt && filled;
+    // A finger lifts, but a mouse is always somewhere.
+    const alone = !s.moved && filled && noHover.matches;
+    if (s.t === 0) {
+      this.played = this.cued = false;
+      this.cueTime = null;
+      this.hand.opacity = 0;
+    }
     if (s.t === 0 || s.rate < 0.05) this.visibility = 0;
-    if ((follow || play) && !this.visibility) {
-      this.playhead = follow ? target : left;
+    if ((follow || alone) && !this.visibility) {
+      if (follow) this.playhead = target;
+      else if (!this.played) this.playhead = left;
+      this.lastPlayhead = this.playhead;
       this.velocity = 0;
+      this.sounding.clear();
     }
     this.visibility = clamp(
-      this.visibility + (follow || play ? s.dt : -s.dt) / 0.15,
+      this.visibility + (follow || alone ? s.dt : -s.dt) / 0.15,
     );
-    if (play) {
-      this.playhead += this.g.em * TEMPO * s.dt;
-      if (this.playhead > right) this.playhead = left;
+    if (alone) {
+      this.velocity = 0;
+      if (!this.played) {
+        this.playhead = Math.min(right, this.playhead + this.em * TEMPO * s.dt);
+        this.played = this.playhead === right;
+      }
     }
+    this.showCue(s, alone && this.played);
     if (follow) {
+      this.played = true;
       // A tight spring with no bounce, in steps small enough to stay stable.
       const k = 40;
       const steps = Math.ceil(s.dt / 0.004) || 1;
@@ -118,6 +188,41 @@ export class PianoRoll extends CanvasMaterial {
       this.steppedPlayhead = this.playhead;
       this.steppedTime = s.t;
     }
+    const playing = (follow || alone) && this.visibility > 0.25 && !s.still;
+    const notes = playing ? this.play() : SILENCE;
+    if (!playing) this.sounding.clear();
+    this.lastPlayhead = this.playhead;
+    return notes;
+  }
+
+  /** The notes the playhead went over since the last frame. */
+  private play(): Notes {
+    const { playhead, lastPlayhead, rows } = this;
+    const from = Math.min(lastPlayhead, playhead) - 1;
+    const to = Math.max(lastPlayhead, playhead) + 1;
+    const sounding = new Set<Note>();
+    let struck = 0;
+    let held = 0;
+    let pan = 0;
+    let hits = 0;
+    for (const note of this.notes) {
+      if (note.end < from || note.start > to) continue;
+      sounding.add(note);
+      const strength = 0.4 + 0.6 * note.velocity;
+      held += strength * 0.14;
+      if (this.sounding.has(note)) continue;
+      struck += strength * 0.28;
+      pan += 1 - (note.row / (rows - 1)) * 2;
+      hits++;
+    }
+    this.sounding = sounding;
+    // The faster it goes over them, the harder they hit.
+    const speed = Math.abs(playhead - lastPlayhead);
+    return {
+      struck: struck * clamp(0.85 + speed * 0.04, 0.85, 1.45),
+      held,
+      pan: hits ? pan / hits : 0,
+    };
   }
 
   /** A note's color is its velocity, in a few steps from soft to hard. */
@@ -133,15 +238,20 @@ export class PianoRoll extends CanvasMaterial {
     );
   }
 
-  draw(s: FrameState) {
-    this.movePlayhead(s);
-    const x = this.clear();
-    const { g, rowHeight: h, top, rows, left, right, palette } = this;
-    const e = g.em;
+  private shown(s: FrameState) {
+    return s.still ? 0 : this.visibility * s.rate;
+  }
+
+  draw(
+    x: CanvasRenderingContext2D,
+    s: FrameState,
+    palette: Palette,
+    entrance: number,
+  ) {
+    const { em: e, rowHeight: h, top, rows, left, right } = this;
     const bottom = top + rows * h;
     const width = right - left;
-    const shown = s.still ? 0 : this.visibility * s.rate;
-    const entrance = s.still ? 1 : clamp((s.t + 0.08) / 0.28);
+    const shown = this.shown(s);
     const hardLine = Math.max(1, h * 0.16);
 
     x.globalAlpha = entrance;
@@ -224,5 +334,19 @@ export class PianoRoll extends CanvasMaterial {
     x.lineTo(p, top - h * 0.3);
     x.fill();
     x.globalAlpha = 1;
+  }
+
+  /** The hand that shows how to drag the playhead. */
+  drawCue(x: CanvasRenderingContext2D, s: FrameState, palette: Palette) {
+    const { hand, top, rows, rowHeight } = this;
+    const opacity = hand.opacity * this.shown(s);
+    if (!opacity) return;
+    drawHand(x, palette, {
+      x: hand.x,
+      y: top + rows * rowHeight * HAND_AT,
+      size: clamp(this.em * 0.6, 28, 40),
+      press: hand.press,
+      opacity,
+    });
   }
 }

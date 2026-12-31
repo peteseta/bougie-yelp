@@ -106,7 +106,7 @@ export class Blocks extends CanvasMaterial {
     const first = Math.ceil(g.pad / size) - 5;
     const columns = Math.ceil((g.w - 2 * g.pad) / size) + 10;
     g.lines.forEach((_, line) => {
-      const ground = g.base + line * g.lh;
+      const ground = g.baselines[line];
       for (let i = first; i < first + columns; i++) {
         const x = left + (i + 0.5) * size;
         let top: number | null = null;
