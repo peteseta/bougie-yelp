@@ -6,14 +6,17 @@ interface Props {
   title: string;
   /** Draw the title instead of setting it in type. */
   sketch?: Sketch;
-  /** Keep the heading in view beside a long list. */
+  /**
+   * Keep the heading in view beside a long list. On phones, where it is above
+   * the list, only the details stay.
+   */
   sticky?: boolean;
 }
 const { title, sketch, sticky = false } = Astro.props;
 ---
 
-<section>
-  <header class:list={{ sticky }}>
+<section class:list={{ sticky }}>
+  <header>
     {sketch ? <SketchHeading {title} {sketch} /> : <h2>{title}</h2>}
     <slot name="details" />
   </header>
@@ -47,7 +50,7 @@ const { title, sketch, sticky = false } = Astro.props;
     max-width: var(--measure);
   }
   @media (min-width: 761px) {
-    .sticky {
+    .sticky > header {
       position: sticky;
       top: 32px;
       align-self: start;
@@ -56,6 +59,21 @@ const { title, sketch, sticky = false } = Astro.props;
   @media (max-width: 760px) {
     section {
       row-gap: 28px;
+    }
+    /* Something sticky stays inside its parent, so these have to be the section. */
+    .sticky {
+      display: block;
+    }
+    .sticky > header {
+      display: contents;
+    }
+    .sticky > header > :global(:not(h2)) {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      margin: 0 calc(-1 * var(--gutter)) 18px;
+      padding-inline: var(--gutter);
+      background: var(--paper);
     }
   }
 </style>

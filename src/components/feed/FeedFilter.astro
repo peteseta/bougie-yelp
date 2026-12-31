@@ -43,33 +43,33 @@ const { filter } = Astro.props;
     color: var(--ink);
     text-decoration-color: currentColor;
   }
+  /* A bar at the top of the screen, tall enough to tap */
+  @media (max-width: 760px) {
+    ul a {
+      display: block;
+      padding-block: 10px;
+    }
+  }
 </style>
 
 <script>
   /*
-   * Filters are ordinary links. When one is chosen, the posts stay where they
-   * were on the screen, or start from the top if they had been scrolled past.
+   * Filters are ordinary links. When one is chosen, they stay where they were on
+   * the screen. If they were stuck there, the posts start from the top.
    */
-  const TOP = 32;
   let place: number | null = null;
 
-  const getPosts = () => document.querySelector("[data-posts]");
+  const getTop = () =>
+    document.querySelector("[data-feed-filter]")?.getBoundingClientRect().top;
 
   document.addEventListener("astro:before-preparation", (event) => {
-    const posts = getPosts();
     const isFilter = event.sourceElement?.closest("[data-feed-filter]");
-    place =
-      isFilter && posts
-        ? Math.max(TOP, posts.getBoundingClientRect().top)
-        : null;
+    place = isFilter ? (getTop() ?? null) : null;
   });
   document.addEventListener("astro:after-swap", () => {
-    const posts = getPosts();
-    if (place !== null && posts)
-      scrollBy({
-        top: posts.getBoundingClientRect().top - place,
-        behavior: "instant",
-      });
+    const top = getTop();
+    if (place !== null && top !== undefined)
+      scrollBy({ top: top - place, behavior: "instant" });
     place = null;
   });
 </script>

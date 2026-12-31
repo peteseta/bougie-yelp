@@ -23,7 +23,7 @@ const title = filter === "all" ? undefined : `${info.label} | ${SITE.title}`;
 
 <SectionLayout section="blog" {title}>
   {featured.length > 0 && <FeaturedPosts posts={featured} />}
-  <div class:list={["posts", { below: featured.length }]} data-posts>
+  <div class:list={["posts", { below: featured.length }]}>
     <Split title="recent posts" sticky>
       <FeedFilter slot="details" {filter} />
       <InfiniteFeed next={page.url.next}>
