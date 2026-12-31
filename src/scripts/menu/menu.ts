@@ -41,6 +41,12 @@ const NARROW = 480;
 const PLAY = 150;
 const ENTRANCE = 1400;
 
+/*
+ * Back on the home page, the section that was open stays awake for LINGER: time
+ * to slide into its row and be seen there. In milliseconds.
+ */
+const LINGER = 620;
+
 const LONG_AGO = -1e9;
 
 interface Item {
@@ -130,6 +136,7 @@ export class Menu {
   private busyUntil = 0;
   private heldAwakeUntil = 0;
   private tour = 0;
+  private lingerTimer = 0;
   private resizeTimer = 0;
   private started = false;
 
@@ -246,6 +253,7 @@ export class Menu {
     this.controller.abort();
     cancelAnimationFrame(this.raf);
     clearTimeout(this.tour);
+    clearTimeout(this.lingerTimer);
     clearTimeout(this.resizeTimer);
     this.items.forEach((item) => item.material.dispose());
   }
@@ -265,7 +273,9 @@ export class Menu {
     this.arrange();
     if (next >= 0) this.wake(next);
     else {
-      if (!this.pointerMoved) this.wake(-1);
+      // Wherever the pointer was, the rows have moved from under it.
+      this.pointerMoved = false;
+      this.linger();
       if (document.activeElement === this.back)
         this.items[previous]?.link.focus({ preventScroll: true });
     }
@@ -412,9 +422,20 @@ export class Menu {
   /* ---------- waking and sleeping ---------- */
 
   private wake(i: number) {
+    clearTimeout(this.lingerTimer);
     if (i === this.active) return;
     this.active = i;
     this.settle();
+  }
+
+  /** Puts the awake word to sleep after a moment, unless something else does. */
+  private linger() {
+    if (reducedMotion.matches) {
+      this.wake(-1);
+      return;
+    }
+    clearTimeout(this.lingerTimer);
+    this.lingerTimer = window.setTimeout(() => this.wake(-1), LINGER);
   }
 
   private settle() {
@@ -538,7 +559,14 @@ export class Menu {
       const wordTop = rowTop + (wordHeight - g.lh * lines.length * scale) / 2;
 
       if (item === this.featuredItem)
-        this.placeFeatured(item, rowTop + wordHeight, size, now, step);
+        this.placeFeatured(
+          item,
+          rowTop + wordHeight,
+          // Coming back from the blog, they wait for the word to get there.
+          clamp(size * 2 - 1) * easeInOut(slideT),
+          now,
+          step,
+        );
 
       if (item.lineCount !== lines.length) {
         item.lineCount = lines.length;
@@ -652,7 +680,7 @@ export class Menu {
   private placeFeatured(
     item: Item,
     y: number,
-    size: number,
+    opacity: number,
     now: number,
     step: boolean,
   ) {
@@ -660,7 +688,7 @@ export class Menu {
     if (!featured) return;
     const live = this.open < 0 && item.sizeTo === 1;
     featured.style.transform = `translate(0, ${(y + this.idle * 0.1).toFixed(2)}px)`;
-    featured.style.opacity = String(this.open < 0 ? clamp(size * 2 - 1) : 0);
+    featured.style.opacity = String(this.open < 0 ? opacity : 0);
     featured.toggleAttribute("data-live", live);
     if (live && step) {
       const t = item.firstDraw ? 0 : (now - item.startedAt) / 1000;
@@ -683,7 +711,7 @@ export class Menu {
       this.stopTour();
       if (this.isBack(event) || (isTouch(event) && !event.buttons)) return;
       if (!isTouch(event) && this.isOutside(event)) {
-        if (this.pointerMoved) this.leave();
+        this.leave();
         return;
       }
       this.wake(this.pointAt(event));
@@ -710,6 +738,7 @@ export class Menu {
       if (item) this.wake(this.items.indexOf(item));
     });
     on("focusout", (event) => {
+      if (this.isBack(event)) return;
       if (!this.pointerMoved && !nav.contains(event.relatedTarget as Node))
         this.wake(this.open);
     });
@@ -785,6 +814,8 @@ export class Menu {
   }
 
   private leave() {
+    // The menu can also move out from under a pointer that woke nothing.
+    if (!this.pointerMoved) return;
     this.pointerMoved = false;
     this.wake(this.open);
   }
