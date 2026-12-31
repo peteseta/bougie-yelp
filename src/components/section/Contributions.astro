@@ -2,7 +2,10 @@
 import { formatCalendarDate } from "@utils/formatDate";
 import { getContributions } from "@utils/github";
 
-/** A year of GitHub activity: a column for each week, as of the last build. */
+/**
+ * A year of GitHub activity: a column for each week, as of the last build. It's
+ * drawn in two halves, which go under each other on phones.
+ */
 interface Props {
   user: string;
 }
@@ -14,11 +17,17 @@ const STEP = 12.5;
 const offset = days[0]?.date.getUTCDay() ?? 0;
 const cells = days.map(({ date, count, level }, i) => ({
   level,
-  x: Math.floor((i + offset) / 7) * STEP,
+  week: Math.floor((i + offset) / 7),
   y: date.getUTCDay() * STEP,
   label: `${count || "No"} contribution${count === 1 ? "" : "s"} on ${formatCalendarDate(date)}`,
 }));
-const width = Math.max(0, ...cells.map(({ x }) => x)) + CELL;
+const weeks = Math.max(0, ...cells.map(({ week }) => week)) + 1;
+const half = Math.ceil(weeks / 2);
+const halves = [
+  // Up to where the second half starts, so that they line up side by side.
+  { start: 0, end: half, width: half * STEP },
+  { start: half, end: weeks, width: (weeks - half) * STEP - STEP + CELL },
+];
 const height = 6 * STEP + CELL;
 const total = days.reduce((sum, { count }) => sum + count, 0);
 const count = `${total.toLocaleString("en")} contributions`;
@@ -27,17 +36,31 @@ const count = `${total.toLocaleString("en")} contributions`;
 {
   cells.length > 0 && (
     <figure>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
+      <div
+        class="year"
         role="img"
         aria-label={`GitHub activity: ${count} in the last year`}
+        style={`--half: ${half * STEP - STEP + CELL}`}
       >
-        {cells.map(({ level, x, y, label }) => (
-          <rect data-level={level} {x} {y} width={CELL} height={CELL} rx="2.5">
-            <title>{label}</title>
-          </rect>
+        {halves.map(({ start, end, width }) => (
+          <svg viewBox={`0 0 ${width} ${height}`} style={`--width: ${width}`}>
+            {cells
+              .filter(({ week }) => week >= start && week < end)
+              .map(({ level, week, y, label }) => (
+                <rect
+                  data-level={level}
+                  x={(week - start) * STEP}
+                  {y}
+                  width={CELL}
+                  height={CELL}
+                  rx="2.5"
+                >
+                  <title>{label}</title>
+                </rect>
+              ))}
+          </svg>
         ))}
-      </svg>
+      </div>
       <figcaption>
         <a href={`https://github.com/${user}`}>{count}</a> in the last year
       </figcaption>
@@ -46,10 +69,27 @@ const count = `${total.toLocaleString("en")} contributions`;
 }
 
 <style>
+  .year {
+    display: flex;
+  }
   svg {
     display: block;
-    width: 100%;
+    flex: var(--width) 1 0;
+    min-width: 0;
     height: auto;
+  }
+  /* A whole year would make the days too small to see. */
+  @media (max-width: 578px) {
+    .year {
+      flex-direction: column;
+      gap: 16px;
+      max-width: 400px;
+    }
+    svg {
+      flex: none;
+      width: calc(var(--width) / var(--half) * 100%);
+      max-width: none;
+    }
   }
   rect {
     fill: var(--activity-0);
