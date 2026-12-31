@@ -58,7 +58,7 @@ const ENTRANCE = 1400;
  * Back on the home page, the section that was open stays awake for LINGER: time
  * to slide into its row and be seen there. In milliseconds.
  */
-const LINGER = 620;
+const LINGER = 500;
 
 /**
  * How long the picker is only plain words before it chooses the first one. They
