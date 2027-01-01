@@ -2698,5 +2698,23 @@
     "favicon": "",
     "faviconOrigin": "",
     "fetchedAt": "2026-12-31T04:15:55.683Z"
+  },
+  "https://blog.spencersalazar.com/archive/frequency-modulation-synthesis/": {
+    "title": "Frequency modulation synthesis | import spencer.blog",
+    "description": "A visual, sonic, and historical look at FM synthesis, the sound of the DX7 and the 1980s, with interactive examples.",
+    "image": "/linkcard-cache/images/0a84293e2da74d68.webp",
+    "imageOrigin": "https://blog.spencersalazar.com/assets/img/share-fm.jpg",
+    "favicon": "",
+    "faviconOrigin": "https://blog.spencersalazar.com/favicon.ico",
+    "fetchedAt": "2027-01-01T10:15:00.579Z"
+  },
+  "https://jbkempf.com/blog/2026/multimedia-patents-mpeg-1-2-4/": {
+    "title": "Multimedia patents: MPEG-1, MPEG-2 and MPEG-4 Visual | Jean-Baptiste Kempf",
+    "description": "The patent situation in 2026 for MPEG-1, MPEG-2 and MPEG-4 Visual: video, systems and audio, from the historical patent pools to the last patents to expire.",
+    "image": "/linkcard-cache/images/5b2f35368557ff17.webp",
+    "imageOrigin": "https://jbkempf.com/images/og-card-bg_hue4f76c58188f5de1f5d986db19dc2074_3843_filter_4673724229655458138.png",
+    "favicon": "/linkcard-cache/favicons/592b8adadc7e786f.svg",
+    "faviconOrigin": "https://jbkempf.com/favicon.svg",
+    "fetchedAt": "2027-01-01T10:15:01.700Z"
   }
 }
